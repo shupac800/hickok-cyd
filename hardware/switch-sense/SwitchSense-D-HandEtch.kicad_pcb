@@ -11,7 +11,7 @@
 		(title "Hickok 539A | SwitchSense D, single-sided hand etch")
 		(date "2026-12-05")
 		(rev "D")
-		(company "David Shuman | Hickok-CYD")
+		(company "Hickok-CYD")
 		(comment 1 "F = solder face (the only copper), B = bare face on the housing. ETCH F.Cu ONLY; transfer print = F.Cu MIRRORED.")
 	)
 	(layers

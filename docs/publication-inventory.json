@@ -471,13 +471,13 @@
   },
   {
     "path": "hardware/line-aux/Hickok-LineSense.kicad_sch",
-    "bytes": 43784,
-    "sha256": "4d0f7979ca50ba6b97921a81e204ca34e0485305f561d83b0bf92d9647082271"
+    "bytes": 43769,
+    "sha256": "4a42b970c6fe1a027b5bd41ee2a626e01d227dc128ec7e3f6224a14108187a7f"
   },
   {
     "path": "hardware/line-aux/Hickok-LineSense.pdf",
-    "bytes": 98307,
-    "sha256": "cd721495f0c2a14223f03701f5d6358b757cd1711d744435f12be024c86d6f2f"
+    "bytes": 95757,
+    "sha256": "d9a8b6eba3543f6323d1213343b5a166e806b26e1dc1238cd00b79bfdc521b4f"
   },
   {
     "path": "hardware/plate-current/BOM-source.csv",
@@ -521,13 +521,13 @@
   },
   {
     "path": "hardware/rev-a-original/Hickok-Pod.kicad_sch",
-    "bytes": 663084,
-    "sha256": "4beac1513500b3f2a7cc115f770e623be4fcdcedf62a09d147fec0357208a504"
+    "bytes": 663069,
+    "sha256": "a8479383964acfbc97ca64170b9304b83a902ee13584cd8e2867e673bc364f4d"
   },
   {
     "path": "hardware/rev-a-original/Hickok-Pod.pdf",
-    "bytes": 211739,
-    "sha256": "ace4254205205460fe124bef66c8561ef2cd8b855ded0a8edeec9ca4c60a0125"
+    "bytes": 209150,
+    "sha256": "7dc6fd53a096d6ff34203efd2f15a5b77914868cf139e3ce20ed23c184ebb898"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_dru",
@@ -546,13 +546,13 @@
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_sch",
-    "bytes": 882861,
-    "sha256": "cec813946b31a7df74511b762fe2b041864aed4ee4b92a0aa0384f6b51163565"
+    "bytes": 882846,
+    "sha256": "7d44c1aa71396cd1d8ca82929aa7f5b09f0f6a3b3c22d6dce6565ec89de02acc"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.pdf",
-    "bytes": 301291,
-    "sha256": "230fae1b15fdcacaac6bf6b52dfff0a03941e42ff7b54c6a079da5016c374726"
+    "bytes": 298707,
+    "sha256": "0914a53af1aadcf04ec6131f8f9948b029a727f5f47196718cebefd544416cdb"
   },
   {
     "path": "hardware/rev-b/RevB-channels.csv",
@@ -651,8 +651,8 @@
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_pcb",
-    "bytes": 476283,
-    "sha256": "c90b83eeab3e5c23d4b9d7ab9fbf9b995ebbf7369909a328fd4c4d8df75395ce"
+    "bytes": 476268,
+    "sha256": "b708213b439dff7241f2e444a81ece1dbb1c82c2561fb1c3c8cc41399d09c491"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_pro",
@@ -661,13 +661,13 @@
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_sch",
-    "bytes": 211636,
-    "sha256": "d05b88e5ddbc6e9e111ed6881dfae539beb631538912f217858429b3b5d3a613"
+    "bytes": 211621,
+    "sha256": "a34d464d147662bc02517d20cc1e6109e6f3061c3d53e00f935f4487cc6d1394"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.pdf",
-    "bytes": 144387,
-    "sha256": "b7868f3652a8a5608bbb53505827899284a05e91f066a93e8921a2407f3e5b48"
+    "bytes": 141831,
+    "sha256": "c9df65de65e28dda5d20dffc26fcda827f3a2ee955e6b4c695b7e4285f558422"
   },
   {
     "path": "hardware/switch-sense/SwitchSenseD.pretty/C1206_HandEtch.kicad_mod",

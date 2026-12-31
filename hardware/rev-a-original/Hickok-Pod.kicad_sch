@@ -8,7 +8,7 @@
 		(title "Hickok 539A | Isolated 8-input measurement pod")
 		(date "2026-11-28")
 		(rev "A")
-		(company "David Shuman | Hickok-CYD")
+		(company "Hickok-CYD")
 		(comment 1 "Bench simulator only until the hookup gates pass. Not a certified safety barrier.")
 	)
 	(lib_symbols
