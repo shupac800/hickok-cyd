@@ -1,12 +1,12 @@
 # Licensing and dependency inventory
 
-## Scope of David Shuman's contributions and retained third-party terms
+## Scope of original contributions and retained third-party terms
 
 **Release:** v0.1.0-experimental · December 31, 2026
 
 ## Executive summary
 
-Licensing applies only to material David Shuman can grant rights to. Third-party library data, fonts, toolchains and runtime components retain their actual terms. No Hickok trademark rights, affiliation, manual redistribution rights or rights to acquired logos/images are granted.
+The licenses apply only to original contributions covered by the copyright notices below. Third-party library data, fonts, toolchains and runtime components retain their actual terms. No Hickok trademark rights, affiliation, manual redistribution rights or rights to acquired logos/images are granted.
 
 ## 1. File scope
 
@@ -15,7 +15,7 @@ Licensing applies only to material David Shuman can grant rights to. Third-party
 | Original hardware designs, BOMs and mechanical CAD/STLs in `hardware/` | Copyright 2026 David Shuman; CERN-OHL-W-2.0, except retained third-party library content |
 | Original firmware C/H, CMake and Python tools/tests | Copyright 2026 David Shuman; MIT, except generated DejaVu font data |
 | Documentation, SVG diagrams and generated HTML/PDF presentation | Copyright 2026 David Shuman; CC BY 4.0; component/library content retains its own terms |
-| Local `.kicad_sym` / `.pretty` library collections and stock-derived embedded symbols/footprints | KiCad library contributors, CC BY-SA 4.0 with the KiCad design exception; adaptations/custom library additions by David Shuman retain that collection license |
+| Local `.kicad_sym` / `.pretty` library collections and stock-derived embedded symbols/footprints | KiCad library contributors, CC BY-SA 4.0 with the KiCad design exception; original adaptations/custom library additions: Copyright 2026 David Shuman, under that collection license |
 | `third_party/DejaVuSansMono-Bold.ttf`, generated `firmware/main/font_data.h` | DejaVu/Bitstream font terms; see `third_party/LICENSE_DEJAVU`; no Consolas font data is distributed |
 
 The exact texts are in `LICENSES/`. For original hardware, the source location is [this public repository](https://github.com/shupac800/hickok-cyd). Modification notices: the public release changes revision identifiers, Line Adj annotations, two schematic note positions and an electrically equivalent U15 pin-name drawing, removes unredistributed 3D attachments, and substitutes licensed font/original geometric saver assets. These publication edits were assisted by GPT-6 (AI). Circuit pin connectivity and PCB placement/routing remain unchanged; see validation.
@@ -30,6 +30,6 @@ KiCad 10.0.8 was used to round-trip and check native design files. Its stock sym
 
 ## 3. Withheld material
 
-The public tree excludes the private repository/history and provenance map, credentials/NVS, private endpoints and logs, device identities, serial numbers, prototype photos without checked publication provenance, third-party manuals and logos, original logo screensaver art, private font rasterization, vendor 3D files, archived variants, fabrication archives, placement/order packages and flashable images. The unresolved current-board PCB layout is also withheld. A complete source-to-public provenance map is kept privately outside this repository.
+The public tree excludes the private repository/history and provenance map, credentials/NVS, private endpoints and logs, device identities, serial numbers, prototype photos without checked publication provenance, third-party manuals and logos, original logo screensaver art, Consolas-derived font rasterization, vendor 3D files, archived variants, fabrication archives, placement/order packages and flashable images. The unresolved current-board PCB layout is also withheld. A complete source-to-public provenance map is kept privately outside this repository.
 
 Official license sources: [CERN Open Hardware Licence](https://cern-ohl.web.cern.ch/), [MIT](https://opensource.org/license/mit), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [KiCad libraries](https://www.kicad.org/libraries/license/). Full standard license texts were obtained from SPDX's license-list-data distribution, with the KiCad exception from its official library repository. Trademarks and third-party works remain with their respective holders.

@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-The original Rev A schematic is not the complete wiring of David's running prototype. Two important changes are the host-side 3.3 V dead-bug regulator powered from host 5 V, and conversion of the former FIL_LO J4/AIN3 cell to a DC-coupled current input. The annotated drawing below records those changes without inventing the unidentified regulator's pinout or installed capacitors.
+The original Rev A schematic is not the complete wiring of the running modified Rev A prototype. Two important changes are the host-side 3.3 V dead-bug regulator powered from host 5 V, and conversion of the former FIL_LO J4/AIN3 cell to a DC-coupled current input. The annotated drawing below records those changes without inventing the unidentified regulator's pinout or installed capacitors.
 
 Read the [hookup and wafer takeoff guide](hookup.md) alongside this hardware record. It retains the selector landing-point and de-energized continuity schedule, corrects J4 for the daughterboard, and marks the Line Adj primary terminal pair incomplete pending photo/verification.
 
@@ -15,7 +15,7 @@ Read the [hookup and wafer takeoff guide](hookup.md) alongside this hardware rec
 
 ![Reported Rev A modifications; uncertain details marked](rev_a_as_built.svg)
 
-The host regulator sits on the **CYD side** of the Pod isolation barrier. It is distinct from original Pod regulator U8 on the isolated measurement side. David reports deriving 3.3 V from host 5 V. The exact regulator MPN, physical pins, host-rail connection points, output-load connections, startup sequence and installed capacitor values are unconfirmed. Its datasheet reportedly calls for 1 uF on input and output; that is a requirement to check against the identified device, not evidence that capacitors are fitted. Verify the host return and USB/backfeed behavior before using this as a wiring recipe. Never join HOST_GND and POD_GND across the barrier.
+The host regulator sits on the **CYD side** of the Pod isolation barrier. It is distinct from original Pod regulator U8 on the isolated measurement side. Prototype modification reports describe a 3.3 V supply derived from host 5 V. The exact regulator MPN, physical pins, host-rail connection points, output-load connections, startup sequence and installed capacitor values are unconfirmed. Its datasheet reportedly calls for 1 uF on input and output; that is a requirement to check against the identified device, not evidence that capacitors are fitted. Verify the host return and USB/backfeed behavior before using this as a wiring recipe. Never join HOST_GND and POD_GND across the barrier.
 
 | Original Rev A | Reported modification | Remaining confirmation |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The through-hole current-board PCB layout is withheld: the source baseline has 2
 
 “Line Adj” means transformer-primary true-RMS voltage after the line-adjust rheostat. It is distinct from incoming mains, and from the original meter's P7-selected incoming-line context. Public schematic/PCB electrical labels use `LINE_ADJ`; legacy firmware channel/telemetry/calibration identifiers retain `LINE_AUX` for compatibility. The dashboard label is “Line Adj.”
 
-David's best-found transformer source was the [EC Buying 5Pcs ZMPT101B active-output voltage-transformer module, ASIN B0G1S9V4D8](https://www.amazon.com/dp/B0G1S9V4D8). He identifies it as the ZMPT101B/LM358 donor module. This recommendation concerns **harvesting the transformer** for the passive Line Adj board, not assuming the complete inexpensive powered module is mains-safe. Current availability, price, authenticity and insulation qualification are unverified. Verify the donor's actual transformer and pinout before use.
+The documented preferred transformer donor source is the [EC Buying 5Pcs ZMPT101B active-output voltage-transformer module, ASIN B0G1S9V4D8](https://www.amazon.com/dp/B0G1S9V4D8). Prototype sourcing notes identify it as the ZMPT101B/LM358 donor module. This recommendation concerns **harvesting the transformer** for the passive Line Adj board, not assuming the complete inexpensive powered module is mains-safe. Current availability, price, authenticity and insulation qualification are unverified. Verify the donor's actual transformer and pinout before use.
 
 The passive source design uses ZMPT101K-compatible pads and a ZMPT101B candidate; earlier notes give a 12.7 by 10 mm pin grid. Confirm the actual donor, body clearance, winding isolation, ratio, burden, working/transient voltage and thermal limits against manufacturer information. The original design's 200 ohm burden differs from cited manufacturer characterization conditions and requires empirical calibration. A powered LM358 module used on a direct CYD IO39 test path is a separate implementation: it must not be confused with the passive transformer's secondary feeding Pod J8. Available records do not establish the final installed line-sensor wiring; that is an as-built confirmation item.
 

@@ -10,7 +10,7 @@
 
 Identify each takeoff by its circuit function, visible conductor trace and de-energized continuity in a documented selector setup. A schematic position is not a verified solder-lug position. This guide preserves the original wafer landing-point schedule while correcting J4 for the current daughterboard and separating the Rev B connector map. It is not an installation-ready or live-hookup procedure.
 
-The Line Adj signal is transformer-primary true-RMS voltage downstream of the LINE ADJUST rheostat. Its exact physical primary terminal pair awaits the owner's photo and tracing/continuity verification. **That section is incomplete.** No primary lug numbers or panel-meter shortcut are inferred. The rest of this draft can be reviewed without that photo.
+The Line Adj signal is transformer-primary true-RMS voltage downstream of the LINE ADJUST rheostat. Physical identification of the exact primary terminal pair remains pending a photograph and de-energized trace/continuity verification. **That section is incomplete.** No primary lug numbers or panel-meter shortcut are inferred. The rest of this draft can be reviewed without that photo.
 
 ## 1. Prepare and identify with power removed
 

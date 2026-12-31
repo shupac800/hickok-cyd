@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-Calibrate against the voltage or current measured by an independent reference instrument at the same terminals, not against a sticking analog pointer or a nominal dial value. David uses a Fluke and calibrates channels separately. Calibration establishes scale and offset under its test conditions; it cannot establish isolation, current routing, peak coverage or universal agreement with the Hickok bridge.
+Calibrate against the voltage or current measured by an independent reference instrument at the same terminals, not against a sticking analog pointer or a nominal dial value. The recorded prototype procedure uses a Fluke reference meter and calibrates channels separately. Calibration establishes scale and offset under its test conditions; it cannot establish isolation, current routing, peak coverage or universal agreement with the Hickok bridge.
 
 ## 1. Safe calibration arrangement
 

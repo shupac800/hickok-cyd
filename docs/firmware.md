@@ -7,7 +7,7 @@
 
 ## Executive summary
 
-The public source supports modified Rev A and unbuilt Rev B. It includes local display/touch code rather than relying on private sibling projects. Wi-Fi is optional and disabled by default. The publication process builds images but does not connect to a serial device, flash a board or interrupt live telemetry.
+The public source supports modified Rev A and unbuilt Rev B. Display and touch code are included directly in the source tree. Wi-Fi is optional and disabled by default. The recorded build validation compiled images without connecting to a serial device, flashing a board or interrupting live telemetry.
 
 ## 1. Build from the public entry point
 
@@ -20,9 +20,9 @@ idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF buil
 
 Selecting neither or both is a configuration error. Original voltage-only Rev A and superseded integrated prototypes are not public build options. Rev A requires the documented J4 restuff, the 2 ohm daughterboard and host-side power confirmation. Rev B requires its own unbuilt hardware design and has a different 0.5 ohm scaling and calibration store. Do not select a profile by guessing from a quiet ADC pedestal.
 
-For optional wireless builds, add `-DPOD_WIFI=ON` to the appropriate command and use a new build directory (for example `build-rev-a-wifi`). `sdkconfig.defaults` is supplied; local generated `sdkconfig` is not versioned. The expected display/sampling settings include 240 MHz CPU, 1000 Hz RTOS tick, 4 MB flash and UART 115200. Verify flash/partition requirements against the actual board before any separately authorized programming.
+For optional wireless builds, add `-DPOD_WIFI=ON` to the appropriate command and use a new build directory (for example `build-rev-a-wifi`). `sdkconfig.defaults` is supplied; local generated `sdkconfig` is not versioned. The expected display/sampling settings include 240 MHz CPU, 1000 Hz RTOS tick, 4 MB flash and UART 115200. Verify flash/partition requirements against the actual board before programming.
 
-The compiled application is `hickok_pod_cyd.bin` under its build directory. This release intentionally distributes source and no flashable image: the public assets, revision identifiers and Line Adj label differ from the running private build, and these exact public images have not been hardware tested. Building successfully does not verify safe programming or connection to a tester.
+The compiled application is `hickok_pod_cyd.bin` under its build directory. This release intentionally distributes source and no flashable image: the public assets, revision identifiers and Line Adj label differ from the tested Rev A prototype firmware, and these exact public images have not been hardware tested. Building successfully does not verify safe programming or connection to a tester.
 
 ## 2. Host tests and dependencies
 

@@ -2,13 +2,13 @@
 
 ## Experimental open hardware for the Hickok 539A
 
-**Author:** David Shuman<br>
+**Scope:** Modified Rev A prototype and experimental Rev B design<br>
 **Release:** v0.1.0-experimental · December 31, 2026<br>
-**Purpose:** Share a working personal prototype and editable next-revision design. No affiliation with Hickok.
+**Purpose:** Document a working Rev A prototype and editable next-revision design. No affiliation with Hickok.
 
 ## Executive summary
 
-This project adds a touchscreen companion to a Hickok 539A while keeping the original analog meters and controls active. It displays bias, filament voltage, grid signal, plate and screen voltages, Line Adj voltage, plate current and computed effective transconductance. Optical sensing observes all eight button actuators, including both P4 buttons. Each measurement channel is calibrated separately against an independent reference meter; David uses a Fluke.
+This project adds a touchscreen companion to a Hickok 539A while keeping the original analog meters and controls active. It displays bias, filament voltage, grid signal, plate and screen voltages, Line Adj voltage, plate current and computed effective transconductance. Optical sensing observes all eight button actuators, including both P4 buttons. Each measurement channel is calibrated separately against an independent reference meter. The recorded prototype procedure uses a Fluke reference meter.
 
 The modified Rev A prototype is running, including optional Wi-Fi telemetry. Rev B is an **unbuilt, unvalidated engineering design**. This release provides editable KiCad schematics and layouts, schematic PDFs, firmware, BOMs with uncertainties, and qualification notes. It provides no Gerbers, placement package or flashable firmware binary. A qualified first article and electrical safety review are required before relying on a new build.
 
@@ -38,18 +38,18 @@ The isolated Pod measures tester-side signals and sends ADC data through an isol
 | Hardware | Firmware selection | Evidence and limitations |
 | --- | --- | --- |
 | Original unmodified Rev A | None | Historical schematic/layout reference only; does not include host 3.3 V bodge or current input conversion |
-| Rev A as modified | `POD_A_CURRENT=ON` | J4/AIN3 DC-coupled for 2 ohm AMC3301 daughterboard; grid AIN4, filament AIN2; personal prototype used on tester |
+| Rev A as modified | `POD_A_CURRENT=ON` | J4/AIN3 DC-coupled for 2 ohm AMC3301 daughterboard; grid AIN4, filament AIN2; prototype operated on the tester |
 | Rev B | `POD_REV_B=ON` | Integrated 0.5 ohm current path on AIN7; switched bias/filament ranges and pedestal self-test; compiled and structurally checked, never physically built |
 | SwitchSense Rev D hand-etch | Both profiles | Installed optical board; as-installed bit mapping differs from CAD button names; see hardware note |
 | Passive Line Adj board | Compatible isolated secondary path only after qualification | Historical fallback design; not established as the installed sensor; donor transformer alone is not proof of insulation suitability |
 
 The [system BOM index](hardware/system-bom.csv) identifies the bought display, assemblies, optional sensor, harness and unresolved installed items. BOMs: [Rev A as modified](hardware/rev-a-original/BOM-as-modified.csv), [current daughterboard](hardware/plate-current/BOM-source.csv), [Rev B engineering inventory](hardware/rev-b/RevB-parts.csv), and [SwitchSense](hardware/switch-sense/BOM-source.csv). Rev A unknown hand-installed parts are explicitly marked. Rev B values and supplier candidates are design evidence, not a checked shopping list.
 
-Editable native files are under `hardware/`; the through-hole current-board PCB is withheld because its source has unresolved clearance, connectivity and parity findings (schematic and BOM remain); the through-hole current-board PCB is withheld because its source has unresolved clearance, connectivity and parity findings (schematic and BOM remain); PDF drawings are beside the corresponding schematic. KiCad can generate fabrication outputs from those sources, but their presence does not authorize manufacture or establish a safe design. Original local libraries are included where provenance is supported; vendor 3D models and generated manufacturing packages are withheld.
+Editable native files are under `hardware/`; the through-hole current-board PCB is withheld because its source has unresolved clearance, connectivity and parity findings (schematic and BOM remain); PDF drawings are beside the corresponding schematic. KiCad can generate fabrication outputs from those sources, but their presence does not authorize manufacture or establish a safe design. Original local libraries are included where provenance is supported; vendor 3D models and generated manufacturing packages are withheld.
 
 ## 4. What has been demonstrated
 
-David reported Rev A plate-current and effective Gm readings on one 6L6GC and one 12AU7 section, working low filament readings, optical detection of all eight actuators, and wireless waveform capture. These are prototype observations, not accuracy certification or general validation. A 6L6GC range B observation was approximately 6120 uS, 55.0 mA and 0.221 V grid RMS, alongside a stock pointer reading near 5550 micromhos. A 12AU7 observation on C was approximately 2645 uS, 9.5 mA and 0.510 V grid RMS, with a stock reading near 2640. Loaded grid amplitude and the bridge's nominal excitation explain some comparison differences; the proposed physical mechanism has not been independently established.
+Reported Rev A prototype observations include plate-current and effective Gm readings on one 6L6GC and one 12AU7 section, working low filament readings, optical detection of all eight actuators, and wireless waveform capture. These are prototype observations, not accuracy certification or general validation. A 6L6GC range B observation was approximately 6120 uS, 55.0 mA and 0.221 V grid RMS, alongside a stock pointer reading near 5550 micromhos. A 12AU7 observation on C was approximately 2645 uS, 9.5 mA and 0.510 V grid RMS, with a stock reading near 2640. Loaded grid amplitude and the bridge's nominal excitation explain some comparison differences; the proposed physical mechanism has not been independently established.
 
 Effective Gm comes from synchronized plate-current and grid waveforms, not a copy of the analog meter and not mean current divided by grid RMS. It remains dependent on operating conditions, waveform weighting, rectifier balance and analog phase. It is not a universal datasheet Gm. See [calibration and interpretation](docs/calibration.md).
 
@@ -61,6 +61,6 @@ Other Hickok models and other testers require their own traced schematic, switch
 
 ## 6. Terms and project scope
 
-David's original hardware contributions are licensed under [CERN-OHL-W-2.0](https://cern-ohl.web.cern.ch/), firmware under [MIT](https://opensource.org/license/mit), and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material keeps its own terms; see [licensing](docs/licensing.md) and `LICENSES/`. No trademark rights or rights to third-party manuals are granted.
+Original hardware contributions are licensed under [CERN-OHL-W-2.0](https://cern-ohl.web.cern.ch/), firmware under [MIT](https://opensource.org/license/mit), and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material keeps its own terms; see [licensing](docs/licensing.md) and `LICENSES/`. No trademark rights or rights to third-party manuals are granted.
 
-This is an unsupported personal project shared for study and contribution, with no guarantee, kit or installation service. Tube testers contain hazardous voltage and stored energy. The [qualification gates](docs/qualification.md) are engineering requirements; a disclaimer does not make the assembly safe or certified.
+This is an unsupported experimental project shared for study and contribution, with no guarantee, kit or installation service. Tube testers contain hazardous voltage and stored energy. The [qualification gates](docs/qualification.md) are engineering requirements; a disclaimer does not make the assembly safe or certified.

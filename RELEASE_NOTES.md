@@ -4,7 +4,7 @@
 
 ## Executive summary
 
-This source release shares David Shuman's Hickok 539A CYD companion and an unbuilt Rev B design. It retains the factory meters and controls, with modified Rev A firmware for the 2 ohm AMC3301 current daughterboard and a separate experimental Rev B profile.
+This source release documents the Hickok 539A CYD companion and an unbuilt Rev B design. It retains the factory meters and controls, with modified Rev A firmware for the 2 ohm AMC3301 current daughterboard and a separate experimental Rev B profile.
 
 ## 1. Included
 

@@ -80,7 +80,7 @@ end_wall     = 1.2 + 0.1 * 25.4;   // each end lengthened 0.1 inch on 9 December
 tongue_fit   = 0.2;      // total clearance of the tongue between the crowns
 wing_gap     = 0.2;      // glue gap between the saddles and the crowns, all round the curve
 peg_fit      = 0.2;      // total clearance of each locating peg in its pocket
-// Pegs raised 0.8 mm (1.2 to 2.0) on 9 December 2026 at David's request. bar_dims gives the
+// Peg height revised by 0.8 mm (1.2 to 2.0) on 9 December 2026. bar_dims gives the
 // pockets as 1.5 mm blind, not a measured depth; if that is right the pegs now hold the
 // housing 0.5 mm off the strip (show="clash" is no longer empty). Check the seat on the rail.
 peg_h        = 2.0;
@@ -89,7 +89,7 @@ relief       = 0.6;      // extra air under the wings between lands and skirts, 
 strip_gaps   = [2, 5];   // gap indices (0 = P1-P2) left without glue lands: steel strips sit there
 
 // ---- PCB screws ------------------------------------------------------------
-// #6-19 x 3/8 inch (9.525 mm nominal under-head) plastic thread-rolling. David measured
+// #6-19 x 3/8 inch (9.525 mm nominal under-head) plastic thread-rolling. Prototype measurement:
 // 0.1375 inch (3.49 mm) across the threads, 9 December 2026.
 // Stack: a 2.0 mm printed spacer UNDER EACH HEAD (screw_spacers_snap4.scad), on the PCB,
 // PCB flush on its optical seat. Do not raise the PCB off the seat.
