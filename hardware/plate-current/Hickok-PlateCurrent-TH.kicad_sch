@@ -9,6 +9,7 @@
 		(date "2026-12-18")
 		(rev "A")
 		(comment 1 "Single-sided B.Cu   /   Through-hole parts with U1 on the copper side")
+		(comment 2 "Schematic clarification: GPT-6 (AI); connectivity unchanged.")
 	)
 	(lib_symbols
 		(symbol "Mechanical:MountingHole"
@@ -1109,6 +1110,7 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "R4 / R5 = 0R routing jumpers for the single-sided hand-etched PCB (B.Cu only).\nRequired AMC3301 links: R4 DCDC_OUT (1) to HLDO_IN (3); R5 LDO_OUT (13) to DCDC_IN (16).\nTop-side links bridge copper routing; both pin connections are required (datasheet Table 4-1)." (exclude_from_sim no) (at 16.51 13.97 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "acea19b7-a2ad-41a8-a7d8-fe62d7bf8085"))
 	(text "R1 = 2.0 ohms, 0.1%     OUTP - OUTN = 16.4 mV/mA     +/-125 mA"
 		(exclude_from_sim no)
 		(at 16.51 108.585 0)
