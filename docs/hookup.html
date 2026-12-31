@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pod hookup and wafer takeoff guide</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#de-energized-identification-modified-rev-a-lead-schedule-and-rev-b-mapping">De-energized identification, modified Rev A lead schedule and Rev B mapping</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-prepare-and-identify-with-power-removed">1. Prepare and identify with power removed</a></li>
+<li><a href="#2-modified-rev-a-terminal-schedule">2. Modified Rev A terminal schedule</a></li>
+<li><a href="#3-wafer-identification-and-continuity-evidence">3. Wafer identification and continuity evidence</a></li>
+<li><a href="#4-rev-b-mapping-is-different">4. Rev B mapping is different</a></li>
+<li><a href="#5-line-adj-primary-hookup-incomplete-pending-photo">5. Line Adj primary hookup — incomplete pending photo</a></li>
+<li><a href="#6-harness-acceptance-gates">6. Harness acceptance gates</a></li>
+</ul>
+</div>
+</nav><main><h1 id="pod-hookup-and-wafer-takeoff-guide">Pod hookup and wafer takeoff guide</h1>
+<h2 id="de-energized-identification-modified-rev-a-lead-schedule-and-rev-b-mapping">De-energized identification, modified Rev A lead schedule and Rev B mapping</h2>
+<p><strong>Basis:</strong> Project wiring notes and the 539A factory drawing 760W, alteration A, April 19, 1949.<br>
+<strong>Status:</strong> Electrical landmarks for verification; physical lugs and the Line Adj primary terminal pair remain to be confirmed on the actual tester.<br>
+<strong>Scope:</strong> Modified Rev A with the 2 ohm current daughterboard. Original FIL_LO voltage instructions are superseded.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Identify each takeoff by its circuit function, visible conductor trace and de-energized continuity in a documented selector setup. A schematic position is not a verified solder-lug position. This guide preserves the original wafer landing-point schedule while correcting J4 for the current daughterboard and separating the Rev B connector map. It is not an installation-ready or live-hookup procedure.</p>
+<p>The Line Adj signal is transformer-primary true-RMS voltage downstream of the LINE ADJUST rheostat. Its exact physical primary terminal pair awaits the owner's photo and tracing/continuity verification. <strong>That section is incomplete.</strong> No primary lug numbers or panel-meter shortcut are inferred. The rest of this draft can be reviewed without that photo.</p>
+<h2 id="1-prepare-and-identify-with-power-removed">1. Prepare and identify with power removed</h2>
+<p>Unplug the tester, disconnect all external sources and Pod/CYD/PC USB harnesses, and verify stored energy has discharged with suitably rated instrumentation before handling or continuity testing. Leave the test sockets empty. Photograph and identify the underside controls and relevant wires; do not attach a conductor to a guessed lug. Preserve protective earth and keep HOST_GND, POD_GND/CT, cathode and shunt high-side return distinct.</p>
+<p>For the initial trace, use the documented adjustable-bias reference state: ADJUST BIAS/NORMAL, CATH ACT NORMAL, SHORTS/TEST at TEST, stock PLATE CURRENT and SELF BIAS bars fitted, and P4 released. Compare P4-released/pressed paths only while de-energized. In-circuit windings, contacts and shorting bars can make unrelated candidate lugs read similarly low. Use continuity together with the visible conductor trace and selector routing; a low resistance by itself does not identify the correct takeoff.</p>
+<p>The existing notes use an empty <strong>6L6 reference setup JR-5347-2 at 6.3 V</strong>. Confirm that setup against the documentation for the actual tester before using it. The corresponding octal continuity check points are heater 2/7, grid 5, plate 3, screen 4 and cathode 8. Use the keyed underside socket view or a numbered breakout. These pins are verification landmarks for that setup, not universal permanent taps. Repeat in another documented socket routing to distinguish an element feed from a fixed socket-pin lug.</p>
+<p>Consult the factory 539A documentation for component and selector identification; <a href="https://www.notice-facile.com/en/manual/2718240/hickok%2B539a">an external manual transcription/reference</a> is linked without redistributing its drawings. Obtain and verify the applicable factory drawing/edition independently. No manual crops, annotated scans, private correspondence or serial-specific photographs are included here.</p>
+<h2 id="2-modified-rev-a-terminal-schedule">2. Modified Rev A terminal schedule</h2>
+<p>Follow the actual PCB pin-1 mark. The original Rev A channel connectors use pin 1 IN+ and pin 2 IN−; both J9 positions share POD_GND. This table gives <strong>electrical targets to verify</strong>, not a claim that an angular wafer position has been established on every chassis.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pod terminal</th>
+<th>Current use</th>
+<th>Electrical landmark / candidate landing point to verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1-1</td>
+<td>BIAS_HI IN+</td>
+<td>R16 BIAS potentiometer wiper; identify its moving-contact lug by trace and opposite changes of resistance to the two ends</td>
+</tr>
+<tr>
+<td>J1-2</td>
+<td>Single-ended bias return position</td>
+<td>Leave empty; this cell references J9</td>
+</tr>
+<tr>
+<td>J2-1</td>
+<td>BIAS_LO IN+</td>
+<td>Same verified R16 wiper through an insulated branch; establish permitted bias range and overrange behavior before connection</td>
+</tr>
+<tr>
+<td>J2-2</td>
+<td>Single-ended bias return position</td>
+<td>Leave empty; this cell references J9</td>
+</tr>
+<tr>
+<td>J3-1</td>
+<td>FIL_HI IN+</td>
+<td>FIL No. 1 rear end-wafer feed traced from the transformer-return end of R3, opposite R4</td>
+</tr>
+<tr>
+<td>J3-2</td>
+<td>FIL_HI IN−</td>
+<td>FIL No. 2 rear end-wafer feed traced from the separate FILAMENT voltage selector common</td>
+</tr>
+<tr>
+<td>Modified J4-1</td>
+<td>Plate-current differential IN+</td>
+<td>Daughterboard OUTP; source schematic maps daughterboard J2-2 to Pod J4-1; verify installed polarity and pin numbering</td>
+</tr>
+<tr>
+<td>Modified J4-2</td>
+<td>Plate-current differential IN−</td>
+<td>Daughterboard OUTN; source schematic maps daughterboard J2-1 to Pod J4-2; verify installed polarity and pin numbering</td>
+</tr>
+<tr>
+<td>J5-1</td>
+<td>GRID_SIG IN+</td>
+<td>GRID No. 3 rear end-wafer feed on the GRID CAP net; trace the GRID CAP/R30/L1-side conductor and prove routing to the selected grid</td>
+</tr>
+<tr>
+<td>J5-2</td>
+<td>GRID_SIG IN−</td>
+<td>CATHODE No. 6 rear-section feed at the upper R27 node as drawn; verify the tube-side cathode feed</td>
+</tr>
+<tr>
+<td>J6-1</td>
+<td>PLATE voltage IN+</td>
+<td>PLATE No. 4 rear end-wafer feed from the selector side of the PLATE CURRENT path; prove routing to the selected plate</td>
+</tr>
+<tr>
+<td>J6-2</td>
+<td>PLATE voltage IN−</td>
+<td>Same verified cathode takeoff as J5-2</td>
+</tr>
+<tr>
+<td>J7-1</td>
+<td>SCREEN voltage IN+</td>
+<td>SCREEN No. 5 rear end-wafer feed at the selector-side R32/L3 node; prove routing to the selected screen</td>
+</tr>
+<tr>
+<td>J7-2</td>
+<td>SCREEN voltage IN−</td>
+<td>Same verified cathode takeoff as J5-2</td>
+</tr>
+<tr>
+<td>J8-1</td>
+<td>Line Adj differential IN+</td>
+<td>Only the passive line board's isolated secondary SENSE_P, J2-2, if that implementation is fitted and qualified</td>
+</tr>
+<tr>
+<td>J8-2</td>
+<td>Line Adj differential IN−</td>
+<td>Same passive board's isolated secondary SENSE_N, J2-1; never its primary or a mains conductor</td>
+</tr>
+<tr>
+<td>J9-1</td>
+<td>POD_GND / measurement reference</td>
+<td>5Y3 high-voltage winding center-tap bus; candidate R16 end opposite the end connected to R17; verify the complete trace</td>
+</tr>
+<tr>
+<td>J9-2</td>
+<td>Duplicate POD_GND position</td>
+<td>Leave empty when one correctly verified CT lead is used</td>
+</tr>
+</tbody>
+</table></div>
+<p>J4 is <strong>not a spare low-filament input</strong> on the supported build. Never branch the heater feed to a restuffed J4. FIL_HI/AIN2 handles every filament reading. The 75 kohm restuff and DC-coupling links are described in <a href="hardware.html">hardware modifications</a>. The daughterboard low-side supply comes from the Pod's isolated 3.3 V rail and POD_GND; it is separate from the added host-side regulator. The source current-board connector schedule maps J2-3 to Pod U8 output and J2-4 to J9, subject to verification of the actual assembly. Its high-side shunt leads belong in the independently proved plate-current series path, not on J4.</p>
+<p>Use one insulated R16 wiper branch for the two bias inputs and one insulated, verified selected-cathode branch for the three differential returns. Keep the heater pair together. Keep CT/J9 separate from the cathode branch, host ground and chassis. Remove every bench-only return jumper before considering a chassis installation. Do not infer installed wire colors or connector orientation from this table.</p>
+<h2 id="3-wafer-identification-and-continuity-evidence">3. Wafer identification and continuity evidence</h2>
+<p><img alt="Original functional takeoff map; no physical lug positions implied" src="hookup_takeoffs.svg" /></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Locate by the circuit trace</th>
+<th>De-energized reference check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT / Pod reference</td>
+<td>R16 end opposite its R17-connected end, traced to the 5Y3 160–0–160 V winding center tap</td>
+<td>Establish the same electrical net throughout; distinguish the adjacent 2.5–0–2.5 V filament winding and its center connection</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>R16 wiper, not either end terminal</td>
+<td>Turning BIAS changes resistance to its ends in opposite directions; absolute in-circuit resistance can be affected by other paths</td>
+</tr>
+<tr>
+<td>Filament pair</td>
+<td>No. 1 rear end-wafer feed from R3 and No. 2 rear end-wafer feed from the filament voltage selector common</td>
+<td>In the verified empty 6L6 setup, prove direct routing to octal 2/7; winding resistance can make both feeds appear connected</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>GRID No. 3 rear end wafer, traced from GRID CAP net and the GRID CAP side of R30/L1</td>
+<td>Prove selected grid routing to octal 5; do not treat a schematic “upper-left” terminal as the actual angular lug location</td>
+</tr>
+<tr>
+<td>Plate voltage</td>
+<td>PLATE No. 4 rear end-wafer feed traced from the selector side of the plate-current path</td>
+<td>Prove selected plate routing to octal 3; both front posts have shown unexpectedly low continuity in prototype notes, so trace the conductors as well</td>
+</tr>
+<tr>
+<td>Screen</td>
+<td>SCREEN No. 5 rear end-wafer feed traced from the selector side of R32/L3</td>
+<td>Prove selected screen routing to octal 4</td>
+</tr>
+<tr>
+<td>Cathode</td>
+<td>CATHODE No. 6 rear section, upper R27 node as drawn, on the verified selected-cathode path</td>
+<td>Prove selected cathode routing to octal 8; SELF BIAS posts are tracing landmarks, not interchangeable ground points</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Rear end wafer” in the source notes means the end wafer farthest from the knob, represented as the rightmost rear-row wafer on the factory drawing. Confirm the actual assembly and viewing direction before assigning any physical terminal. If more than one candidate reads low, trace the wire and repeat in another documented selector routing. A point that always follows one fixed socket pin may be on the socket side rather than the intended element-feed side.</p>
+<p>Keep the stock plate bar fitted during identification of the voltage harness. Qualifying current insertion is a separate operation performed with all sources removed and stored energy discharged: establish which post is supply-side, which is selector-side, the actual series path under relevant switch states, the restoration procedure and any plate-cap bypass. Do not lift a live shorting bar or assume a low displayed current proves the path is safe or connected.</p>
+<h2 id="4-rev-b-mapping-is-different">4. Rev B mapping is different</h2>
+<p>Rev B uses a selective 16-position J1 and an integrated 0.5 ohm current path. It is unbuilt and unvalidated. The Rev A two-terminal connector labels above do not identify Rev B cavities. Verify the <a href="../hardware/rev-b/RevB-harness.csv">Rev B harness register</a>, the native drawing and actual mating-face numbering before making any harness.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rev B J1 cavity</th>
+<th>Intended signal</th>
+<th>Electrical target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 / 2</td>
+<td>LINE_A / LINE_B</td>
+<td>The separately verified adjusted-primary pair; exact physical terminals still pending</td>
+</tr>
+<tr>
+<td>3 / 4</td>
+<td>Key / empty</td>
+<td>No metal posts or contacts; confirm actual keyed assembly</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CT / POD_GND</td>
+<td>Verified 5Y3 high-voltage winding center-tap reference</td>
+</tr>
+<tr>
+<td>6</td>
+<td>BIAS</td>
+<td>Verified R16 wiper</td>
+</tr>
+<tr>
+<td>7 / 8</td>
+<td>FIL_A / FIL_B</td>
+<td>Verified selected filament feeds</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GRID</td>
+<td>Verified selected grid feed</td>
+</tr>
+<tr>
+<td>10</td>
+<td>PLATE voltage sense</td>
+<td>Selector-side plate feed; separate lead from cavity 16 up to the tester post; no PCB/plug strap</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CATHODE</td>
+<td>Verified selected cathode feed; no CT/chassis jumper</td>
+</tr>
+<tr>
+<td>12</td>
+<td>SCREEN</td>
+<td>Verified selected screen feed</td>
+</tr>
+<tr>
+<td>13 / 14</td>
+<td>Empty</td>
+<td>No metal posts, contacts, stubs, crimps or wires</td>
+</tr>
+<tr>
+<td>15 / 16</td>
+<td>PLATE_IN / HGND</td>
+<td>Proved supply-side and selector-side plate-current posts; hazardous high-side return, never host or CT ground</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Rev B J2 AC power input is a separate power branch; it must not be confused with J1's adjusted-primary sensing pair. Rev B J10 is the host power/SPI harness, not a tester takeoff connector. Its CAL/NORM power scheme, connector insulation and all fault states require <a href="qualification.html">first article qualification</a>.</p>
+<h2 id="5-line-adj-primary-hookup-incomplete-pending-photo">5. Line Adj primary hookup — incomplete pending photo</h2>
+<p>The only established target is the transformer primary <strong>downstream of the line-adjust rheostat</strong>, independent of whether P7 is pressed. Identify both conductors by the actual circuit trace and de-energized verification. The replacement panel meter's terminals are not a shortcut to this identification. Do not infer a rheostat wiper, a particular lamp lug, incoming line or a physical terminal number from an incomplete photograph or the drawing's layout.</p>
+<p>The outstanding photo must show enough underside context to identify the transformer-primary conductors, line-adjust network and relevant switch/lamp routing. Mark candidate nodes only after comparing it with the actual wiring, then confirm continuity with power removed and energy discharged. A photo cannot establish insulation ratings, absence of voltage or electrical continuity by itself. <strong>No verified physical primary terminal pair is supplied in this release.</strong></p>
+<p>For the passive Line Adj board, J1 is its hazardous primary-side input; its isolated J2 secondary alone feeds Pod J8. The donor-transformer source and limitations are in <a href="hardware.html#3-line-adj-sensor-and-transformer-source">hardware</a>. A powered ZMPT101B/LM358 module connected to CYD IO39 is a separate implementation; do not combine that path with this passive-board schedule or assume it is the actual fitted line sensor. Final installed line-sensor wiring is still an as-built confirmation item.</p>
+<h2 id="6-harness-acceptance-gates">6. Harness acceptance gates</h2>
+<p>Label both ends of every lead with connector, cavity and electrical node before trimming. Record the verified actual lug and continuity result. With the harness disconnected from the Pod and tester, ring out each conductor and check for unintended bridges. On the chassis, compare any low readings to the original circuit before drawing conclusions. Qualify insulation, wire/connector voltage and temperature ratings, guards, strain relief, hot-part clearance, moving-switch clearance, fusing and restoration to stock behavior.</p>
+<p>Before any energized attachment, establish normal and fault differential/common-mode peaks for every input and its return; mean DC or RMS alone does not establish peak headroom. Verify sensor loading, powered and unpowered behavior, isolation and backfeed in the actual complete assembly. Use appropriately rated differential instrumentation for energized characterization; no ordinary earth-grounded scope or PC USB connection belongs on an unverified tester-connected system. Treat other selector routes, SELF BIAS, SHORTS and rectifier tests as separate conditions. See <a href="qualification.html">qualification</a> and <a href="calibration.html">calibration</a>. This guide's remaining work is physical identification and electrical qualification, not a speculative live hookup.</p></main></div></body></html>

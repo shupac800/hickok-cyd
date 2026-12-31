@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calibration and interpretation</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style><script>window.MathJax={tex:{inlineMath:{'[+]':[['$','$']]},processEscapes:true},chtml:{scale:1.02},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#independent-per-channel-references-and-conditional-effective-transconductance">Independent per-channel references and conditional effective transconductance</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-safe-calibration-arrangement">1. Safe calibration arrangement</a></li>
+<li><a href="#2-capture-and-verify-coefficients">2. Capture and verify coefficients</a></li>
+<li><a href="#3-effective-gm-and-synchronized-acquisition">3. Effective Gm and synchronized acquisition</a></li>
+<li><a href="#4-compare-without-forcing-agreement">4. Compare without forcing agreement</a></li>
+</ul>
+</div>
+</nav><main><h1 id="calibration-and-interpretation">Calibration and interpretation</h1>
+<h2 id="independent-per-channel-references-and-conditional-effective-transconductance">Independent per-channel references and conditional effective transconductance</h2>
+<p><strong>Scope:</strong> Modified Rev A prototype and Rev B engineering firmware.<br>
+<strong>Prerequisite:</strong> Complete the applicable electrical qualification before applying any stimulus.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Calibrate against the voltage or current measured by an independent reference instrument at the same terminals, not against a sticking analog pointer or a nominal dial value. David uses a Fluke and calibrates channels separately. Calibration establishes scale and offset under its test conditions; it cannot establish isolation, current routing, peak coverage or universal agreement with the Hickok bridge.</p>
+<h2 id="1-safe-calibration-arrangement">1. Safe calibration arrangement</h2>
+<p>Disconnect the tester and all hazardous sources, verify discharge, and identify every return and isolation boundary before attaching a floating, current-limited reference source. Use the actual board/profile/harness drawing. Do not carry over Rev B current coefficients to Rev A. A qualified isolated low-voltage fixture can establish electrical scaling; it cannot validate high-voltage/common-mode behavior. Do not attach PC USB to a tester-connected system, and do not assume a Variac provides isolation.</p>
+<p>Record board identity, fitted shunt, input component values, meter model/calibration status, stimulus, reference uncertainty, date, temperature and independent check points. Store those records privately without network credentials. The screen's asterisk indicates a saved fit, not an accuracy or safety certificate.</p>
+<h2 id="2-capture-and-verify-coefficients">2. Capture and verify coefficients</h2>
+<ol>
+<li>On the isolated bench, connect the reference across the selected input's proper differential terminals. Bias uses its specified Pod return; other channels need their own correct pair. Keep host ground separate from Pod and shunt high-side grounds.</li>
+<li>Open Calibration, select the channel and enter the actual reference reading. Keep the source stable through SAVE POINT; three complete steady acquisitions are required. Diagnostic rejection reasons, raw-code limits and sample counts remain visible when saving fails.</li>
+<li>DC channels need separated references for gain and offset. AC channels require a steady sine and sufficient amplitude to establish gain. The fitter requires at least 16 ADC codes of usable span, with rail headroom. Do not force a fit from nearly identical points.</li>
+<li>Verify independent intermediate and near-endpoint points, both polarities where applicable, and realistic waveform/common-mode conditions. Repeat after changing hardware, shunt, Pod or calibration source. Record residuals rather than adjusting the pointer to agree.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Bench reference approach</th>
+<th>Additional verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bias high and low</td>
+<td>Independent DC points, each gain calibrated separately</td>
+<td>Signed grid-to-cathode behavior, AC superimposed, transitions and loading</td>
+</tr>
+<tr>
+<td>Filament high (Rev A) / both ranges (Rev B)</td>
+<td>Floating isolated 50/60 Hz sine, practical level around 5–6.3 V RMS where within range</td>
+<td>Low taps, distortion, range switching, disconnected/unpowered loading</td>
+</tr>
+<tr>
+<td>Grid</td>
+<td>Clean line-frequency sine near 1 V RMS, within actual channel span</td>
+<td>Pulsating bias, loaded amplitude, fundamental phase and gain</td>
+</tr>
+<tr>
+<td>Plate / screen</td>
+<td>Independent DC points within safe fixture span</td>
+<td>Real pulsating high-voltage transfer and common-mode limits</td>
+</tr>
+<tr>
+<td>Plate current</td>
+<td>True zero and a second current point, plus independent checks and reversed polarity</td>
+<td>Mean and instantaneous crest, shunt burden, output polarity, high-side routing</td>
+</tr>
+<tr>
+<td>Line Adj</td>
+<td>Two stable qualified AC setpoints measured at the same adjusted-primary pair</td>
+<td>Sensor ratio, burden, clipping, loaded operating point and independent mid-point</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rev A current calibration uses a semantic 2 ohm source record, independent of old FIL_LO voltage data. The input accepts references within +/-110 mA, with a nominal instantaneous linear span of +/-125 mA. Rev B's 0.5 ohm current profile accepts references within +/-410 mA and has a nominal instantaneous span of +/-500 mA. These are firmware/design limits, not permission to generate those currents in an unqualified assembly. Calibration cannot legalize clipped crests or peaks missed between samples.</p>
+<p>For Line Adj in LINE AC mode, use actual primary RMS voltage, not transformer-secondary volts; the interface accepts the existing profile's guarded reference range. Existing Rev A guidance uses 115 and 125 VAC and an independent check near 120 VAC. These are example references, not an established loaded operating setpoint for every tester. Guard and qualify the entire line-voltage fixture before use. Bench DC mode is a separate calibration path for low-voltage input checks. Internal <code>LINE_AUX</code> storage identifiers stay unchanged.</p>
+<h2 id="3-effective-gm-and-synchronized-acquisition">3. Effective Gm and synchronized acquisition</h2>
+<p>The current and grid waveforms are sampled in the same nominal 200 ms window, 400 timestamped samples each at about 2 kSPS per input. Their conversion slots are staggered; the estimator fits at each signal's actual sample times over common complete line cycles. Environmental bias/plate/screen observations follow in a separate group and are not simultaneous with that waveform window.</p>
+<p>The estimator fits the fundamental and selected harmonics to separate alternating response from DC and rectifier ripple. If the calibrated grid fundamental coefficients are <span>$g_s,g_c$</span> in volts and current coefficients are <span>$i_s,i_c$</span> in mA, then:</p>
+<div class="math-display">$$
+G_{\mathrm{eff}}=1000\frac{i_s g_s+i_c g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}],
+\qquad
+G_{\mathrm{quad}}=1000\frac{i_c g_s-i_s g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}].
+$$</div>
+<p>The factor 1000 converts mA/V to microsiemens (numerically micromhos). It is not a fitted stock-meter factor. Mean current is a separate calibrated cycle-mean quantity. Average current divided by grid RMS cannot recover the alternating response and is not this estimator.</p>
+<p>P4 must be active and settled, current and grid calibrated and valid, excitation adequate, sample timing complete and optical epoch uninterrupted. Function F has no intended Gm excitation, but absence of drive does not identify the selector. Suppression, OVERLOAD and UNSTABLE are meaningful states. A held result is explicitly distinct from a live measurement. The function selector and electrical contact closure are not sensed.</p>
+<h2 id="4-compare-without-forcing-agreement">4. Compare without forcing agreement</h2>
+<p>Use the same warmed tube/section, loaded line setting, bias, filament, plate/screen conditions and independently noted function range. Record the stock pointer, measured grid amplitude, mean current, G_eff, quadrature, residuals and capture state. Repeat identical P4 captures, then alternate tube order or repeat on another day to expose drift. Preserve disagreement before investigating rectifier balance, shunt routing, loaded excitation and analog phase.</p>
+<p>The prototype observations in the README involve only one 6L6GC and one 12AU7 section. A loaded grid amplitude below the bridge's nominal assumed excitation can produce different numeric results without either instrument being arbitrarily rescaled. An unequal rectifier background can also contain a fundamental indistinguishable from tube response. Harmonic fitting cannot solve that ambiguity. Analog filter phase, calibration error, aliasing, tube nonlinearity and screen-current interaction require physical characterization. No automatic bridge correction, datasheet equivalence or universal accuracy claim is established.</p></main></div></body></html>

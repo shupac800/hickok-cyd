@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware build and optional telemetry</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#two-explicit-hardware-profiles-no-hardware-programming-in-this-release-process">Two explicit hardware profiles, no hardware programming in this release process</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-build-from-the-public-entry-point">1. Build from the public entry point</a></li>
+<li><a href="#2-host-tests-and-dependencies">2. Host tests and dependencies</a></li>
+<li><a href="#3-wi-fi-and-service-isolation">3. Wi-Fi and service isolation</a></li>
+<li><a href="#4-release-changes-and-behavior">4. Release changes and behavior</a></li>
+</ul>
+</div>
+</nav><main><h1 id="firmware-build-and-optional-telemetry">Firmware build and optional telemetry</h1>
+<h2 id="two-explicit-hardware-profiles-no-hardware-programming-in-this-release-process">Two explicit hardware profiles, no hardware programming in this release process</h2>
+<p><strong>Toolchain:</strong> ESP-IDF v6.0.2, target esp32, Xtensa GCC 15.2.0<br>
+<strong>Display:</strong> Hosyond E32R35T-family 480 by 320 SPI display; verify actual board and pinout.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>The public source supports modified Rev A and unbuilt Rev B. It includes local display/touch code rather than relying on private sibling projects. Wi-Fi is optional and disabled by default. The publication process builds images but does not connect to a serial device, flash a board or interrupt live telemetry.</p>
+<h2 id="1-build-from-the-public-entry-point">1. Build from the public entry point</h2>
+<p>Install the official <a href="https://github.com/espressif/esp-idf/tree/v6.0.2">ESP-IDF v6.0.2 toolchain</a> using its normal platform instructions, activate its environment, and run these commands from the repository's <code>firmware</code> directory. Windows users should use the ESP-IDF PowerShell environment. Use a short checkout/build path on Windows to avoid native compiler path-length limits. Use a separate build directory for each profile and explicitly select the target on a clean configuration. No PlatformIO or Arduino dependency is required.</p>
+<pre><code class="language-text">idf.py -B build-rev-a -DIDF_TARGET=esp32 -DPOD_A_CURRENT=ON -DPOD_REV_B=OFF build
+idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
+</code></pre>
+<p>Selecting neither or both is a configuration error. Original voltage-only Rev A and superseded integrated prototypes are not public build options. Rev A requires the documented J4 restuff, the 2 ohm daughterboard and host-side power confirmation. Rev B requires its own unbuilt hardware design and has a different 0.5 ohm scaling and calibration store. Do not select a profile by guessing from a quiet ADC pedestal.</p>
+<p>For optional wireless builds, add <code>-DPOD_WIFI=ON</code> to the appropriate command and use a new build directory (for example <code>build-rev-a-wifi</code>). <code>sdkconfig.defaults</code> is supplied; local generated <code>sdkconfig</code> is not versioned. The expected display/sampling settings include 240 MHz CPU, 1000 Hz RTOS tick, 4 MB flash and UART 115200. Verify flash/partition requirements against the actual board before any separately authorized programming.</p>
+<p>The compiled application is <code>hickok_pod_cyd.bin</code> under its build directory. This release intentionally distributes source and no flashable image: the public assets, revision identifiers and Line Adj label differ from the running private build, and these exact public images have not been hardware tested. Building successfully does not verify safe programming or connection to a tester.</p>
+<h2 id="2-host-tests-and-dependencies">2. Host tests and dependencies</h2>
+<p>From <code>firmware</code>, run:</p>
+<pre><code class="language-text">python tests/run_tests.py --cc gcc
+python tests/cyd_link_test.py
+</code></pre>
+<p>Select an installed native C compiler with <code>--cc</code> if necessary. The suites use C11 and warnings as errors. They exercise waveform integration, grid extraction, filament RMS, range selection, effective Gm, button epochs, stale/invalid captures, calibration persistence, physical crest limits and calibration UI validation. They do not simulate leakage, creepage, sensor phase, EMC or electrical fault energy.</p>
+<p>Python 3.13 and ESP-IDF's supported Python environment were used locally; consult <a href="validation.html">validation</a> for exact results. Firmware dependencies come from ESP-IDF v6.0.2; no vendored network stack or third-party component manager downloads are needed. Optional host telemetry uses pyserial 3.5. Documentation/font tools use Markdown 3.10.2 and Pillow 11.2.1, pinned in <code>requirements-tools.txt</code>. Generated font data is checked in so those two packages are not needed to compile firmware. <code>third_party/</code> contains the licensed DejaVu Sans Mono Bold input and its notices.</p>
+<h2 id="3-wi-fi-and-service-isolation">3. Wi-Fi and service isolation</h2>
+<p>The network code sends read-only logs and timestamped sample windows to one client, using discovery and a TCP stream. It accepts no remote control commands. Discovery and stream ports are 5391/UDP and 5390/TCP. The stream is unauthenticated and unencrypted; use only a trusted local network. Credentials are provisioned locally and stored unencrypted in the device's NVS. No credential, NVS backup, session recording or device address belongs in this repository or an issue report.</p>
+<p>Provisioning requires a separately qualified <strong>USB-only</strong> service state: tester, Pod and peripheral harnesses physically disconnected and hazardous sources absent. Then <code>python tools/cyd_link.py wifi</code> asks interactively for network name and password without echoing the password. A Wi-Fi-enabled build is required. Do not put credentials into source, command-line arguments, build definitions or logs. After disconnecting PC USB and establishing a qualified tester installation, <code>python tools/cyd_link.py listen</code> discovers the display; <code>--host DEVICE_ADDRESS</code> is an optional manual address supplied locally. The tool writes private session files; keep them outside this repository.</p>
+<p><strong>Never attach PC USB while the CYD is wired to the tester.</strong> No serial device was opened during publication. Wi-Fi is an observation aid, not an isolation component or a protection mechanism. The prototype's running wireless session is independent of the new source tree.</p>
+<h2 id="4-release-changes-and-behavior">4. Release changes and behavior</h2>
+<p>The public display says “Line Adj”; <code>LINE_AUX</code> channel, calibration and telemetry identifiers remain stable. The original logo screensaver is replaced with an original moving geometric block, and the privately rasterized Consolas font is replaced by licensed DejaVu Sans Mono Bold in the same fixed cell sizes. Those visual changes require a hardware screen check. The earliest application action requests backlight on; ROM/bootloader behavior before the application is outside that claim.</p>
+<p>Current and grid windows retain their own timestamps. A valid P4 epoch must remain settled and unchanged during acquisition; stale, overloaded, short, interrupted, uncalibrated or missing data suppress the computed result. HOLD keeps its original capture conditions. Optical failure invalidates capture. P4 locking is observed only; firmware cannot release the mechanism or cut power. The current source includes averaging and capture policy from the working prototype, with the physical limitations in the calibration note.</p></main></div></body></html>

@@ -1,0 +1,9 @@
+ADC,Signal,J1 pins (CT is 5),Input R,Stage,Filter R,Filter C,ADC pin,Input R mm from top,Filter R mm from top,Filter C mm from top,ADC pin mm from top
+AIN0,Line via T1,1 / 2,R801,U1A,R810,C803,U5.1,41.8154,51.6,51.6,75.555
+AIN1,"Bias, two ranges",6 / CT,R101,U1B then U2A and U19,R110,C103,U5.2,54.62,56.9,56.9,76.825
+AIN2,Pedestal rail VPED,none,none,none,R210,C203,U5.3,70.1,70.1,70.1,78.095
+AIN3,"Filament, two ranges",7 / 8,R301,U2B then U15 and U17,R310,C303,U5.4,73.12,75.4,75.4,79.365
+AIN4,Grid,9 / 11,R501,U3A,R510,C503,U5.5,81.56,88.7,88.7,80.635
+AIN5,Plate voltage,10 / 11,R601,U3B,R610,C603,U5.6,91.72,94.0,94.0,81.905
+AIN6,Screen,12 / 11,R701,U4A,R710,C703,U5.7,100.16,107.3,107.3,83.175
+AIN7,Plate current via U14,15 / 16,R401,U4B,R410,C403,U5.8,110.32,112.6,112.6,84.445

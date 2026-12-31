@@ -1,0 +1,10 @@
+Copyright 2026 David Shuman
+
+Original hardware: CERN-OHL-W-2.0 (LICENSES/CERN-OHL-W-2.0.txt)
+Original firmware and software tools: MIT (LICENSES/MIT.txt)
+Original documentation: CC BY 4.0 (LICENSES/CC-BY-4.0.txt)
+
+These grants apply only to David Shuman's contributions. Third-party material
+retains its own terms. In particular, KiCad library data and the DejaVu font
+are excluded from these blanket grants. See docs/licensing.md for file scope,
+attribution, dependencies, modification notices and redistribution limits.

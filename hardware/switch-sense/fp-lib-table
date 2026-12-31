@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "SwitchSenseD")(type "KiCad")(uri "${KIPRJMOD}/SwitchSenseD.pretty")(options "")(descr "SwitchSense Rev D footprints"))
+)

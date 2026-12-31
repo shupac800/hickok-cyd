@@ -1,0 +1,4 @@
+(version 1)
+(rule "screw head keepout"
+  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')")
+  (constraint hole_clearance (min 2.80mm)))

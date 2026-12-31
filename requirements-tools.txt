@@ -1,0 +1,4 @@
+Markdown==3.10.2
+Pillow==11.2.1
+pyserial==3.5
+PyMuPDF==1.27.2

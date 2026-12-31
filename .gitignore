@@ -1,0 +1,12 @@
+firmware/build*/
+firmware/sdkconfig
+firmware/sdkconfig.old
+**/__pycache__/
+*.pyc
+*.kicad_prl
+*.lck
+*-backups/
+hardware/**/qa/
+*.elf
+*.bin
+*.map

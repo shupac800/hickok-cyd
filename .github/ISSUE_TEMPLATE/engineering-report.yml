@@ -1,0 +1,21 @@
+name: Engineering report or adaptation
+description: Reproducible, sanitized evidence for this experimental project
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Public commit/tag, tester, hardware profile and fitted sensor/shunt
+      description: Do not include personal identifiers or network details.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Conditions, calibration state, reproduction and expected/observed result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence, checks performed and unresolved qualification
+      description: Check attachments and metadata; do not attach credentials, private logs or unlicensed manuals.

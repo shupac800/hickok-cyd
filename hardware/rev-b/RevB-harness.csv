@@ -1,0 +1,45 @@
+Connector,Position,Signal,Connection,Verify on actual tester with AC disconnected and stored energy discharged
+J1,1,LINE_A,Transformer primary at POWER switch output,Switched hot. Distinct harness wire from J2.2
+J1,2,LINE_B,Opposite transformer primary terminal at fuse lamp,Downstream of R13 and fuse lamp. Never the wiper
+J1,3,KEY,No header post or PCB hole,Insulating key at 3. No metal. Confirm key and anti-offset fit with the supplier.
+J1,4,EMPTY,No header post or PCB hole,No crimp and no key here
+J1,5,CT,5Y3 high-voltage winding center tap at R16 end opposite R17,Only POD_GND connection. Separate from cathode and chassis
+J1,6,BIAS,R16 wiper,Feeds AIN1. Two ranges selected by U19
+J1,7,FIL_A,Selected FIL No.1 feed at R3,"Feeds AIN3 only, FIL_HI positive legs"
+J1,8,FIL_B,Selected FIL No.2 feed from filament selector common,"Feeds AIN3 only, FIL_HI negative legs"
+J1,9,GRID,GRID No.3 selected grid feed,AIN4
+J1,10,PLATE,PLATE No.4 feed on selector side of plate current posts,AIN5 voltage sense only. Run separately to the selector post at the tester. Never strap to J1.16 on the PCB or at the plug.
+J1,11,CATHODE,CATHODE No.6 upper R27 selected cathode,Shared AIN4 AIN5 AIN6 negative legs. No jumper to CT
+J1,12,SCREEN,SCREEN No.5 feed from R32 and L3,AIN6
+J1,13,EMPTY,No metal in either half,"No post, stub, plated hole, crimp, IDC contact or wire."
+J1,14,EMPTY,No metal in either half,"No post, stub, plated hole, crimp, IDC contact or wire."
+J1,15,PLATE_IN,Plate current supply post,AIN7 current input. Confirm by tracing with power disconnected. Never hot plug J1.
+J1,16,HGND,Selector-side plate current post,"AIN7 return. Live. Never bond to CT, chassis or host. Separate wire from J1.10 up to the post."
+J1,Header,Rev B selective MTA-156,16-position right-angle front bend per TE 1-640389-6. Stock header has extra posts.,"Populate 1, 2, 5-12, 15 and 16 only. Rev B numbering from square PCB pad downward in front view. Confirm numbering against the mating face."
+J1,Housing,TE 1-640250-6 / DigiKey A24127-ND,"SL-156 crimp housing with locking ramp, 16 positions, 250 VAC","Install 12 contacts at 1, 2, 5-12 and 15-16. Leave 3, 4 and 13-14 free of metal. Insulating key at 3. Check orientation, fit and strain relief. See RevB-review.csv for insulation decision."
+CAL,Harness,Rev B only,Isolated bench connector mechanically matching J1,Voltage fixture leaves 15 and 16 empty. Separate current fixture uses only 15 and 16. Never connect the tester at the same time.
+Stock,Bar,Original metal shorting bar,Disconnect all power and verify discharge before touching,For stock operation remove and secure both shunt leads. Refit the shorting bar and verify continuity before powering the tester.
+Service,Fault,Open circuit or bad shunt,Stop and disconnect all sources. Verify discharge. Keep the tester off until the fault is resolved.,Never bridge a live open circuit. A zero indication does not prove absence of voltage. Investigate stock meter changes and prove shunt resistance independently.
+Service,Plate cap,Top-cap plate tubes,PLATE CAP jack is on the supply side of the posts,Current bypasses the J1.15-16 path on plate-cap tubes. Verify on the actual tester.
+J2,1,N,Incoming neutral ahead of R13,Mean Well branch. No chassis return
+J2,2,L_SW,Switched hot on load side of POWER,Mean Well through F1. Separate branch from stock primary
+Chassis,PE,Protective earth,Existing dedicated chassis bond,Unchanged. Never route PE through the board or harness
+J10,1,HOST_GND,CYD P2.2 GND,Black. Sole SPI and power return. Check bonding to TP2 before power.
+J10,2,CYD_5V,CYD P2.1 5V,Red. NORM output or CAL input. Mark P2 POWER. No P2.3 or P2.4 crimp.
+J10,3,EMPTY,No terminal,Reserved. No connection on PCB.
+J10,4,EMPTY,No terminal,Reserved. No connection on PCB.
+J10,5,CS_N,CYD P3.4 IO21,Violet. Mark plug P3 SPI.
+J10,6,SCLK,CYD P3.3 IO18,Yellow.
+J10,7,MISO,CYD P3.2 IO19,Green. Dedicated SPI. Remove microSD.
+J10,8,MOSI,CYD P3.1 IO23,Blue. Never connect P2 power plug to P3 or P4.
+J10,Header,Molex 53261-0871,8 positions with 6 contacts. Use 51021-0800 housing,Exit right. 1 A per contact. No JP2 cable.
+J10,Harness,18 inch 26 AWG,Six straight-through wires to two 51021-0400 plugs,"Check all six paths, unused cavities and shorts. Identify P2, P3 and P4 before power. No crossed-plug protection."
+J4,1,MW_5V,PS2.4,NORM 1-2. 5 V DC only.
+J4,2,HOST_5V,Pod supply,Common. Use one shunt per header. Change both with all power removed.
+J4,3,CAL_SW,U13.1,CAL 2-3. Supervised CYD power to Pod.
+J5,1,MW_5V,PS2.4,NORM 1-2. 5 V DC only.
+J5,2,CYD_5V,J10.2,P2.1 powers U12 sense circuit and U13 input in CAL.
+J5,3,PARK,No PCB route,CAL 2-3. Isolated parking pin becomes live from P2 only with shunt installed.
+NORM,Power,Both 1-2,PS2 feeds Pod and CYD in parallel,No USB even with tester switched off. No battery or PC. Bench prototype only.
+CAL,Power,Both 2-3,Isolated USB wall supply to CYD last. P2 feeds Pod through U13.,Disconnect all power and verify discharge. Remove tester J1 and J2. Keep J10. Use a separate fully isolated Rev B bench harness. No cell or PC.
+Service,PC,All power off,Disconnect J10 and peripherals before PC USB,Disconnect USB before reconnecting tester. Never hot plug.

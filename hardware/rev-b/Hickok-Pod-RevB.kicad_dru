@@ -1,0 +1,21 @@
+(version 1)
+(rule "Primary separation"
+ (condition "A.NetClass == 'MAINS' && B.NetClass != 'MAINS'")
+ (constraint clearance (min 6.4mm)))
+
+(rule "CYD to tester"
+ (condition "(A.NetName == '/MW_5V' || A.NetName == 'HOST_*' || A.NetName == '/USB_*' || A.NetName == '/SCLK' || A.NetName == '/MISO' || A.NetName == '/MISO_DRV' || A.NetName == '/MOSI_BUF' || A.NetName == '/CS_BIAS' || A.NetName == '/CS_BUF' || A.NetName == '/SCLK_BUF' || A.NetName == '/CAL_EN' || A.NetName == '/CYD_5V' || A.NetName == '/CAL_SW' || A.NetName == '/UV_SENSE' || A.NetName == 'unconnected-(U13*' || A.NetName == '/MOSI' || A.NetName == '/CS_N' || A.NetName == 'unconnected-(J5*' || A.NetName == 'unconnected-(J10*' || A.NetName == 'unconnected-(U10*') && !(B.NetName == '/MW_5V' || B.NetName == 'HOST_*' || B.NetName == '/USB_*' || B.NetName == '/SCLK' || B.NetName == '/MISO' || B.NetName == '/MISO_DRV' || B.NetName == '/MOSI_BUF' || B.NetName == '/CS_BIAS' || B.NetName == '/CS_BUF' || B.NetName == '/SCLK_BUF' || B.NetName == '/CAL_EN' || B.NetName == '/CYD_5V' || B.NetName == '/CAL_SW' || B.NetName == '/UV_SENSE' || B.NetName == 'unconnected-(U13*' || B.NetName == '/MOSI' || B.NetName == '/CS_N' || B.NetName == 'unconnected-(J5*' || B.NetName == 'unconnected-(J10*' || B.NetName == 'unconnected-(U10*') && B.NetClass != 'MAINS' && B.NetName != ''")
+ (constraint clearance (min 5.8mm)))
+(rule "U7 adjacent DCU pads only"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U7') && B.memberOfFootprint('U7')")
+ (constraint clearance (min 0.15mm)))
+
+(rule "Floating plate to every other electrical domain"
+ (condition "A.NetClass == 'PLATE_FLOAT' && B.NetClass != 'PLATE_FLOAT' && B.NetName != ''")
+ (constraint clearance (min 8mm)))
+(rule "Mains copper to M3 hole, nylon hardware only"
+ (condition "A.NetClass == 'MAINS' && B.Type == 'Pad' && B.memberOfFootprint('H*')")
+ (constraint physical_hole_clearance (min 6mm)))
+(rule "Plate copper to M3 hole, nylon hardware only"
+ (condition "A.NetClass == 'PLATE_FLOAT' && B.Type == 'Pad' && B.memberOfFootprint('H*')")
+ (constraint physical_hole_clearance (min 8mm)))

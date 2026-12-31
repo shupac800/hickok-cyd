@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Licensing and dependency inventory</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#scope-of-david-shumans-contributions-and-retained-third-party-terms">Scope of David Shuman's contributions and retained third-party terms</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-file-scope">1. File scope</a></li>
+<li><a href="#2-dependencies">2. Dependencies</a></li>
+<li><a href="#3-withheld-material">3. Withheld material</a></li>
+</ul>
+</div>
+</nav><main><h1 id="licensing-and-dependency-inventory">Licensing and dependency inventory</h1>
+<h2 id="scope-of-david-shumans-contributions-and-retained-third-party-terms">Scope of David Shuman's contributions and retained third-party terms</h2>
+<p><strong>Release:</strong> v0.1.0-experimental · December 31, 2026</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>Licensing applies only to material David Shuman can grant rights to. Third-party library data, fonts, toolchains and runtime components retain their actual terms. No Hickok trademark rights, affiliation, manual redistribution rights or rights to acquired logos/images are granted.</p>
+<h2 id="1-file-scope">1. File scope</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Files</th>
+<th>License and attribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original hardware designs, BOMs and mechanical CAD/STLs in <code>hardware/</code></td>
+<td>Copyright 2026 David Shuman; CERN-OHL-W-2.0, except retained third-party library content</td>
+</tr>
+<tr>
+<td>Original firmware C/H, CMake and Python tools/tests</td>
+<td>Copyright 2026 David Shuman; MIT, except generated DejaVu font data</td>
+</tr>
+<tr>
+<td>Documentation, SVG diagrams and generated HTML/PDF presentation</td>
+<td>Copyright 2026 David Shuman; CC BY 4.0; component/library content retains its own terms</td>
+</tr>
+<tr>
+<td>Local <code>.kicad_sym</code> / <code>.pretty</code> library collections and stock-derived embedded symbols/footprints</td>
+<td>KiCad library contributors, CC BY-SA 4.0 with the KiCad design exception; adaptations/custom library additions by David Shuman retain that collection license</td>
+</tr>
+<tr>
+<td><code>third_party/DejaVuSansMono-Bold.ttf</code>, generated <code>firmware/main/font_data.h</code></td>
+<td>DejaVu/Bitstream font terms; see <code>third_party/LICENSE_DEJAVU</code>; no Consolas font data is distributed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact texts are in <code>LICENSES/</code>. For original hardware, the source location is <a href="https://github.com/shupac800/hickok-cyd">this public repository</a>. Modification notices: the public release changes revision identifiers, Line Adj annotations, two schematic note positions and an electrically equivalent U15 pin-name drawing, removes unredistributed 3D attachments, and substitutes licensed font/original geometric saver assets. These publication edits were assisted by GPT-6 (AI). Circuit pin connectivity and PCB placement/routing remain unchanged; see validation.</p>
+<h2 id="2-dependencies">2. Dependencies</h2>
+<p>The firmware compiles against ESP-IDF v6.0.2 (Xtensa GCC 15.2.0), using its ESP32 drivers, FreeRTOS, NVS, display SPI/GPIO support and optional Wi-Fi/LwIP stack. ESP-IDF original code uses Apache-2.0; included third-party components and binary radio libraries have their own notices and licenses in the official dependency tree. They are not vendored or relicensed here. No firmware binary is distributed, so this release is not a redistribution of the linked runtime or radio binary. Anyone distributing a linked image must audit and satisfy every included component's actual license and notices, rather than applying this repository's MIT notice to the whole image.</p>
+<p>The optional telemetry host tool uses pyserial 3.5 (BSD-3-Clause). Font rendering uses Pillow 11.2.1 (HPND and bundled-code notices). HTML generation uses Python-Markdown 3.10.2 (BSD-3-Clause). The optional publication audit uses PyMuPDF 1.27.2 (AGPL-3.0 or a separate commercial license); it is not a firmware dependency and is not vendored. Those packages are tools/dependencies, not copied package distributions. Generated documentation uses inline CSS and ordinary local SVG. Documents containing formal mathematics load MathJax 4 from its CDN; their prose and raw TeX remain readable offline.</p>
+<p>KiCad 10.0.8 was used to round-trip and check native design files. Its stock symbol/footprint data is attributed to the KiCad library community, and the library license and complete CC BY-SA 4.0 text are supplied. Standalone local collections keep those terms; the <a href="https://www.kicad.org/libraries/license/">official design exception</a> permits an independent license for the resulting circuit design. No vendor STEP model is redistributed. OpenSCAD sources and included mechanical meshes originate in this project's original prototype CAD; no slicer jobs or acquired mechanical models are included.</p>
+<h2 id="3-withheld-material">3. Withheld material</h2>
+<p>The public tree excludes the private repository/history and provenance map, credentials/NVS, private endpoints and logs, device identities, serial numbers, prototype photos without checked publication provenance, third-party manuals and logos, original logo screensaver art, private font rasterization, vendor 3D files, archived variants, fabrication archives, placement/order packages and flashable images. The unresolved current-board PCB layout is also withheld. A complete source-to-public provenance map is kept privately outside this repository.</p>
+<p>Official license sources: <a href="https://cern-ohl.web.cern.ch/">CERN Open Hardware Licence</a>, <a href="https://opensource.org/license/mit">MIT</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://www.kicad.org/libraries/license/">KiCad libraries</a>. Full standard license texts were obtained from SPDX's license-list-data distribution, with the KiCad exception from its official library repository. Trademarks and third-party works remain with their respective holders.</p></main></div></body></html>

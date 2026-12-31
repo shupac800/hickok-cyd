@@ -1,0 +1,13 @@
+Designator,Qty,Value,Package,MPN,Vendor,Purpose,Notes
+U1,1,AMC3301DWER,SOIC-16W (SMD on B.Cu),AMC3301DWER,DigiKey,Reinforced isolated +/-250mV amplifier w/ integrated DC/DC,"8.2x fixed gain, 108 dB CMRR, ~$4.50 Cut Tape"
+R1,1,2.0 Ohm 0.1% 1W,Axial TH (P=10.16mm),RWR81S2R00BRB12,DigiKey,Kelvin plate-current shunt,"1W wirewound 0.1%; alt 1/4W 1% metal film RN55D2R00FB14 (calibrated in firmware)"
+R2 R3,2,10 Ohm 1% 1/4W,Axial TH (P=10.16mm),MFR-25FBF52-10R,DigiKey,AMC3301 input RC filter series resistors,"Standard 1/4W axial metal film"
+R4 R5,2,0 Ohm jumper (or wire),Axial TH (P=10.16mm),Z25C,DigiKey,Top-side bridge jumpers (DCDC_OUT->HLDO_IN & LDO_OUT->DCDC_IN),"Can use 0-ohm axial resistors or bare 22 AWG wire links"
+C1,1,10 nF X7R 25V min,Radial TH (5.00mm leads / 5.08mm PCB),K103K15X7RF53H5,DigiKey,Differential filter across INP and INN,"Listed part 50 VDC +/-10%. 25 VDC or higher is acceptable. The input signal is +/-250 mV at full scale. Both leads float at plate potential."
+C2 C4 C6,3,1 nF C0G 25V min,Radial TH (5.00mm leads / 5.08mm PCB),K102J15C0GF53H5,DigiKey,HF bypass (DCDC_OUT / HLDO_OUT / VDD),"Listed part 50 VDC +/-5%. 25 VDC or higher is acceptable. Use C0G/NP0. C2 and C4 return to HGND. C6 returns to POD_GND."
+C5 C8,2,100 nF X7R 25V min,Radial TH (5.00mm leads / 5.08mm PCB),K104K10X7RF53H5,DigiKey,Local bypass (HLDO_OUT / DCDC_IN),"Listed part 50 VDC +/-10%. 25 VDC or higher is acceptable. C5 returns to HGND. C8 returns to POD_GND. Check effective capacitance under DC bias."
+C3 C7,2,1 uF X7R 25V min,Radial TH (5.00mm leads / 5.08mm PCB),FG28X7R1E105KRT00,DigiKey,Bulk bypass (DCDC_OUT / VDD),"Listed part 25 VDC +/-10%. C3 sees up to 4.65 V relative to HGND. C7 sees 3.3 V nominal relative to POD_GND. Check effective capacitance under DC bias. 50 VDC is also acceptable. See TI AMC3301 Table 7-2."
+J1,1,2-pos 5.08mm terminal,TH 5.08mm,282836-2,DigiKey,High-voltage PLATE CURRENT posts input,"Matches Pod board J1-J8"
+J2,1,4-pos 2.54mm header,TH 2.54mm,61300411121,DigiKey,Low-voltage output to Pod #1 (OUTN/OUTP/+3V3_ISO/POD_GND),"Standard 0.1 in header"
+POD-FIL_LO-R,4,75 kOhm 0.1% 1/4W,1206 SMD (on Pod #1),RG3216P-7502-B-T5,DigiKey,Pod #1 FIL_LO restuff (R401 R402 R404 R405),"Sets RA=150k with existing RF=100k (gain 0.667x); Susumu 408-RG3216P-7502-B-T5CT-ND"
+POD-FIL_LO-JMP,2,0 Ohm jumper,1206 SMD (on Pod #1),RC1206JR-070RL,DigiKey,Pod #1 FIL_LO restuff (replaces C100n at A2 B2),"Converts FIL_LO to DC-coupled differential"

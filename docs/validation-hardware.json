@@ -1,0 +1,199 @@
+{
+  "rev-a-original": {
+    "component_values_and_footprints_equal": true,
+    "net_pin_partitions_equal": true,
+    "normalized_net_names_equal": true,
+    "before_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "after_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "erc_before": 3,
+    "erc_after": 3
+  },
+  "rev-b": {
+    "component_values_and_footprints_equal": true,
+    "net_pin_partitions_equal": true,
+    "normalized_net_names_equal": true,
+    "before_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "after_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "erc_before": 0,
+    "erc_after": 0
+  },
+  "plate-current": {
+    "component_values_and_footprints_equal": true,
+    "net_pin_partitions_equal": true,
+    "normalized_net_names_equal": true,
+    "before_drc": {
+      "violations": {
+        "count": 23,
+        "types": {
+          "hole_clearance": 1,
+          "copper_edge_clearance": 1,
+          "track_dangling": 1,
+          "lib_footprint_mismatch": 20
+        }
+      },
+      "unconnected_items": {
+        "count": 20,
+        "types": {
+          "unconnected_items": 20
+        }
+      },
+      "schematic_parity": {
+        "count": 2,
+        "types": {
+          "net_conflict": 2
+        }
+      }
+    },
+    "after_drc": {
+      "violations": {
+        "count": 23,
+        "types": {
+          "hole_clearance": 1,
+          "copper_edge_clearance": 1,
+          "track_dangling": 1,
+          "lib_footprint_mismatch": 20
+        }
+      },
+      "unconnected_items": {
+        "count": 20,
+        "types": {
+          "unconnected_items": 20
+        }
+      },
+      "schematic_parity": {
+        "count": 2,
+        "types": {
+          "net_conflict": 2
+        }
+      }
+    },
+    "erc_before": 0,
+    "erc_after": 0
+  },
+  "line-aux": {
+    "component_values_and_footprints_equal": true,
+    "net_pin_partitions_equal": true,
+    "normalized_net_names_equal": true,
+    "before_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "after_drc": {
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "erc_before": 0,
+    "erc_after": 0
+  },
+  "switch-sense": {
+    "component_values_and_footprints_equal": true,
+    "net_pin_partitions_equal": true,
+    "normalized_net_names_equal": true,
+    "before_drc": {
+      "violations": {
+        "count": 26,
+        "types": {
+          "isolated_copper": 26
+        }
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "after_drc": {
+      "violations": {
+        "count": 26,
+        "types": {
+          "isolated_copper": 26
+        }
+      },
+      "unconnected_items": {
+        "count": 0,
+        "types": {}
+      },
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      }
+    },
+    "erc_before": 0,
+    "erc_after": 0
+  }
+}

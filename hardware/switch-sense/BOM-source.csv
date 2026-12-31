@@ -1,0 +1,13 @@
+Qty,References,Value,Footprint,MPN,DigiKey,Fit
+1,U1,PCF8574DW,SOIC-16W_7.5x10.3mm_P1.27mm,Texas Instruments PCF8574DW,NOT VERIFIED: look up before ordering,yes
+8,R1 R2 R3 R4 R5 R6 R7 R8,330R,R1206_HandEtch,Yageo RC1206FR-07330RL,311-330FRCT-ND,yes
+8,D1 D2 D3 D4 D5 D6 D7 D8,LTE-302,Opto_SideLook_HandEtch,Lite-On LTE-302,160-1063-ND,yes
+8,Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8,LTR-301,Opto_SideLook_HandEtch,Lite-On LTR-301,160-1065-ND,yes
+8,R11 R12 R13 R14 R15 R16 R17 R18,47k,R1206_HandEtch,Yageo RC1206FR-0747KL,NOT VERIFIED: look up before ordering,yes
+8,R21 R22 R23 R24 R25 R26 R27 R28,0R,R1206_HandEtch,Yageo RC1206JR-070RL,NOT VERIFIED: look up before ordering,yes
+1,J1,53261-0471,PicoBlade4_HandEtch,Molex 0532610471,WM7622CT-ND,yes
+2,R31 R32,4k7,R1206_HandEtch,Yageo RC1206FR-074K7L,311-4.70KFRCT-ND,"optional, leave off at first"
+1,C1,10u,C1206_HandEtch,Murata GRM31CR71E106KA12L,490-6518-1-ND,yes
+1,C2,100n,C1206_HandEtch,Yageo AC1206KRX7R9BB104,311-3232-1-ND,yes
+4,H1 H2 H3 H4,#6-19 / 4.5mm,Mount_No6_4.5mm,"#6-19 x 3/8 in thread-rolling screw, 2 mm insulating spacer under the head",,yes
+1,W1,CYD P4 to J1 I2C - 450 mm (17.7 in) reversed 4P PicoBlade,External harness,Molex 0151340405,0151340405-ND,One per build - on hand for prototype. 1-4 2-3 3-2 4-1

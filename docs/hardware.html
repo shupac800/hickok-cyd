@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardware and the modified Rev A prototype</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#design-evidence-as-built-annotations-and-rev-b-review">Design evidence, as-built annotations and Rev B review</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-annotated-as-built-wiring">1. Annotated as-built wiring</a></li>
+<li><a href="#2-rev-a-channels-and-current-path">2. Rev A channels and current path</a></li>
+<li><a href="#3-line-adj-sensor-and-transformer-source">3. Line Adj sensor and transformer source</a></li>
+<li><a href="#4-rev-b-integrated-design">4. Rev B integrated design</a></li>
+<li><a href="#5-switchsense-and-housing">5. SwitchSense and housing</a></li>
+</ul>
+</div>
+</nav><main><h1 id="hardware-and-the-modified-rev-a-prototype">Hardware and the modified Rev A prototype</h1>
+<h2 id="design-evidence-as-built-annotations-and-rev-b-review">Design evidence, as-built annotations and Rev B review</h2>
+<p><strong>Release:</strong> v0.1.0-experimental<br>
+<strong>Status:</strong> Original Rev A drawing retained as history; reported modifications distinguished from verified native design.</p>
+<h2 id="executive-summary">Executive summary</h2>
+<p>The original Rev A schematic is not the complete wiring of David's running prototype. Two important changes are the host-side 3.3 V dead-bug regulator powered from host 5 V, and conversion of the former FIL_LO J4/AIN3 cell to a DC-coupled current input. The annotated drawing below records those changes without inventing the unidentified regulator's pinout or installed capacitors.</p>
+<p>Read the <a href="hookup.html">hookup and wafer takeoff guide</a> alongside this hardware record. It retains the selector landing-point and de-energized continuity schedule, corrects J4 for the daughterboard, and marks the Line Adj primary terminal pair incomplete pending photo/verification.</p>
+<h2 id="1-annotated-as-built-wiring">1. Annotated as-built wiring</h2>
+<p><img alt="Reported Rev A modifications; uncertain details marked" src="rev_a_as_built.svg" /></p>
+<p>The host regulator sits on the <strong>CYD side</strong> of the Pod isolation barrier. It is distinct from original Pod regulator U8 on the isolated measurement side. David reports deriving 3.3 V from host 5 V. The exact regulator MPN, physical pins, host-rail connection points, output-load connections, startup sequence and installed capacitor values are unconfirmed. Its datasheet reportedly calls for 1 uF on input and output; that is a requirement to check against the identified device, not evidence that capacitors are fitted. Verify the host return and USB/backfeed behavior before using this as a wiring recipe. Never join HOST_GND and POD_GND across the barrier.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Original Rev A</th>
+<th>Reported modification</th>
+<th>Remaining confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host isolator supply expected from CYD 3.3 V</td>
+<td>Added dead-bug 3.3 V regulator from host 5 V</td>
+<td>MPN, pinout, mounting, actual input/output connections, decoupling, startup and backfeed</td>
+</tr>
+<tr>
+<td>J4 FIL_LO / AIN3 AC voltage cell</td>
+<td>2 ohm AMC3301 differential current output, DC coupled</td>
+<td>Installed output polarity, continuity, current-path coverage and final population</td>
+</tr>
+<tr>
+<td>FIL_LO A0/A1/B0/B1: 1 Mohm</td>
+<td>Four 75 kohm 0.1% Susumu RG3216P-7502-B-T5</td>
+<td>Corresponding refs R401/R402/R404/R405; verify on physical board</td>
+</tr>
+<tr>
+<td>FIL_LO A2/B2: coupling capacitors</td>
+<td>Two 0 ohm links, candidate RC1206JR-070RL</td>
+<td>Former capacitor refs C404/C405; verify installed links</td>
+</tr>
+<tr>
+<td>FIL_LO local 0603 feedback/pedestal/filter parts</td>
+<td>Retained: RL/RP 200 kohm, RF 100 kohm, CP/CF 100 pF</td>
+<td>Verify no additional undocumented changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../hardware/rev-a-original/BOM-as-modified.csv">as-modified BOM</a> is the original design inventory plus those explicit changes and unknown host-side additions. The <a href="../hardware/plate-current/BOM-source.csv">through-hole current-board BOM</a> is separate. Parts in a design BOM are not proof of their installed identity. The optional shunt candidates in older notes are not interchangeable without fresh calibration and qualification.</p>
+<h2 id="2-rev-a-channels-and-current-path">2. Rev A channels and current path</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>ADC</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 BIAS_HI</td>
+<td>AIN0</td>
+<td>Bias high range</td>
+</tr>
+<tr>
+<td>J2 BIAS_LO</td>
+<td>AIN1</td>
+<td>Bias low range</td>
+</tr>
+<tr>
+<td>J3 FIL_HI</td>
+<td>AIN2</td>
+<td>Every filament measurement</td>
+</tr>
+<tr>
+<td>Modified J4, formerly FIL_LO</td>
+<td>AIN3</td>
+<td>DC-coupled plate current from 2 ohm AMC3301 board</td>
+</tr>
+<tr>
+<td>J5 GRID_SIG</td>
+<td>AIN4</td>
+<td>Grid excitation fundamental and waveform</td>
+</tr>
+<tr>
+<td>J6 PLATE</td>
+<td>AIN5</td>
+<td>Plate voltage</td>
+</tr>
+<tr>
+<td>J7 SCREEN</td>
+<td>AIN6</td>
+<td>Screen voltage</td>
+</tr>
+<tr>
+<td>J8 Line Adj (<code>LINE_AUX</code> in firmware)</td>
+<td>AIN7</td>
+<td>Isolated Line Adj sensing path; verify actual fitted sensor</td>
+</tr>
+</tbody>
+</table></div>
+<p>The daughterboard shunt is in the verified plate-current series path; its high side can sit at hazardous plate potential. The AMC3301 isolated low side is powered from the Pod isolated rail and returns to POD_GND. OUTP/OUTN feed the positive/negative J4 differential inputs; final connector pin/polarity must be checked on the actual assembly. The nominal 2 ohm shunt, 8.2 amplifier gain and 2/3 Pod gain give 10.9333 mV/mA at the ADC around 1.500 V. The +/-125 mA limit applies to instantaneous current, not just the displayed mean. The plate-cap path may bypass the front-post shunt. Verify every relevant tube routing with the tester unplugged and discharged.</p>
+<p>The through-hole current-board PCB layout is withheld: the source baseline has 23 DRC findings, 20 unconnected items and two schematic/PCB net conflicts. Its schematic and BOM are provided for review; those findings must be resolved against the actual assembly before reproducing the board. This publication does not infer that the source layout is the exact installed artwork.</p>
+<h2 id="3-line-adj-sensor-and-transformer-source">3. Line Adj sensor and transformer source</h2>
+<p>“Line Adj” means transformer-primary true-RMS voltage after the line-adjust rheostat. It is distinct from incoming mains, and from the original meter's P7-selected incoming-line context. Public schematic/PCB electrical labels use <code>LINE_ADJ</code>; legacy firmware channel/telemetry/calibration identifiers retain <code>LINE_AUX</code> for compatibility. The dashboard label is “Line Adj.”</p>
+<p>David's best-found transformer source was the <a href="https://www.amazon.com/dp/B0G1S9V4D8">EC Buying 5Pcs ZMPT101B active-output voltage-transformer module, ASIN B0G1S9V4D8</a>. He identifies it as the ZMPT101B/LM358 donor module. This recommendation concerns <strong>harvesting the transformer</strong> for the passive Line Adj board, not assuming the complete inexpensive powered module is mains-safe. Current availability, price, authenticity and insulation qualification are unverified. Verify the donor's actual transformer and pinout before use.</p>
+<p>The passive source design uses ZMPT101K-compatible pads and a ZMPT101B candidate; earlier notes give a 12.7 by 10 mm pin grid. Confirm the actual donor, body clearance, winding isolation, ratio, burden, working/transient voltage and thermal limits against manufacturer information. The original design's 200 ohm burden differs from cited manufacturer characterization conditions and requires empirical calibration. A powered LM358 module used on a direct CYD IO39 test path is a separate implementation: it must not be confused with the passive transformer's secondary feeding Pod J8. Available records do not establish the final installed line-sensor wiring; that is an as-built confirmation item.</p>
+<h2 id="4-rev-b-integrated-design">4. Rev B integrated design</h2>
+<p>Rev B integrates line sensing, isolated power, a 0.5 ohm AMC3301 current input, SPI-controlled range selection, pedestal self-test and status indication. It has <strong>never been built or bench validated</strong>. <a href="../hardware/rev-b/Hickok-Pod-RevB.kicad_pro">Editable source</a>, <a href="../hardware/rev-b/RevB-parts.csv">engineering BOM</a>, <a href="../hardware/rev-b/RevB-channels.csv">channel map</a>, <a href="../hardware/rev-b/RevB-harness.csv">harness review</a> and <a href="../hardware/rev-b/RevB-review.csv">open review items</a> describe the design evidence. Its MPNs and footprints are candidates pending qualification; this is not an assembly-order release.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rev B ADC</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AIN0</td>
+<td>Line Adj</td>
+</tr>
+<tr>
+<td>AIN1</td>
+<td>Bias, two switched ranges</td>
+</tr>
+<tr>
+<td>AIN2</td>
+<td>Pedestal monitor/self-test</td>
+</tr>
+<tr>
+<td>AIN3</td>
+<td>Filament, two switched ranges</td>
+</tr>
+<tr>
+<td>AIN4</td>
+<td>Grid</td>
+</tr>
+<tr>
+<td>AIN5 / AIN6</td>
+<td>Plate / screen voltage</td>
+</tr>
+<tr>
+<td>AIN7</td>
+<td>Plate current, 0.5 ohm shunt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rev B's current sensitivity is 2.73333 mV/mA; nominal instantaneous span is +/-500 mA. Its calibration namespace is <code>pod_cal_revb_l0</code>, intentionally independent of Rev A. A three-byte SPI transaction latches SELFTEST at bit 0, filament RANGE_SEL at bit 1, BIAS_SEL at bit 2 and status LED at bit 7. Matched power-source shunts and the CAL/NORM harness require physical review, including incorrect shunt states, cable swaps, USB backfeed, startup and fault behavior. Static connectivity checks cannot qualify those conditions.</p>
+<h2 id="5-switchsense-and-housing">5. SwitchSense and housing</h2>
+<p>The published native board is the Rev D <strong>header-equipped hand-etch</strong> variant reported built and installed. Superseded alternatives and unbuilt layouts are omitted. The eight optical pairs feed a PCF8574 at 0x20. The installed order P1, P2, P3, P4NL, P4L, P5, P6, P7 maps to bits <strong>3, 4, 2, 5, 1, 6, 0, 7</strong>. Beam clear reads zero; a blocked beam reads one. CAD names run in the opposite physical direction; use the installed map when interpreting firmware.</p>
+<p>J1 uses a reversing four-wire cable; the board has no reverse-cable protection. Verify connector numbering against the actual CYD and board with power off. The CYD I2C interface uses GPIO32 SDA and GPIO25 SCL, 3.3 V and host ground. The reported hand-etch build omits R31/R32 and uses CYD pull-ups. A later intermittent J1 connection remains a known issue; validate all optical clear/blocked states, bright-light response and bus rise times after repair. Optical state alone does not prove the tester's electrical contacts closed.</p>
+<p>OpenSCAD housing, bar-reference dimensions, snap spacer source and corresponding housing/spacer STLs are included under <code>hardware/switch-sense/housing/</code>. They are prototype mechanical artifacts, not validated insulation, flame or fit specifications. The bar source is a fit reference, not an instruction to replace the original bar. Recheck travel, adhesion, clearance, cable strain relief and full return of every button after installation.</p></main></div></body></html>

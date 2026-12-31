@@ -1,0 +1,11 @@
+Assembly / item,Quantity per prototype,Evidence / source inventory,Status / unknowns
+Modified Rev A Pod,1,rev-a-original/BOM-as-modified.csv,Original board plus explicit current-cell restuff and unidentified host regulator/caps
+Current daughterboard,1,plate-current/BOM-source.csv,2 ohm AMC3301 through-hole design; source PCB withheld pending findings resolution
+CYD display,1,Hosyond E32R35T-family 3.5 inch 480x320 SPI display,Exact manufacturer/order MPN and hardware revision unconfirmed; verify board pinout
+SwitchSense board,1,switch-sense/BOM-source.csv,Installed Rev D header-equipped hand-etch design; verify as-installed optical bit map and connector repair
+Housing and snap spacers,As required,switch-sense/housing/,Original prototype CAD/STLs; actual printed polymer and installed spacer inventory unconfirmed
+Harnesses and strain relief,UNCONFIRMED,docs/hardware.md and applicable board drawing,Final Rev A point-to-point schedule and connector population require as-built tracing
+Power supply / enclosure / guards,UNCONFIRMED,Qualified as-built design required,No generic supply or enclosure inferred; preserve isolation and check backfeed/fault behavior
+Passive Line Adj board,"Optional fallback, not confirmed installed",line-aux/Hickok-LineSense.kicad_sch,"Separate from powered LM358 IO39 implementation; qualify burden, ratio and insulation"
+Line Adj donor transformer,1 if passive board adopted,https://www.amazon.com/dp/B0G1S9V4D8,ZMPT101B harvested from EC Buying module; availability/authenticity/insulation unverified
+Rev B integrated alternative,1,rev-b/RevB-parts.csv,"UNBUILT / UNVALIDATED alternative to modified Rev A arrangement, not an additional required Pod"

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v0.1.0-experimental</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#initial-public-source-release">Initial public source release</a></li>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#1-included">1. Included</a></li>
+<li><a href="#2-experimental-limits">2. Experimental limits</a></li>
+</ul>
+</div>
+</nav><main><h1 id="v010-experimental">v0.1.0-experimental</h1>
+<h2 id="initial-public-source-release">Initial public source release</h2>
+<h2 id="executive-summary">Executive summary</h2>
+<p>This source release shares David Shuman's Hickok 539A CYD companion and an unbuilt Rev B design. It retains the factory meters and controls, with modified Rev A firmware for the 2 ohm AMC3301 current daughterboard and a separate experimental Rev B profile.</p>
+<h2 id="1-included">1. Included</h2>
+<ul>
+<li>Two explicit firmware profiles, optional read-only Wi-Fi telemetry, host tests and build instructions.</li>
+<li>Rev A modification record, annotated wiring, as-modified BOM, current-board schematic/BOM and historical original Pod design.</li>
+<li>Rev B editable native schematic/PCB, schematic PDF, engineering BOM, harness/channel map and first-article qualification checklist.</li>
+<li>Installed SwitchSense hand-etch design, housing CAD/STLs, per-channel calibration guide and independently computed effective Gm description.</li>
+<li>Line Adj naming, public Amazon transformer-donor link, scoped licenses, retained third-party notices, synchronized Markdown/HTML and source audit inventory.</li>
+</ul>
+<h2 id="2-experimental-limits">2. Experimental limits</h2>
+<p>Rev B has never been built or physically validated. Exact public firmware images have not been flashed or hardware tested. Rev A host regulator/capacitor details and final line-sensor wiring need confirmation. The through-hole current-board PCB is withheld because the source has unresolved DRC, connectivity and parity findings; its schematic/BOM remain for review. SwitchSense has a reported intermittent connector. No claim of certification, universal Gm accuracy, safe installation or production readiness is made.</p>
+<p>No Gerbers, assembly placement/order package, flashable binary, private history, credentials, session logs, unlicensed manuals, acquired logos or vendor 3D models are distributed. The source can generate future fabrication outputs after a qualified first article and electrical review. See the <a href="README.html">README</a>, <a href="docs/validation.html">validation</a> and <a href="docs/qualification.html">qualification checklist</a>.</p></main></div></body></html>
