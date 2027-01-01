@@ -9,5 +9,3 @@ C5 C8,2,100 nF X7R 25V min,Radial TH (5.00mm leads / 5.08mm PCB),K104K10X7RF53H5
 C3 C7,2,1 uF X7R 25V min,Radial TH (5.00mm leads / 5.08mm PCB),FG28X7R1E105KRT00,DigiKey,Bulk bypass (DCDC_OUT / VDD),"Listed part 25 VDC +/-10%. C3 sees up to 4.65 V relative to HGND. C7 sees 3.3 V nominal relative to POD_GND. Check effective capacitance under DC bias. 50 VDC is also acceptable. See TI AMC3301 Table 7-2."
 J1,1,2-pos 5.08mm terminal,TH 5.08mm,282836-2,DigiKey,High-voltage PLATE CURRENT posts input,"Matches Pod board J1-J8"
 J2,1,4-pos 2.54mm header,TH 2.54mm,61300411121,DigiKey,Low-voltage output to Pod #1 (OUTN/OUTP/+3V3_ISO/POD_GND),"Standard 0.1 in header"
-POD-FIL_LO-R,4,75 kOhm 0.1% 1/4W,1206 SMD (on Pod #1),RG3216P-7502-B-T5,DigiKey,Pod #1 FIL_LO restuff (R401 R402 R404 R405),"Sets RA=150k with existing RF=100k (gain 0.667x); Susumu 408-RG3216P-7502-B-T5CT-ND"
-POD-FIL_LO-JMP,2,0 Ohm jumper,1206 SMD (on Pod #1),RC1206JR-070RL,DigiKey,Pod #1 FIL_LO restuff (replaces C100n at A2 B2),"Converts FIL_LO to DC-coupled differential"

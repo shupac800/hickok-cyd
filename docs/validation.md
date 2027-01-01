@@ -29,7 +29,7 @@ These are results from KiCad 10.0.8's own checks. ERC checks the schematic. DRC 
 
 | Design | ERC messages | DRC messages | Unconnected | Notes |
 | --- | ---: | ---: | ---: | --- |
-| Rev A Pod | 3 | 0 | 0 | The three are warnings about how power labels are named |
+| Rev A Pod | 2 | 0 | 0 | Both are warnings about how power labels are named |
 | Rev B Pod | 0 | 0 | 0 | |
 | Line-voltage board | 0 | 0 | 0 | |
 | SwitchSense | 0 | 26 | 0 | All 26 are unused copper areas that help toner stick |
@@ -37,9 +37,10 @@ These are results from KiCad 10.0.8's own checks. ERC checks the schematic. DRC 
 
 Passing these checks means that the layout matches the schematic and keeps the set clearances. It does not show that the circuit works or is safe.
 
-The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with two exceptions:
+The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with these exceptions:
 
-- **Mounting holes.** The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. All traces, pads and parts stayed where they were.
+- **Mounting holes.** The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. This step moved no traces, pads or parts.
+- **Rev A Pod circuit.** Six parts at J4 now have the plate-current values used in the working unit. A regulator (U10) and two capacitors (C16, C17) were added to make 3.3 V on the display side, and J10 pin 1 was disconnected. The working unit has the same regulator circuit, wired on by hand. A netlist comparison found no other connection changed.
 - **Plate-current board.** Spare copper was removed from the isolation gap, from around one mounting hole and from the board edge. Every circuit connection is intact, with 7.85 mm between the two sides.
 
 | Board | Size before | Size now | Closest tester-side copper to a 7 mm washer, before | Now |
@@ -49,7 +50,7 @@ The files were edited slightly for publication: names, notes and title blocks ch
 | Rev B Pod | 109 x 150 mm | 109 x 156 mm | 6.1 mm | 8.2 mm |
 | Line-voltage board | 82 x 40 mm | unchanged | 7.2 mm | 7.2 mm |
 
-These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. Spacing was measured in the layout only; no board has been tested at high voltage.
+These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. The rules also check the gap between the display side and tester side: at least 6.0 mm on the Rev A Pod, limited by the pins of its isolated converter, and 7.8 mm on the plate-current board. Spacing was measured in the layout only; no board has been tested at high voltage.
 
 Details are in [`validation-hardware.json`](validation-hardware.json) and [`validation-geometry.json`](validation-geometry.json). The geometry file records the comparison made before the outlines and holes were changed.
 

@@ -1,5 +1,14 @@
 # Release notes
 
+## Unreleased
+
+- **Rev A Pod, plate current:** the schematic, layout and PDF now show the J4 parts used in the working unit. J4 is marked `PLATE_I LV` instead of `FIL_LO`.
+- **Rev A Pod, 3.3 V supply:** a second AMS1117-3.3 (U10, with C16 and C17) now makes the display-side 3.3 V from the 5 V input. J10 pin 1 is no longer connected. The other J10 pins have not moved. This layout has not been made.
+- **Safety:** the hardware guide now says how to insulate the display, and why.
+- **Wiring:** the guide now gives the line-voltage connection points for the Mean Well supply.
+- **KiCad rules:** design checks now cover the isolation gap on the Rev A Pod and plate-current board, and all copper near Rev B's tester-side mounting holes.
+- **BOMs:** added one for the line-voltage board, removed Pod parts that were listed twice, and corrected a Rev B footprint name.
+
 ## v0.1.2, January 1, 2027
 
 A touchscreen readout for the Hickok 539A tube tester. This is still an experimental release. **Use these board files instead of the ones in v0.1.0 and v0.1.1**, where some mounting holes are too close to high voltage for metal screws.

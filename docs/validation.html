@@ -79,10 +79,10 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <tbody>
 <tr>
 <td>Rev A Pod</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td>The three are warnings about how power labels are named</td>
+<td>Both are warnings about how power labels are named</td>
 </tr>
 <tr>
 <td>Rev B Pod</td>
@@ -115,9 +115,10 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tbody>
 </table></div>
 <p>Passing these checks means that the layout matches the schematic and keeps the set clearances. It does not show that the circuit works or is safe.</p>
-<p>The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with two exceptions:</p>
+<p>The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with these exceptions:</p>
 <ul>
-<li><strong>Mounting holes.</strong> The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. All traces, pads and parts stayed where they were.</li>
+<li><strong>Mounting holes.</strong> The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. This step moved no traces, pads or parts.</li>
+<li><strong>Rev A Pod circuit.</strong> Six parts at J4 now have the plate-current values used in the working unit. A regulator (U10) and two capacitors (C16, C17) were added to make 3.3 V on the display side, and J10 pin 1 was disconnected. The working unit has the same regulator circuit, wired on by hand. A netlist comparison found no other connection changed.</li>
 <li><strong>Plate-current board.</strong> Spare copper was removed from the isolation gap, from around one mounting hole and from the board edge. Every circuit connection is intact, with 7.85 mm between the two sides.</li>
 </ul>
 <div class="table-wrap"><table>
@@ -161,7 +162,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tr>
 </tbody>
 </table></div>
-<p>These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. Spacing was measured in the layout only; no board has been tested at high voltage.</p>
+<p>These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. The rules also check the gap between the display side and tester side: at least 6.0 mm on the Rev A Pod, limited by the pins of its isolated converter, and 7.8 mm on the plate-current board. Spacing was measured in the layout only; no board has been tested at high voltage.</p>
 <p>Details are in <a href="validation-hardware.json"><code>validation-hardware.json</code></a> and <a href="validation-geometry.json"><code>validation-geometry.json</code></a>. The geometry file records the comparison made before the outlines and holes were changed.</p>
 <h2 id="4-not-tested">4. Not tested</h2>
 <ul>

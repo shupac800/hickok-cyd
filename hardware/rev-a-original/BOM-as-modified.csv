@@ -1,17 +1,17 @@
 Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Notes
-3,C1 C2 C3,10u,CL21A106KAYNNNE,C_0805_2012Metric,,C15850,
-1,C4,22u,CL21A226MAQNNNE,C_0805_2012Metric,,C45783,
+4,C1 C2 C3 C16,10u,CL21A106KAYNNNE,C_0805_2012Metric,,C15850,
+2,C4 C17,22u,CL21A226MAQNNNE,C_0805_2012Metric,,C45783,
 2,C5 C6,1u,CL10A105KB8NNNC,C_0603_1608Metric,,C15849,
 19,C7 C8 C9 C10 C11 C12 C13 C14 C15 C101 C103 C201 C203 C303 C403 C503 C603 C703 C803,100n,CC0603KRX7R9BB104,C_0603_1608Metric,,C14663,
 12,C301 C302 C401 C402 C501 C502 C601 C602 C701 C702 C801 C802,100p,CL10C101JB8NNNC,C_0603_1608Metric,,C14858,
 4,C304 C305 C504 C505,100n,CC1206KKX7RYBB104,C_1206_3216Metric,,C106241,
-2,C404 C405,0 ohm link,RC1206JR-070RL,C_1206_3216Metric,,,Changed from the Rev A schematic for plate-current input
+2,C404 C405,0 ohm link,RC1206JR-070RL,C_1206_3216Metric,,,Carries the plate-current signal. Not a capacitor
 1,D1,GREEN,KT-0805G,LED_0805_2012Metric,,C2297,
 16,D101 D102 D201 D202 D301 D302 D401 D402 D501 D502 D601 D602 D701 D702 D801 D802,BAV199,BAV199LT1G,SOT-23,,C145516,
 1,FB1,BEAD,GZ2012D601TF,L_0805_2012Metric,,C1017,
 4,H1 H2 H3 H4,M3,,MountingHole_3.2mm_M3,,,"Mounting hole, no part"
 8,J1 J2 J3 J5 J6 J7 J8 J9,2-way screw terminal,2-way 5.08 mm screw terminal,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",,,
-1,J4,2-way screw terminal,2-way 5.08 mm screw terminal,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",,,"Used for plate current, not filament"
+1,J4,2-way screw terminal,2-way 5.08 mm screw terminal,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",,,"Output of the plate-current board. Low voltage only"
 1,J10,7-pin header,1x7 2.54 mm pin header,PinHeader_1x07_P2.54mm_Vertical,,,
 1,PS1,F0505S-1WR3,F0505S-1WR3 (EVISUN),Converter_DCDC_TRACO_TEA1-xxxxHI_THT,,C7465182,
 1,R1,10k,0603WAF1002T5E,R_0603_1608Metric,,C25804,
@@ -25,7 +25,7 @@ Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Not
 1,R207,330k,ERA-3AEB334V,R_0603_1608Metric,0.1%,C445641,
 6,R307 R308 R607 R608 R707 R708,30k,RT0603BRD0730KL,R_0603_1608Metric,0.1%,C723585,
 3,R309 R609 R709,15k,RT0603BRD0715KL,R_0603_1608Metric,0.1%,C326733,
-4,R401 R402 R404 R405,75 kohm,RG3216P-7502-B-T5,R_1206_3216Metric,"0.1%, 1/4 W",,Changed from the Rev A schematic for plate-current input
+4,R401 R402 R404 R405,75 kohm,RG3216P-7502-B-T5,R_1206_3216Metric,"0.1%, 1/4 W",,For the plate-current input
 2,R407 R408,200k,RT0603BRD07200KL,R_0603_1608Metric,0.1%,C728585,
 1,R409,100k,RT0603BRD07100KL,R_0603_1608Metric,0.1%,C122538,
 2,R507 R508,1M,RT0603BRD071ML,R_0603_1608Metric,0.1%,C326730,
@@ -36,10 +36,8 @@ Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Not
 1,U5,MCP3208,MCP3208-BI/SL,SOIC-16_3.9x9.9mm_P1.27mm,,C2979740,
 1,U6,ISO7741DWR,ISO7741DWR,SOIC-16W_7.5x10.3mm_P1.27mm,,C571196,
 1,U7,74LVC1G125,SN74LVC1G125DBVR,SOT-23-5,,C23654,
-1,U8,AMS1117-3.3,AMS1117-3.3,SOT-223-3_TabPin2,,C6186,
+2,U8 U10,AMS1117-3.3,AMS1117-3.3,SOT-223-3_TabPin2,,C6186,
 1,U9,REF3030,REF3030AIDBZR,SOT-23,,C38423,
 0,C102 C202,DNP,,C_0603_1608Metric,,,Leave empty
 0,R104 R105 R106 R204 R205 R206,DNP,,R_1206_3216Metric,,,Leave empty
-1,added,AMS1117-3.3,AMS1117-3.3,SOT-223-3_TabPin2,,C6186,Same part as U8. Only if you do not take 3.3 V from the display. See docs/hardware.md section 4.
-2,added,Capacitors for that regulator,,,,,Values from the regulator datasheet
 1,separate board,Plate-current board,,,,,See ../plate-current/BOM-source.csv

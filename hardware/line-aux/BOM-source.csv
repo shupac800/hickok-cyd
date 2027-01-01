@@ -1,0 +1,7 @@
+Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Notes
+4,R1 R2 R3 R4,15k,,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Metal film, 1% or better, 0.25 W or more, 250 V or more",,At line voltage. For example Vishay MBB0207 or Yageo MFP series. Check the voltage rating of the part you order
+1,R5,200R,,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,"Metal film, 1% or better, 0.25 W",,
+0,R6,DNP,,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,,,Leave empty. Spare position in parallel with R5
+1,T1,ZMPT101K,Zeming ZMPT101K,Transformer_Zeming_ZMPT101K,2 mA : 2 mA,C3034722,"Insulates the line from the Pod, so buy it from a known supplier. ZMPT101B (LCSC C111858) fits the same pads"
+2,J1 J2,2-way screw terminal,2-way 5.08 mm screw terminal,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",J1: rated for line voltage,,J1 is the line input. J2 goes to Pod J8
+4,H1 H2 H3 H4,M3,,MountingHole_3.2mm_M3,,,"Mounting hole, no part"

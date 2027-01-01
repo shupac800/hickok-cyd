@@ -86,9 +86,23 @@ The line-voltage board's input (J1) connects across the primary of the power tra
 
 After wiring, the reading should follow the LINE ADJUST knob and should *not* change source when you press P7.
 
-## 5. Making the harness
+## 5. Supply for the display
 
-- Use wire and connectors rated for at least 600 V. Use mains-rated wire for the line-voltage board's input.
+The Mean Well IRM-10-5 that powers the display and Pod needs line voltage from inside the tester. Rev A uses a separate module. On Rev B the module is on the board, and these wires go to J2.
+
+| Wire | Tester connection | Rev B J2 pin |
+| --- | --- | --- |
+| Neutral | The lug on the LINE ADJUST control (R13) where the line cord's neutral attaches | 1 |
+| Hot | The *switched* lug of the POWER switch, so the supply turns off with the tester | 2 |
+
+- On Rev A, put a 500 mA slow-blow fuse in the hot wire, close to the switch. Rev B has this fuse on the board.
+- Take neutral from the line cord's side of R13, not from the wiper or the transformer side. The supply should see full line voltage wherever LINE ADJUST is set.
+- Run these as a separate pair. Do not share them with the line-voltage board's wires.
+- **With the tester unplugged**, trace both wires back to the plug by continuity. An old two-prong cord, or one that has been replaced, may have hot and neutral swapped. The fuse and the switch must both be in the hot side.
+
+## 6. Making the harness
+
+- Use wire and connectors rated for at least 600 V. Use mains-rated wire for the line-voltage board's input and the display supply.
 - Label both ends of every wire with its Pod terminal and tester connection point.
 - Keep wires away from tubes, power resistors and moving switch parts. Fix them so they cannot pull on the solder lugs.
 - Keep the two filament leads together. Keep the line-voltage wires away from everything else.
@@ -97,7 +111,7 @@ After wiring, the reading should follow the LINE ADJUST knob and should *not* ch
 
 Then work through the [first power-up checklist](bring-up.md) before you plug in the tester.
 
-## 6. Rev B connections
+## 7. Rev B connections
 
 Rev B has never been built, so this wiring has not been tried. All connections go through the 16-position connector J1. The circuit points are the same as for Rev A.
 
@@ -117,4 +131,4 @@ Rev B has never been built, so this wiring has not been tried. All connections g
 | 15 | `PLATE_IN` | PLATE CURRENT post, supply side |
 | 16 | `HGND` | PLATE CURRENT post, tube side. At plate voltage despite the "GND" in its name |
 
-J2 is a separate line-power input for the board's own supply: pin 1 is neutral, taken ahead of R13, and pin 2 is switched hot. Do not share its wires with J1 pins 1 and 2. J10 goes to the display. The [harness table](../hardware/rev-b/RevB-harness.csv) has the full list.
+J2 is a separate line-power input for the board's own supply. See [section 5](#5-supply-for-the-display). J10 goes to the display. The [harness table](../hardware/rev-b/RevB-harness.csv) has the full list.

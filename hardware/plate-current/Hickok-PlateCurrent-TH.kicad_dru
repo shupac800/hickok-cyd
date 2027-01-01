@@ -3,3 +3,7 @@
 (rule "any copper to mounting holes, metal hardware"
  (condition "A.NetName != '' && B.Type == 'Pad' && B.memberOfFootprint('H*')")
  (constraint physical_hole_clearance (min 8.6mm)))
+# Limited by the AMC3301 pad spacing, which leaves 7.85 mm.
+(rule "plate side to Pod side"
+ (condition "(A.NetName == 'PLATE_IN' || A.NetName == 'HGND' || A.NetName == 'SHUNT_*' || A.NetName == 'HLDO_*' || A.NetName == 'DCDC_OUT') && !(B.NetName == 'PLATE_IN' || B.NetName == 'HGND' || B.NetName == 'SHUNT_*' || B.NetName == 'HLDO_*' || B.NetName == 'DCDC_OUT') && B.NetName != ''")
+ (constraint clearance (min 7.8mm)))

@@ -45,7 +45,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <pre><code class="language-text">idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
 </code></pre>
 <p>You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append <code>-DPOD_WIFI=ON</code> and use a new folder name such as <code>build-rev-a-wifi</code>.</p>
-<p>An unmodified Rev A board is not supported. It needs the <a href="hardware.html#3-rev-a-changes-needed-for-plate-current">J4 changes</a>.</p>
+<p>A Rev A board made from the v0.1.2 files or earlier needs the <a href="hardware.html#3-plate-current-on-rev-a">J4 changes</a>. Without them, plate current and Gm will be wrong.</p>
 <h2 id="2-load-it-onto-the-display">2. Load it onto the display</h2>
 <p><strong>Disconnect the display from the Pod and the tester first.</strong> Then connect USB and run this, using your own port and build folder:</p>
 <pre><code class="language-text">idf.py -B build-rev-a -p COM3 flash monitor

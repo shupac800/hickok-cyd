@@ -14,7 +14,7 @@ There are two versions of the main measurement board, called the **Pod**.
 
 | Version | Status | Choose it if |
 | --- | --- | --- |
-| **Rev A** | Built and working in a 539A, with the part changes listed in the [hardware guide](docs/hardware.md#3-rev-a-changes-needed-for-plate-current) | You want the version that has been shown to work |
+| **Rev A** | Built and working in a 539A, using the circuit in these files. This exact board layout is newer and has not been made | You want the version that has been shown to work |
 | **Rev B** | Design only. It puts nearly everything on one board, and the layout passes KiCad's checks, but nobody has built one | You are willing to debug a new board |
 
 Start with Rev A unless you want a development project. The two versions use different firmware builds, wiring and calibration.
@@ -55,6 +55,8 @@ The [system BOM](hardware/system-bom.csv) lists the same assemblies in spreadshe
 
 Hickok made many testers, and this design is specific to the 539A. Other models differ in voltages, signal levels and switching even when the front panel looks similar. You would need to trace that model's schematic and check every input range.
 
+The 539A and this design assume a line voltage of about 120 V. In a 220-240 V country, run the tester from a step-down transformer, as it already requires. The Rev A firmware accepts Line Adj calibration only between 110 and 130 V.
+
 ## Results so far
 
 These readings were taken with Rev A. The tester's own meter is shown for comparison.
@@ -68,7 +70,8 @@ These readings were taken with Rev A. The tester's own meter is shown for compar
 
 ## Known problems
 
-- **Two board layouts were changed for this release, and the new versions have not been made.** The Rev A Pod and plate-current boards are larger, so that metal mounting screws stay clear of high voltage. Spare copper was also removed from the plate-current board's isolation gap. The circuit traces are the same as on the boards that were tested.
+- **The Rev A Pod and plate-current layouts have been changed since the working boards were made, and the new versions have not been built.** Both are larger, so that metal mounting screws stay clear of high voltage. The Pod gained a regulator that the working board has wired on by hand. Spare copper was removed from the plate-current board's isolation gap.
+- **The Pod's isolated converter has no rated working voltage.** The display must be mounted so that only its glass can be touched. See [insulate the display](docs/hardware.md#insulate-the-display).
 - **Connection points must be found on your own chassis.** The wiring guide names each point by circuit location. It has no photos of the actual solder lugs.
 - **Tubes with a plate cap may show no plate current.** On the 539A the plate-cap lead appears to bypass the point where current is measured.
 - **This firmware release has not been run on a display.** It compiles and passes its tests on a PC, and an earlier build works in a 539A.

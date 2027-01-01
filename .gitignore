@@ -10,3 +10,4 @@ hardware/**/qa/
 *.elf
 *.bin
 *.map
+temp.md

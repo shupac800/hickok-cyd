@@ -46,7 +46,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <tbody>
 <tr>
 <td><strong>Rev A</strong></td>
-<td>Built and working in a 539A, with the part changes listed in the <a href="docs/hardware.html#3-rev-a-changes-needed-for-plate-current">hardware guide</a></td>
+<td>Built and working in a 539A, using the circuit in these files. This exact board layout is newer and has not been made</td>
 <td>You want the version that has been shown to work</td>
 </tr>
 <tr>
@@ -125,6 +125,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>With the tester unplugged and discharged, find the connection points and wire the harness. See the <a href="docs/hookup.html">wiring guide</a>.</li>
 </ol>
 <p>Hickok made many testers, and this design is specific to the 539A. Other models differ in voltages, signal levels and switching even when the front panel looks similar. You would need to trace that model's schematic and check every input range.</p>
+<p>The 539A and this design assume a line voltage of about 120 V. In a 220-240 V country, run the tester from a step-down transformer, as it already requires. The Rev A firmware accepts Line Adj calibration only between 110 and 130 V.</p>
 <h2 id="results-so-far">Results so far</h2>
 <p>These readings were taken with Rev A. The tester's own meter is shown for comparison.</p>
 <div class="table-wrap"><table>
@@ -160,7 +161,8 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <p><strong>The two meters disagree on the 6L6GC, and that is expected.</strong> The scale on the 539A's own meter assumes a fixed grid signal, nominally 0.25 V on range B. With the 6L6GC conducting, the actual signal dropped to 0.221 V. The touchscreen divides by the signal it measures, so it reads higher than the 539A's meter. The drop is probably caused by the tube's screen current; the <a href="docs/calibration.html#5-comparing-with-the-testers-meter">calibration guide</a> explains how. Only these two tubes have been compared, so treat the accuracy as unproven. Use the tester's own meter when you compare against the roll chart.</p>
 <h2 id="known-problems">Known problems</h2>
 <ul>
-<li><strong>Two board layouts were changed for this release, and the new versions have not been made.</strong> The Rev A Pod and plate-current boards are larger, so that metal mounting screws stay clear of high voltage. Spare copper was also removed from the plate-current board's isolation gap. The circuit traces are the same as on the boards that were tested.</li>
+<li><strong>The Rev A Pod and plate-current layouts have been changed since the working boards were made, and the new versions have not been built.</strong> Both are larger, so that metal mounting screws stay clear of high voltage. The Pod gained a regulator that the working board has wired on by hand. Spare copper was removed from the plate-current board's isolation gap.</li>
+<li><strong>The Pod's isolated converter has no rated working voltage.</strong> The display must be mounted so that only its glass can be touched. See <a href="docs/hardware.html#insulate-the-display">insulate the display</a>.</li>
 <li><strong>Connection points must be found on your own chassis.</strong> The wiring guide names each point by circuit location. It has no photos of the actual solder lugs.</li>
 <li><strong>Tubes with a plate cap may show no plate current.</strong> On the 539A the plate-cap lead appears to bypass the point where current is measured.</li>
 <li><strong>This firmware release has not been run on a display.</strong> It compiles and passes its tests on a PC, and an earlier build works in a 539A.</li>

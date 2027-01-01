@@ -23,8 +23,9 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><a href="#2-rev-a-connections">2. Rev A connections</a></li>
 <li><a href="#3-plate-current-board">3. Plate-current board</a></li>
 <li><a href="#4-line-voltage-board">4. Line-voltage board</a></li>
-<li><a href="#5-making-the-harness">5. Making the harness</a></li>
-<li><a href="#6-rev-b-connections">6. Rev B connections</a></li>
+<li><a href="#5-supply-for-the-display">5. Supply for the display</a></li>
+<li><a href="#6-making-the-harness">6. Making the harness</a></li>
+<li><a href="#7-rev-b-connections">7. Rev B connections</a></li>
 </ul>
 </div>
 </nav><main><h1 id="wiring-to-the-tester">Wiring to the tester</h1>
@@ -173,9 +174,38 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </ul>
 <p><strong>These wires carry line voltage.</strong> Trace both on your tester before connecting anything. Do not take a shortcut by tapping the front-panel line meter, because P7 switches what it reads.</p>
 <p>After wiring, the reading should follow the LINE ADJUST knob and should <em>not</em> change source when you press P7.</p>
-<h2 id="5-making-the-harness">5. Making the harness</h2>
+<h2 id="5-supply-for-the-display">5. Supply for the display</h2>
+<p>The Mean Well IRM-10-5 that powers the display and Pod needs line voltage from inside the tester. Rev A uses a separate module. On Rev B the module is on the board, and these wires go to J2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Wire</th>
+<th>Tester connection</th>
+<th>Rev B J2 pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutral</td>
+<td>The lug on the LINE ADJUST control (R13) where the line cord's neutral attaches</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Hot</td>
+<td>The <em>switched</em> lug of the POWER switch, so the supply turns off with the tester</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>Use wire and connectors rated for at least 600 V. Use mains-rated wire for the line-voltage board's input.</li>
+<li>On Rev A, put a 500 mA slow-blow fuse in the hot wire, close to the switch. Rev B has this fuse on the board.</li>
+<li>Take neutral from the line cord's side of R13, not from the wiper or the transformer side. The supply should see full line voltage wherever LINE ADJUST is set.</li>
+<li>Run these as a separate pair. Do not share them with the line-voltage board's wires.</li>
+<li><strong>With the tester unplugged</strong>, trace both wires back to the plug by continuity. An old two-prong cord, or one that has been replaced, may have hot and neutral swapped. The fuse and the switch must both be in the hot side.</li>
+</ul>
+<h2 id="6-making-the-harness">6. Making the harness</h2>
+<ul>
+<li>Use wire and connectors rated for at least 600 V. Use mains-rated wire for the line-voltage board's input and the display supply.</li>
 <li>Label both ends of every wire with its Pod terminal and tester connection point.</li>
 <li>Keep wires away from tubes, power resistors and moving switch parts. Fix them so they cannot pull on the solder lugs.</li>
 <li>Keep the two filament leads together. Keep the line-voltage wires away from everything else.</li>
@@ -183,7 +213,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Remove any jumpers you added during bench testing.</li>
 </ul>
 <p>Then work through the <a href="bring-up.html">first power-up checklist</a> before you plug in the tester.</p>
-<h2 id="6-rev-b-connections">6. Rev B connections</h2>
+<h2 id="7-rev-b-connections">7. Rev B connections</h2>
 <p>Rev B has never been built, so this wiring has not been tried. All connections go through the 16-position connector J1. The circuit points are the same as for Rev A.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -261,4 +291,4 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tr>
 </tbody>
 </table></div>
-<p>J2 is a separate line-power input for the board's own supply: pin 1 is neutral, taken ahead of R13, and pin 2 is switched hot. Do not share its wires with J1 pins 1 and 2. J10 goes to the display. The <a href="../hardware/rev-b/RevB-harness.csv">harness table</a> has the full list.</p></main></div></body></html>
+<p>J2 is a separate line-power input for the board's own supply. See <a href="#5-supply-for-the-display">section 5</a>. J10 goes to the display. The <a href="../hardware/rev-b/RevB-harness.csv">harness table</a> has the full list.</p></main></div></body></html>

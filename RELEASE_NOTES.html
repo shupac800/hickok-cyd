@@ -15,6 +15,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
+<li><a href="#unreleased">Unreleased</a></li>
 <li><a href="#v012-january-1-2027">v0.1.2, January 1, 2027</a><ul>
 <li><a href="#changes-since-v011">Changes since v0.1.1</a></li>
 <li><a href="#included">Included</a></li>
@@ -26,6 +27,15 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </ul>
 </div>
 </nav><main><h1 id="release-notes">Release notes</h1>
+<h2 id="unreleased">Unreleased</h2>
+<ul>
+<li><strong>Rev A Pod, plate current:</strong> the schematic, layout and PDF now show the J4 parts used in the working unit. J4 is marked <code>PLATE_I LV</code> instead of <code>FIL_LO</code>.</li>
+<li><strong>Rev A Pod, 3.3 V supply:</strong> a second AMS1117-3.3 (U10, with C16 and C17) now makes the display-side 3.3 V from the 5 V input. J10 pin 1 is no longer connected. The other J10 pins have not moved. This layout has not been made.</li>
+<li><strong>Safety:</strong> the hardware guide now says how to insulate the display, and why.</li>
+<li><strong>Wiring:</strong> the guide now gives the line-voltage connection points for the Mean Well supply.</li>
+<li><strong>KiCad rules:</strong> design checks now cover the isolation gap on the Rev A Pod and plate-current board, and all copper near Rev B's tester-side mounting holes.</li>
+<li><strong>BOMs:</strong> added one for the line-voltage board, removed Pod parts that were listed twice, and corrected a Rev B footprint name.</li>
+</ul>
 <h2 id="v012-january-1-2027">v0.1.2, January 1, 2027</h2>
 <p>A touchscreen readout for the Hickok 539A tube tester. This is still an experimental release. <strong>Use these board files instead of the ones in v0.1.0 and v0.1.1</strong>, where some mounting holes are too close to high voltage for metal screws.</p>
 <h3 id="changes-since-v011">Changes since v0.1.1</h3>

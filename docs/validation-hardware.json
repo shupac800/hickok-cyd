@@ -34,7 +34,7 @@
     "erc_before": 3,
     "erc_after": 3,
     "published_layout": {
-      "note": "Board enlarged and mounting holes moved; copper areas refilled. Traces, other pads and parts unchanged.",
+      "note": "Board enlarged and mounting holes moved. J4 parts changed to plate-current values. U10, C16 and C17 added and J10 pin 1 disconnected. All other connections unchanged; copper areas refilled.",
       "violations": {
         "count": 0,
         "types": {}
@@ -48,7 +48,9 @@
         100,
         112
       ],
-      "minimum_hole_center_to_tester_copper_mm": 12.64
+      "minimum_hole_center_to_tester_copper_mm": 12.64,
+      "erc": 2,
+      "minimum_display_to_tester_copper_gap_mm": 6.12
     }
   },
   "rev-b": {

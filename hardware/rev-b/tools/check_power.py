@@ -1,4 +1,10 @@
-'''Verify the Rev B power routes using the KiCad XML. No source or load simulation.'''
+'''Verify the Rev B power routes using the KiCad XML. No source or load simulation.
+
+First export the netlist, from the hardware/rev-b folder:
+    mkdir qa
+    kicad-cli sch export netlist --format kicadxml -o qa/netlist.xml Hickok-Pod-RevB.kicad_sch
+Then run: python tools/check_power.py
+'''
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import csv

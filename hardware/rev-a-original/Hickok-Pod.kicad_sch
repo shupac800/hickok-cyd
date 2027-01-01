@@ -10,6 +10,8 @@
 		(rev "A")
 		(company "Hickok-CYD")
 		(comment 1 "Bench simulator only until the hookup gates pass. Not a certified safety barrier.")
+		(comment 2 "J4 is now PLATE_I: R401 R402 R404 R405 = 75k, C404 C405 = 0R.")
+		(comment 3 "Added U10, C16, C17: display-side 3.3 V. Revised 2027-01-01 by Opus 5.6.")
 	)
 	(lib_symbols
 		(symbol "74xGxx:74LVC1G125"
@@ -4844,7 +4846,7 @@
 		)
 		(uuid "2011c5c3-374d-594c-861d-be9bfd57f39f")
 	)
-	(text "Each input string is three 1206 parts. Design limit: 300 V peak between any two input terminals or to POD_GND."
+	(text "Each input string is three 1206 parts. Design limit: 300 V peak between any two input terminals or to POD_GND, except J4 (low voltage only)."
 		(exclude_from_sim no)
 		(at 228.6 393.7 0)
 		(effects
@@ -4910,7 +4912,7 @@
 		)
 		(uuid "7ae25ed4-8f33-53fc-82cb-12511e6076e7")
 	)
-	(text "J10 HOST: 1 = 3V3 in, 2 = SCLK, 3 = MISO (high-Z while CS_N is high), 4 = MOSI, 5 = CS_N, 6 = HOST_GND, 7 = +5 V in. SPI mode 0, 3.3 V logic."
+	(text "J10 HOST: 1 = not connected, 2 = SCLK, 3 = MISO (high-Z while CS_N is high), 4 = MOSI, 5 = CS_N, 6 = HOST_GND, 7 = +5 V in. SPI mode 0, 3.3 V logic."
 		(exclude_from_sim no)
 		(at 228.6 397.51 0)
 		(effects
@@ -4943,7 +4945,7 @@
 		)
 		(uuid "b7e19286-32ca-52f8-ab92-5bb170d27895")
 	)
-	(text "CH4  FIL_LO.  Differential, AC coupled. +/-30 V peak (21 V rms), gain 0.05, mid-scale pedestal."
+	(text "CH4  PLATE_I.  LOW VOLTAGE ONLY, DC coupled. +/-2.2 V peak, gain 0.667, mid-scale pedestal."
 		(exclude_from_sim no)
 		(at 30.48 153.67 0)
 		(effects
@@ -5273,12 +5275,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6cc98429-bd1f-5b49-9068-e6d54bd100dd")
-	)
-	(junction
-		(at 408.94 195.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6dbc9feb-b414-5e12-88f9-7e2685f30ad1")
 	)
 	(junction
 		(at 99.06 170.18)
@@ -6652,16 +6648,6 @@
 	)
 	(wire
 		(pts
-			(xy 408.94 190.5) (xy 408.94 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "388178b3-a4d1-53d4-be8f-29ad2f340d8f")
-	)
-	(wire
-		(pts
 			(xy 127 99.06) (xy 127 104.14)
 		)
 		(stroke
@@ -6979,16 +6965,6 @@
 			(type default)
 		)
 		(uuid "492100c3-481f-5ba7-bb83-b4ad9679a1d6")
-	)
-	(wire
-		(pts
-			(xy 408.94 195.58) (xy 427.99 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4a0e8424-e992-5e5a-8f63-afaad0c964d1")
 	)
 	(wire
 		(pts
@@ -8629,16 +8605,6 @@
 			(type default)
 		)
 		(uuid "9577cb9a-2f03-5933-b96f-77ae18d8a93b")
-	)
-	(wire
-		(pts
-			(xy 403.86 195.58) (xy 408.94 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "95bf2aa4-b9ef-532b-9840-57c7f3bd2e1b")
 	)
 	(wire
 		(pts
@@ -11589,16 +11555,6 @@
 			(justify left bottom)
 		)
 		(uuid "c19b5320-c83d-518a-abcf-69ef4f2e60a2")
-	)
-	(label "HOST_3V3"
-		(at 419.1 195.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c2167733-a3be-4bbe-8aaa-5cc5671b4ac3")
 	)
 	(label "AIN6"
 		(at 186.69 314.96 0)
@@ -17702,7 +17658,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "FIL_LO"
+		(property "Value" "PLATE_I"
 			(at 12.7 176.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21296,7 +21252,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "0R"
 			(at 64.26 168.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21340,7 +21296,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC1206KKX7RYBB104"
+		(property "MPN" "RC1206JR-070RL"
 			(at 63.5 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -21351,7 +21307,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106241"
+		(property "LCSC" ""
 			(at 63.5 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -28264,7 +28220,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "75k"
 			(at 51.56 168.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28308,7 +28264,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT1206BRD071ML"
+		(property "MPN" "RG3216P-7502-B-T5"
 			(at 50.8 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -28319,7 +28275,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C309662"
+		(property "LCSC" ""
 			(at 50.8 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -33507,106 +33463,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 403.86 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c2469c0f-2063-5a1f-945f-70454ba92c07")
-		(property "Reference" "#FLG079"
-			(at 403.86 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 403.86 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 403.86 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 403.86 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 403.86 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at 403.86 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 403.86 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "08709df6-597e-5f0f-a825-6a997bb22636")
-		)
-		(instances
-			(project "Hickok-Pod"
-				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
-					(reference "#FLG079")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 88.9 209.55 0)
 		(unit 1)
@@ -35307,7 +35163,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "75k"
 			(at 38.86 168.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35351,7 +35207,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT1206BRD071ML"
+		(property "MPN" "RG3216P-7502-B-T5"
 			(at 38.1 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -35362,7 +35218,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C309662"
+		(property "LCSC" ""
 			(at 38.1 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -35840,7 +35696,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "75k"
 			(at 51.56 183.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -35884,7 +35740,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT1206BRD071ML"
+		(property "MPN" "RG3216P-7502-B-T5"
 			(at 50.8 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -35895,7 +35751,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C309662"
+		(property "LCSC" ""
 			(at 50.8 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -37073,7 +36929,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "75k"
 			(at 38.86 183.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37117,7 +36973,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT1206BRD071ML"
+		(property "MPN" "RG3216P-7502-B-T5"
 			(at 38.1 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -37128,7 +36984,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C309662"
+		(property "LCSC" ""
 			(at 38.1 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -39625,105 +39481,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 408.94 190.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "faa452dd-9d09-5b22-9bf5-2fc3b49f4156")
-		(property "Reference" "#PWR078"
-			(at 408.94 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-				)
-			)
-		)
-		(property "Value" "HOST_3V3"
-			(at 408.94 187.07 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 408.94 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 408.94 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 408.94 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" ""
-			(at 408.94 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 408.94 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aabeb6da-23c1-5926-bad0-48556f17fce6")
-		)
-		(instances
-			(project "Hickok-Pod"
-				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
-					(reference "#PWR078")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 99.06 358.14 0)
 		(unit 1)
@@ -40566,7 +40323,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "0R"
 			(at 64.26 183.52 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -40610,7 +40367,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC1206KKX7RYBB104"
+		(property "MPN" "RC1206JR-070RL"
 			(at 63.5 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -40621,7 +40378,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106241"
+		(property "LCSC" ""
 			(at 63.5 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -40749,6 +40506,920 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Regulator_Linear:AMS1117-3.3")
+		(at 436.88 241.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "79d77499-17cc-4e0f-9273-7560ff5b25af")
+		(property "Reference" "U10"
+			(at 433.07 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AMS1117-3.3"
+			(at 439.42 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 436.88 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMS1117-3.3"
+			(at 436.88 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6186"
+			(at 436.88 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fab157f8-8591-4858-b767-3c26a817022c")
+		)
+		(pin "2"
+			(uuid "9cb78ae0-26ff-444a-8eea-0b18a8cfbaf0")
+		)
+		(pin "3"
+			(uuid "bfafad73-9e33-492f-9c7e-6acea89ac0bc")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 421.64 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2401a907-8d59-4fc6-bfc3-73a1581647b7")
+		(property "Reference" "C16"
+			(at 423.54 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 423.54 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 421.64 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 421.64 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 421.64 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 421.64 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 421.64 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d2fbabd6-15a7-48bd-826b-0d9600aca601")
+		)
+		(pin "2"
+			(uuid "98999f50-eb37-4aca-8b55-c717833e0e3e")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 452.12 243.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fdc9cc8-665b-424a-a442-1450e8dd2e79")
+		(property "Reference" "C17"
+			(at 454.03 242.57 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22u"
+			(at 454.03 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 452.12 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 452.12 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
+			(at 452.12 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2dbff066-3c6c-4744-9525-ed4e60cd1a7c")
+		)
+		(pin "2"
+			(uuid "652d4cdd-8ed9-4c71-a421-a323aba24d24")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 421.64 238.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1cdd83c-1930-4357-992d-1a2058e7eb4a")
+		(property "Reference" "#PWR110"
+			(at 421.64 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Value" "HOST_5V"
+			(at 421.64 235.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 421.64 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 421.64 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 421.64 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 421.64 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 421.64 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f030ca24-4ec2-426e-b9c2-000d56ef6878")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "#PWR110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 459.74 238.76 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8da5aec6-969e-4349-927a-9b292e55dafc")
+		(property "Reference" "#PWR111"
+			(at 459.74 240.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Value" "HOST_3V3"
+			(at 459.74 235.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 459.74 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 459.74 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 459.74 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 459.74 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 459.74 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7044f6a1-55d9-4158-b1e2-fe899a4c957d")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "#PWR111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 421.64 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1e2f91cb-018c-4499-9997-6027e7842b5d")
+		(property "Reference" "#PWR112"
+			(at 421.64 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Value" "HOST_GND"
+			(at 421.64 252.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 421.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 421.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 421.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 421.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 421.64 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "debecff0-69a6-4307-b24f-02715dafe920")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "#PWR112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 452.12 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5143282d-59e8-48b7-91c4-9e1ea8d5da90")
+		(property "Reference" "#PWR113"
+			(at 452.12 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Value" "HOST_GND"
+			(at 452.12 252.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 452.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 452.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 452.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 452.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 452.12 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "99bd66ca-518b-4c6e-81b8-0bfc2bac29b3")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "#PWR113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 436.88 251.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2bae883f-dd0d-4a75-9e78-fc833ad09eda")
+		(property "Reference" "#PWR114"
+			(at 436.88 252.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Value" "HOST_GND"
+			(at 436.88 254.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 436.88 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 436.88 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 436.88 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 436.88 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 436.88 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3a4a40d4-6d64-43fb-9d0c-536bde6c179b")
+		)
+		(instances
+			(project "Hickok-Pod"
+				(path "/e72b1625-ce75-518b-bdad-6ae73ee10799"
+					(reference "#PWR114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 421.64 238.76) (xy 421.64 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2d1ebd2-2ebb-4172-9d27-145aeba2210f")
+	)
+	(wire
+		(pts
+			(xy 421.64 241.3) (xy 429.26 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f531491-3227-45da-b9c0-9a439f3fe067")
+	)
+	(wire
+		(pts
+			(xy 444.5 241.3) (xy 452.12 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ba85c54-c1e7-4928-bb24-89d5d2fe8ad8")
+	)
+	(wire
+		(pts
+			(xy 452.12 241.3) (xy 459.74 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c031a6ab-1331-40d4-b212-2686a30b6909")
+	)
+	(wire
+		(pts
+			(xy 459.74 238.76) (xy 459.74 241.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6db5e9d-fefa-4a02-899b-d326b04236cb")
+	)
+	(wire
+		(pts
+			(xy 421.64 246.38) (xy 421.64 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57ab069a-f5b8-4880-9915-2f2e11e32de7")
+	)
+	(wire
+		(pts
+			(xy 452.12 246.38) (xy 452.12 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a22271c0-4bc2-4b8a-a2e4-cd03eb6049fc")
+	)
+	(wire
+		(pts
+			(xy 436.88 248.92) (xy 436.88 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68ecea10-f168-4338-9730-8905264b9b12")
+	)
+	(junction
+		(at 421.64 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c627bc45-4a07-4bf7-8b04-011b73a352e6")
+	)
+	(junction
+		(at 452.12 241.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cae2a2b3-7dc4-4716-953f-79e519f5b90a")
+	)
+	(no_connect
+		(at 427.99 195.58)
+		(uuid "ac34936d-bfea-4cc6-a6de-e2823f4872a2")
+	)
+	(text "Display-side 3.3 V supply, fed from J10 pin 7"
+		(exclude_from_sim no)
+		(at 416.56 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2801008d-b9c3-4497-97c6-0aa3c7db0d76")
 	)
 	(sheet_instances
 		(path "/"

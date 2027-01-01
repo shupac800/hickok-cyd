@@ -25,7 +25,7 @@ Work through these steps in order. If a step fails, find out why before moving o
 
 Leave the tester inputs disconnected. Power the display and Pod from a current-limited 5 V supply, or from USB.
 
-- [ ] Rev A: check for 3.3 V at J10-1 and 5 V at J10-7, both against J10-6.
+- [ ] Rev A: check for 5 V at J10-7 and 3.3 V at the tab of U10, both against J10-6. On boards without U10, check for 3.3 V at J10-1.
 - [ ] Measure these against Pod ground: isolated 5 V, 3.3 V, and the 3.000 V reference (U9 output).
 - [ ] Load the [firmware](firmware.md). The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.
 - [ ] Check SwitchSense with a piece of card, as described in the [SwitchSense guide](switchsense.md#5-install-and-test).
@@ -41,7 +41,8 @@ For Rev B, also check both [power jumper positions](hardware.md#6-rev-b) one at 
 - [ ] Nothing at line or plate voltage can be touched, including the plate-current board, the line-voltage board and the PLATE CURRENT posts.
 - [ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.
 - [ ] All push buttons travel fully and spring back.
-- [ ] The USB socket is empty.
+- [ ] The USB socket is empty and covered.
+- [ ] Only the glass of the display can be touched. Its back, sockets and metal connector shells are [insulated](hardware.md#insulate-the-display).
 
 ## 5. First power-up in the tester
 

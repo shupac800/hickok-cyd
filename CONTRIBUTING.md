@@ -4,6 +4,12 @@
 
 Build reports are especially useful, whether or not your build worked. Only one unit exists so far.
 
+One person maintains this project in spare time. Replies may be slow, and not every build can be debugged remotely.
+
+## Reporting a safety problem
+
+If something gave a shock, overheated, smoked or damaged a tester, unplug it and stop using it. Then open an issue with "Safety" at the start of the title, even if you are not sure of the cause. Say what was connected, what you touched or saw, and which board and release you used. Do not power it up again to collect more evidence.
+
 ## Reporting a problem
 
 Open an issue and include:
@@ -13,13 +19,18 @@ Open an issue and include:
 - Which inputs are calibrated
 - The tube, tester settings and button pressed
 - What you expected and what happened
+- For a board that does not work, the supply voltages from the [bench test](docs/bring-up.md#3-bench-test-away-from-the-tester)
 - A photo or log, if you have one
 
 Before posting, remove Wi-Fi names, passwords and network addresses from logs. Do not upload scans of Hickok manuals.
 
 ## Proposing a change
 
-**Hardware:** include the edited KiCad files and a note on why the change is needed. For anything connected to the tester, state the highest voltage it will see and the ratings of the parts you chose.
+**Hardware:** include the edited KiCad files and a note on why the change is needed. For anything connected to the tester, state the highest voltage it will see and the ratings of the parts you chose. KiCad files cannot be reviewed as text, so also attach:
+
+- Before and after pictures of each board layer or schematic area you changed
+- The KiCad ERC and DRC results, with any new message explained
+- Whether you have built and tested the change
 
 **Firmware:** run the [PC tests](docs/firmware.md#5-running-the-tests) and compile both the Rev A and Rev B versions. Mention any change to saved calibration or to the Wi-Fi data format.
 

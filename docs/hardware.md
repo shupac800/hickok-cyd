@@ -13,13 +13,13 @@ Two terms appear throughout:
 
 | Board | KiCad files | Size | Status |
 | --- | --- | --- | --- |
-| Pod, Rev A | [`rev-a-original/`](../hardware/rev-a-original/), [schematic PDF](../hardware/rev-a-original/Hickok-Pod.pdf) | 100 x 112 mm, 2 layers | Built and working as a 100 x 100 mm board, with the changes in section 3. This larger outline has not been made |
+| Pod, Rev A | [`rev-a-original/`](../hardware/rev-a-original/), [schematic PDF](../hardware/rev-a-original/Hickok-Pod.pdf) | 100 x 112 mm, 2 layers | The circuit is built and working. This layout is larger and adds a regulator that the working board has wired on by hand. It has not been made |
 | Plate-current board | [`plate-current/`](../hardware/plate-current/), [schematic PDF](../hardware/plate-current/Hickok-PlateCurrent-TH.pdf) | 80 x 69 mm, 1 layer | Circuit built and working. The layout here has a larger outline and no spare copper in the isolation gap, and has not been etched since |
 | Line-voltage board | [`line-aux/`](../hardware/line-aux/), [schematic PDF](../hardware/line-aux/Hickok-LineSense.pdf) | 82 x 40 mm, 2 layers | Layout passes KiCad's checks. Accuracy has not been measured |
 | SwitchSense | [`switch-sense/`](../hardware/switch-sense/), [schematic PDF](../hardware/switch-sense/SwitchSense-D-HandEtch.pdf) | 181 x 30 mm, 1 layer | Built and working. See the [SwitchSense guide](switchsense.md) |
 | Pod, Rev B | [`rev-b/`](../hardware/rev-b/), [schematic PDF](../hardware/rev-b/Hickok-Pod-RevB.pdf) | 109 x 156 mm, 2 layers | Never built |
 
-The Rev A KiCad files show the circuit as first designed. They do not include the section 3 changes.
+The Rev A KiCad files now match the circuit in the working unit. Releases up to v0.1.2 showed the board as first designed, with J4 as a second filament input and no U10. If you have one of those boards, see [section 3](#3-plate-current-on-rev-a).
 
 ### Which display to buy
 
@@ -34,7 +34,7 @@ To check that you have the right board, look for these small 4-pin sockets:
 | --- | --- | --- |
 | P2 | 5 V, ground, serial port | Power |
 | P3 | SPI | Pod |
-| P4 | 3.3 V, ground, I2C | SwitchSense, and 3.3 V for the Pod |
+| P4 | 3.3 V, ground, I2C | SwitchSense |
 
 The sockets have a 1.25 mm pitch and accept Molex PicoBlade-style plugs. The vendor does not name the connector family, so try one cable before buying more. Pre-made cables differ in wire color and pin order, so check each wire with a meter.
 
@@ -59,29 +59,31 @@ Each Pod input uses the same circuit: a resistor string, clamp diodes and an op 
 | J1 `BIAS_HI` | AIN0 | Bias, high range | -0.8 to +73 V DC |
 | J2 `BIAS_LO` | AIN1 | Bias, low range | -0.8 to +13.9 V DC |
 | J3 `FIL_HI` | AIN2 | Filament | 141 V RMS |
-| J4 `FIL_LO` | AIN3 | Plate current, after the section 3 changes | +/-125 mA instantaneous |
+| J4 `PLATE_I` | AIN3 | Output of the plate-current board. **Low voltage only** | +/-125 mA instantaneous |
 | J5 `GRID_SIG` | AIN4 | Grid test signal | 5.9 V peak, 4.2 V RMS |
 | J6 `PLATE` | AIN5 | Plate to cathode | +/-300 V |
 | J7 `SCREEN` | AIN6 | Screen to cathode | +/-300 V |
 | J8 `Line Adj` | AIN7 | Output of the line-voltage board | 3.0 V peak, 2.1 V RMS |
 | J9 | none | Pod ground, both terminals | |
 
-Do not exceed 300 V peak between any two input terminals, or between any terminal and Pod ground. Bias is wired as a positive voltage; the touchscreen shows it as negative grid bias. Bias uses both J1 and J2, and the firmware switches between them.
+Do not exceed 300 V peak between any two input terminals, or between any terminal and Pod ground. J4 is the exception: it is for the plate-current board only, whose output is about 2 V peak. Do not confuse J4 `PLATE_I` with J6 `PLATE`. Bias is wired as a positive voltage; the touchscreen shows it as negative grid bias. Bias uses both J1 and J2, and the firmware switches between them.
 
 "Line Adj" is the voltage across the power transformer primary, *after* the LINE ADJUST control. It is not the wall voltage. The firmware and its logs call this input `LINE_AUX`.
 
-## 3. Rev A changes needed for plate current
+## 3. Plate current on Rev A
 
-Rev A was designed with a second filament input at J4. J4 now carries plate current instead, and the firmware expects that. Fit the parts in the last column during assembly.
+J4 takes the output of a separate plate-current board.
 
-![Rev A plate-current connections and 3.3 V supply](rev_a_as_built.svg)
+![Rev A plate-current connections and display-side supply](rev_a_as_built.svg)
 
-| Parts on the Pod | Rev A schematic | Fit instead |
+The current KiCad files and BOM have the right parts for this. **If you have a board or parts list from v0.1.2 or earlier**, J4 was a second filament input, and these six parts must change:
+
+| Parts on the Pod | Older files | Fit instead |
 | --- | --- | --- |
 | R401, R402, R404, R405 (1206) | 1 Mohm | 75 kohm, 0.1% (Susumu RG3216P-7502-B-T5) |
 | C404, C405 (1206) | 100 nF | 0 ohm link (Yageo RC1206JR-070RL) |
 
-Leave the other J4 parts (R407 to R409, C401 to C403) at their original values. Never connect the filament supply to J4 after making this change.
+Leave the other J4 parts (R407 to R409, C401 to C403) as they were. Older boards are marked `FIL_LO` at J4. Never connect the filament supply there.
 
 ### Plate-current board
 
@@ -113,11 +115,11 @@ Changing the 2 ohm value changes the scale. The Rev A firmware assumes 2 ohms.
 
 ## 4. Powering the Rev A Pod
 
-The display side of the Pod needs both 5 V and 3.3 V. An isolated converter (PS1) uses the 5 V to make the measurement side's own supply.
+The display side of the Pod needs 5 V. A regulator on the board (U10) makes 3.3 V from it for the display-side logic. An isolated converter (PS1) uses the same 5 V to make the measurement side's own supply.
 
 | Pod J10 pin | Signal | Display connection |
 | --- | --- | --- |
-| 1 | 3.3 V | P4 pin 1. See below |
+| 1 | Not connected | Leave empty |
 | 2 | SCLK | P3 pin 3 (IO18) |
 | 3 | MISO | P3 pin 2 (IO19) |
 | 4 | MOSI | P3 pin 1 (IO23) |
@@ -127,13 +129,23 @@ The display side of the Pod needs both 5 V and 3.3 V. An isolated converter (PS1
 
 These pin numbers come from the [display's schematic](https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf). Confirm them with a meter before connecting anything.
 
-**The 3.3 V supply.** Take it from the display's own 3.3 V rail, which is on P4 pin 1, shared with the SwitchSense cable. The board was designed this way so that the Pod's logic is powered exactly when the ESP32 is driving it.
+**Use one 5 V supply for both.** Feed the display and J10 pin 7 from the same 5 V supply, so that the ESP32 never drives an unpowered Pod.
 
-A separate 3.3 V regulator fed from the 5 V line also works, and is the arrangement that has been tested in a tester. That build uses an AMS1117-3.3, the same part as U8 on the Pod (LCSC C6186). Fit the input and output capacitors its datasheet requires. Feed the display and the regulator from the same 5 V supply, so that the ESP32 never drives an unpowered Pod.
+**Boards from v0.1.2 or earlier** have no U10 and need 3.3 V on J10 pin 1. Wire an AMS1117-3.3 (LCSC C6186) to the board: input from J10 pin 7 with 10 uF to ground, output to J10 pin 1 with 22 uF to ground, and its ground pin to J10 pin 6. The working unit does it this way. U10, C16 and C17 on the new layout are the same circuit.
 
 Leave the display's microSD slot empty. It shares the same SPI pins.
 
-Inside the tester, power the display from a Mean Well IRM-10-5, an isolated module that converts line voltage to 5 V at up to 2 A. Rev B uses the same part. Its input pins are at line voltage, so put a 500 mA slow-blow fuse in the hot lead and enclose the module and its wiring.
+Inside the tester, power the display from a Mean Well IRM-10-5, an isolated module that converts line voltage to 5 V at up to 2 A. Rev B uses the same part. Its input pins are at line voltage, so put a 500 mA slow-blow fuse in the hot lead and enclose the module and its wiring. The [wiring guide](hookup.md#5-supply-for-the-display) says where to connect it.
+
+### Insulate the display
+
+**Mount the display so that nobody can touch its back, its sockets or the metal of its USB and microSD connectors while the tester is on.** Only the glass should be exposed.
+
+The display side of the Pod is separated from the tester's high voltage by the isolator U6 and the small converter PS1. U6 is rated for this job. PS1 is not: its maker tests it at 3000 V DC for one minute but states no rated working voltage, and its pins leave about 6 mm between the two sides. If PS1 failed, the display's ground and every metal part connected to it could rise to tester voltage. Rev B uses the same converter.
+
+- Use an insulating bezel and back cover. Do not use a metal case connected to the display's ground.
+- Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.
+- Treat metal screws in the Pod's two display-side holes as connected to display ground, and keep them out of reach.
 
 ## 5. Line-voltage board
 
@@ -145,7 +157,7 @@ This board has a small current transformer (ZMPT101B or ZMPT101K) with four 15 k
 - Use 1% or better metal-film resistors for R1 to R4, rated 0.25 W and 250 V or more.
 - The board has no fuse. The four resistors limit the current to about 2 mA.
 
-You can buy the bare transformer or remove one from a common ZMPT101B sensor module such as [this five-pack](https://www.amazon.com/dp/B0G1S9V4D8). Use only the transformer, not the module's amplifier. Its insulation rating depends on who made it, and parts from unnamed sellers may not meet the datasheet. Confirm that the pins match before soldering.
+This transformer is all that separates line voltage from the Pod, so the safest choice is a bare ZMPT101K or ZMPT101B from an electronics distributor. You can also remove one from a common ZMPT101B sensor module such as [this five-pack](https://www.amazon.com/dp/B0G1S9V4D8). Use only the transformer, not the module's amplifier. Its insulation rating depends on who made it, and parts from unnamed sellers may not meet the datasheet. Confirm that the pins match before soldering.
 
 **You need this signal for Gm.** If the line reading on J8 is missing or bad, the firmware will not show a Gm value.
 
@@ -200,12 +212,11 @@ SwitchSense is drawn for home etching and needs different handling. See the [Swi
 | File | Covers |
 | --- | --- |
 | [System BOM](../hardware/system-bom.csv) | Every assembly in the project |
-| [Rev A Pod](../hardware/rev-a-original/BOM-as-modified.csv) | Includes the section 3 changes |
+| [Rev A Pod](../hardware/rev-a-original/BOM-as-modified.csv) | |
+| [Line-voltage board](../hardware/line-aux/BOM-source.csv) | |
 | [Plate-current board](../hardware/plate-current/BOM-source.csv) | |
 | [SwitchSense](../hardware/switch-sense/BOM-source.csv) | Includes the cable and screws |
 | [Rev B Pod](../hardware/rev-b/RevB-parts.csv) | |
-
-The line-voltage board has no separate BOM. Its parts are in section 5 and on the schematic, plus two 2-way, 5.08 mm screw terminals.
 
 BOM part numbers were not checked against current stock. Where a line has an LCSC number, confirm that it matches the manufacturer's part number before ordering. Do not swap the 0.1% resistors for 1% parts; the plate, screen and filament inputs rely on close matching to reject voltage common to both leads.
 

@@ -24,7 +24,7 @@ idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF buil
 
 You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append `-DPOD_WIFI=ON` and use a new folder name such as `build-rev-a-wifi`.
 
-An unmodified Rev A board is not supported. It needs the [J4 changes](hardware.md#3-rev-a-changes-needed-for-plate-current).
+A Rev A board made from the v0.1.2 files or earlier needs the [J4 changes](hardware.md#3-plate-current-on-rev-a). Without them, plate current and Gm will be wrong.
 
 ## 2. Load it onto the display
 

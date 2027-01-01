@@ -47,7 +47,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <h2 id="3-bench-test-away-from-the-tester">3. Bench test, away from the tester</h2>
 <p>Leave the tester inputs disconnected. Power the display and Pod from a current-limited 5 V supply, or from USB.</p>
 <ul>
-<li>[ ] Rev A: check for 3.3 V at J10-1 and 5 V at J10-7, both against J10-6.</li>
+<li>[ ] Rev A: check for 5 V at J10-7 and 3.3 V at the tab of U10, both against J10-6. On boards without U10, check for 3.3 V at J10-1.</li>
 <li>[ ] Measure these against Pod ground: isolated 5 V, 3.3 V, and the 3.000 V reference (U9 output).</li>
 <li>[ ] Load the <a href="firmware.html">firmware</a>. The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.</li>
 <li>[ ] Check SwitchSense with a piece of card, as described in the <a href="switchsense.html#5-install-and-test">SwitchSense guide</a>.</li>
@@ -62,7 +62,8 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>[ ] Nothing at line or plate voltage can be touched, including the plate-current board, the line-voltage board and the PLATE CURRENT posts.</li>
 <li>[ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.</li>
 <li>[ ] All push buttons travel fully and spring back.</li>
-<li>[ ] The USB socket is empty.</li>
+<li>[ ] The USB socket is empty and covered.</li>
+<li>[ ] Only the glass of the display can be touched. Its back, sockets and metal connector shells are <a href="hardware.html#insulate-the-display">insulated</a>.</li>
 </ul>
 <h2 id="5-first-power-up-in-the-tester">5. First power-up in the tester</h2>
 <p>Start with no tube in the tester. Use the 539A's own meters as a cross-check.</p>

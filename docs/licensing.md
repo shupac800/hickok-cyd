@@ -24,7 +24,7 @@ For the hardware license, the source location is <https://github.com/shupac800/h
 
 GPT-6, an AI model, assisted with these edits. No circuit connections or board routing were changed.
 
-Claude Opus 5.6, another AI model, removed spare copper from the plate-current layout's isolation gap, enlarged three boards to move their mounting holes away from high voltage, and rewrote the documentation.
+Claude Opus 5.6, another AI model, removed spare copper from the plate-current layout's isolation gap, enlarged three boards to move their mounting holes away from high voltage, updated the Rev A Pod files to match the working unit, and rewrote the documentation.
 
 ## Software this project depends on
 

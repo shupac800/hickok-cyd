@@ -15,7 +15,7 @@ Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Oth
 1,F1,T500mA,Bel Fuse 5HT 500-R x1 / Keystone 3517 clips x2,Keystone_3517_5x20,,,,,One fuse and two clips
 1,FB1,BEAD,GZ2012D601TF,L_0805_2012Metric,,C1017,,,
 4,H1 H2 H3 H4,M3,,MountingHole_3.2mm_M3,,,,,"Mounting hole, no part"
-1,J1,HICKOK,"Rev B selective 16P per 1-640389-6 (omit 3,4,13-14)",TE_640389_16_RA_D3,,,,,"Modified header: leave out positions 3, 4, 13 and 14"
+1,J1,HICKOK,"Rev B selective 16P per 1-640389-6 (omit 3,4,13-14)",TE_640389_16_RA_RevB,,,,,"Modified header: leave out positions 3, 4, 13 and 14"
 1,J2,AC IN,,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",,,,,"2-way 5.00 mm screw terminal, line power input"
 1,J4,POD,PREC003SAAN-RC,PinHeader_1x03_P2.54mm_Vertical,,,,,
 1,J5,CYD,PREC003SAAN-RC,PinHeader_1x03_P2.54mm_Vertical,,,,,
