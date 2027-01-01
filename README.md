@@ -38,7 +38,7 @@ Start with Rev A unless you want a development project. The two versions use dif
 | Line-voltage board | [`hardware/line-aux/`](hardware/line-aux/) | 82 x 40 mm, two layers. The firmware needs this signal to show Gm |
 | SwitchSense board | [`hardware/switch-sense/`](hardware/switch-sense/) | 181 x 30 mm, one copper layer, can be etched at home |
 | Printed parts | [`hardware/switch-sense/housing/`](hardware/switch-sense/housing/) | STL files plus OpenSCAD source |
-| Display | Hosyond 3.5-inch ESP32-32E, model E32R35T | 480 x 320, resistive touch |
+| Display | Hosyond 3.5-inch ESP32-32E, model E32R35T | 480 x 320, resistive touch. **Most other "CYD" displays will not work**; see [which display to buy](docs/hardware.md#which-display-to-buy) |
 | Firmware | [`firmware/`](firmware/) | ESP-IDF 6.0.2. You compile it; no ready-made binary is supplied |
 
 The [system BOM](hardware/system-bom.csv) lists the same assemblies in spreadsheet form.

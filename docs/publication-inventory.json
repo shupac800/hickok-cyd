@@ -61,23 +61,23 @@
   },
   {
     "path": "README.html",
-    "bytes": 13590,
-    "sha256": "e9510ee5976d28e691d85ae463783bdcaf71fed3e142000f2650174d7478c0bb"
+    "bytes": 13728,
+    "sha256": "d60e123d1f64e7156a48c8eb8f21e7e4af99ae8b617628785f47a427db0794ce"
   },
   {
     "path": "README.md",
-    "bytes": 7870,
-    "sha256": "ab6b124a23df27acce2fe0cd841011ecf52d01cd59563d1d2c079c2c69f8fdf6"
+    "bytes": 7982,
+    "sha256": "0d0a040b51d621f7d188a8322a7b99527398ac582f706bd29d73cae381867990"
   },
   {
     "path": "RELEASE_NOTES.html",
-    "bytes": 4594,
-    "sha256": "648de02ea66cb5c33ee58e19de8ae25a5370fec60b2cbad47e6eea6130fe2952"
+    "bytes": 6393,
+    "sha256": "68ce7d6336e38a7e38454b988e48023c8ca9edebb76b6200050fcb002d1022ab"
   },
   {
     "path": "RELEASE_NOTES.md",
-    "bytes": 1427,
-    "sha256": "6e6707fdae0184ab1ba0a1546dec98ecc1028f945c74a5b356fd452bf1d2e7f8"
+    "bytes": 2673,
+    "sha256": "03f3cc69350abe6c95f56f1fd64104b5167d640d29aaabd1aa5dec9ad58af266"
   },
   {
     "path": "docs/architecture.svg",
@@ -106,23 +106,23 @@
   },
   {
     "path": "docs/firmware.html",
-    "bytes": 11436,
-    "sha256": "397ca490e73c6b432c124b9b3cd3bbd2f19da64105078a8713fdd2d7e3aa29c9"
+    "bytes": 11542,
+    "sha256": "75425f0fbde82c6ad84837cd13905d4d6d046842957c55e26ad45825fe12e41b"
   },
   {
     "path": "docs/firmware.md",
-    "bytes": 6164,
-    "sha256": "88568f106492e1579fc0995917625e99b5f32218364322dba11d523a3d3eee93"
+    "bytes": 6257,
+    "sha256": "c324b8bb0a80d9eafc3eee1837ba903ef164d7e29ba72a026310a833a2474bc8"
   },
   {
     "path": "docs/hardware.html",
-    "bytes": 20759,
-    "sha256": "c835ad11335f09d31febeb6c286d535c35b06e49d43bf12656e976eb3325c199"
+    "bytes": 22320,
+    "sha256": "bf84a037dec1440c7fedac1892e0c93a0af2e3f0d8190a93f7b80f70a6068942"
   },
   {
     "path": "docs/hardware.md",
-    "bytes": 13529,
-    "sha256": "723262ad2c129a37d89a212fd9dc98e87192577c3d3f2c93427fa5da45ae7277"
+    "bytes": 14705,
+    "sha256": "63a4f69283527e20e6e0753b626b48455e3056a5de1ae3fcd4dcaa9fe3d6d596"
   },
   {
     "path": "docs/hookup.html",
@@ -167,7 +167,7 @@
   {
     "path": "docs/validation-builds.json",
     "bytes": 865,
-    "sha256": "7710ed911645caa6411d4e83a1131b8cc3e62e4c0f9bbe52c3d5ba776b0189cc"
+    "sha256": "53df9d89427f90ad2cae69cd954650585c9aca3aa73ba980f302aa616cac8528"
   },
   {
     "path": "docs/validation-geometry.json",
@@ -182,17 +182,17 @@
   {
     "path": "docs/validation.html",
     "bytes": 9326,
-    "sha256": "846dc260490331f3716788f068d816b1e643fe023abc51ef04afcbaefaf5bb6b"
+    "sha256": "9fde245a957fc1cb91c09f3565b76eb72ecb8621597a7ba12db99d0ffc5f62cf"
   },
   {
     "path": "docs/validation.md",
     "bytes": 4260,
-    "sha256": "5a940fbdd7378e9e27e26562db6df18f36a8c366297571b850b5c393f2769158"
+    "sha256": "81c38577c727f5fab6d8de6a51797ccbcf92860f4619c08ac2ff42e9e01c89f9"
   },
   {
     "path": "firmware/CMakeLists.txt",
-    "bytes": 190,
-    "sha256": "42920133627f5e654d0ec842daf726b13350acb85868acfa9054f17f39a2b130"
+    "bytes": 177,
+    "sha256": "b970dddaed4aa1ceabbc245fd103ef48f4369739fbfb4d568a3298541bfaa43a"
   },
   {
     "path": "firmware/LICENSE",

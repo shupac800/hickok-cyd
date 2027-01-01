@@ -15,16 +15,29 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#v010-experimental-december-31-2026">v0.1.0-experimental, December 31, 2026</a><ul>
+<li><a href="#v012-january-1-2027">v0.1.2, January 1, 2027</a><ul>
+<li><a href="#changes-since-v011">Changes since v0.1.1</a></li>
 <li><a href="#included">Included</a></li>
 <li><a href="#known-problems">Known problems</a></li>
 </ul>
 </li>
+<li><a href="#v011-experimental-december-31-2026">v0.1.1-experimental, December 31, 2026</a></li>
+<li><a href="#v010-experimental-december-31-2026">v0.1.0-experimental, December 31, 2026</a></li>
 </ul>
 </div>
 </nav><main><h1 id="release-notes">Release notes</h1>
-<h2 id="v010-experimental-december-31-2026">v0.1.0-experimental, December 31, 2026</h2>
-<p>First public release of a touchscreen readout for the Hickok 539A tube tester.</p>
+<h2 id="v012-january-1-2027">v0.1.2, January 1, 2027</h2>
+<p>A touchscreen readout for the Hickok 539A tube tester. This is still an experimental release. <strong>Use these board files instead of the ones in v0.1.0 and v0.1.1</strong>, where some mounting holes are too close to high voltage for metal screws.</p>
+<h3 id="changes-since-v011">Changes since v0.1.1</h3>
+<ul>
+<li><strong>Mounting holes:</strong> the Rev A and Rev B Pods are larger, and their mounting holes are farther from high voltage. Metal M3 hardware up to 7 mm across now keeps at least 6.4 mm from copper connected to the tester. KiCad's design rules check this.</li>
+<li><strong>Plate-current board:</strong> the layout is now included. Earlier releases had only the schematic and BOM.</li>
+<li><strong>Guides:</strong> all rewritten in plainer language, with a new <a href="docs/switchsense.html">SwitchSense guide</a>. The old qualification checklist is now the <a href="docs/bring-up.html">first power-up checklist</a>.</li>
+<li><strong>Meter comparison:</strong> the <a href="docs/calibration.html">calibration guide</a> now covers why the touchscreen and the analog meter can disagree on tubes such as the 6L6GC.</li>
+<li><strong>Display:</strong> the <a href="docs/hardware.html#which-display-to-buy">hardware guide</a> now says which display to buy and which ones will not work.</li>
+<li><strong>BOMs and diagrams:</strong> corrected and clarified, including the Rev A 3.3 V and 5 V supplies.</li>
+<li><strong>Firmware:</strong> only the version number and code comments changed.</li>
+</ul>
 <h3 id="included">Included</h3>
 <ul>
 <li><strong>Rev A Pod</strong>: the version that has been built and used. Schematic, board layout, and a BOM that includes the later changes.</li>
@@ -37,11 +50,14 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </ul>
 <h3 id="known-problems">Known problems</h3>
 <ul>
-<li>The Rev A Pod, Rev B Pod and plate-current boards were enlarged to move their mounting holes away from high voltage. Any enclosure or bracket made for the earlier sizes will not fit.</li>
-<li>The plate-current layout has had spare copper removed from its isolation gap.</li>
-<li>None of these changed layouts has been made.</li>
+<li>The new Rev A Pod, Rev B Pod and plate-current layouts have not been made. The circuit traces on the Rev A Pod and plate-current boards match the boards that were tested.</li>
+<li>An enclosure or bracket made for the earlier Pod sizes will not fit.</li>
 <li>This exact firmware version compiles but has not been run on a display.</li>
 <li>The wiring guide has no photos of the connection points inside the tester.</li>
 <li>Accuracy has been checked against the tester's meter on only two tubes.</li>
 </ul>
-<p>Gerbers and compiled firmware are not included. See <a href="docs/validation.html">what has been tested</a> for details.</p></main></div></body></html>
+<p>Gerbers and compiled firmware are not included. See <a href="docs/validation.html">what has been tested</a> for details.</p>
+<h2 id="v011-experimental-december-31-2026">v0.1.1-experimental, December 31, 2026</h2>
+<p>Wording and drawing captions only.</p>
+<h2 id="v010-experimental-december-31-2026">v0.1.0-experimental, December 31, 2026</h2>
+<p>First public release.</p></main></div></body></html>

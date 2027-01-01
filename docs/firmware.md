@@ -2,7 +2,7 @@
 
 ## Compiling, loading and using it
 
-The firmware runs on the display's ESP32. It is written in C for ESP-IDF 6.0.2, with no Arduino or PlatformIO code. It was developed on a Hosyond 3.5-inch ESP32-32E display, model E32R35T. The 4.0-inch E32R40T uses the same pin assignments and should also work.
+The firmware runs on the display's ESP32. It is written in C for ESP-IDF 6.0.2, with no Arduino or PlatformIO code. It was developed on a Hosyond 3.5-inch ESP32-32E display, model E32R35T. The 4.0-inch E32R40T uses the same pin assignments and should also work. Other "CYD" displays will not; see [which display to buy](hardware.md#which-display-to-buy).
 
 ## 1. Compile it
 

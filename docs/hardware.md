@@ -21,6 +21,25 @@ Two terms appear throughout:
 
 The Rev A KiCad files show the circuit as first designed. They do not include the section 3 changes.
 
+### Which display to buy
+
+Buy the **Hosyond 3.5-inch ESP32-32E display, model E32R35T**: 480 x 320 pixels with resistive touch. This is the display used in the working build. LCDWiki publishes its [schematic](https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf).
+
+- **Other displays sold as a "CYD" will not work without changing the firmware.** The most common one, the 2.8-inch ESP32-2432S028R, has a 320 x 240 screen and different wiring.
+- **The 4.0-inch E32R40T** uses the same pin assignments and should work, but this firmware has not been confirmed on it.
+
+To check that you have the right board, look for these small 4-pin sockets:
+
+| Socket | Carries | Used here for |
+| --- | --- | --- |
+| P2 | 5 V, ground, serial port | Power |
+| P3 | SPI | Pod |
+| P4 | 3.3 V, ground, I2C | SwitchSense, and 3.3 V for the Pod |
+
+The sockets have a 1.25 mm pitch and accept Molex PicoBlade-style plugs. The vendor does not name the connector family, so try one cable before buying more. Pre-made cables differ in wire color and pin order, so check each wire with a meter.
+
+Leave the battery socket (`BAT`) empty. This project powers the display from 5 V.
+
 ### Mounting
 
 The Pod, plate-current and line-voltage boards have four 3.2 mm holes for M3 screws. You can use metal screws, washers and standoffs up to 7 mm across. With a 7 mm washer in place, at least 6.4 mm remains between the metal and any copper connected to the tester's circuits. The KiCad design rules enforce this spacing.

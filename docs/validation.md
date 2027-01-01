@@ -1,6 +1,6 @@
 # What has been tested
 
-## Test results for release v0.1.0, and what they do not cover
+## Test results for release v0.1.2, and what they do not cover
 
 **In short:** Rev A works in one tester. Rev B exists only on paper. The published firmware compiles and passes its PC tests, but this exact version has not been run on a display.
 
