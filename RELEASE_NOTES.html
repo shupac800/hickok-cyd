@@ -15,11 +15,16 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#unreleased">Unreleased</a></li>
-<li><a href="#v012-january-1-2027">v0.1.2, January 1, 2027</a><ul>
-<li><a href="#changes-since-v011">Changes since v0.1.1</a></li>
+<li><a href="#v020-january-1-2027">v0.2.0, January 1, 2027</a><ul>
+<li><a href="#changes-since-v012">Changes since v0.1.2</a></li>
 <li><a href="#included">Included</a></li>
 <li><a href="#known-problems">Known problems</a></li>
+</ul>
+</li>
+<li><a href="#v012-january-1-2027">v0.1.2, January 1, 2027</a><ul>
+<li><a href="#changes-since-v011">Changes since v0.1.1</a></li>
+<li><a href="#included_1">Included</a></li>
+<li><a href="#known-problems_1">Known problems</a></li>
 </ul>
 </li>
 <li><a href="#v011-experimental-december-31-2026">v0.1.1-experimental, December 31, 2026</a></li>
@@ -27,15 +32,34 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </ul>
 </div>
 </nav><main><h1 id="release-notes">Release notes</h1>
-<h2 id="unreleased">Unreleased</h2>
+<h2 id="v020-january-1-2027">v0.2.0, January 1, 2027</h2>
+<p>A touchscreen readout for the Hickok 539A tube tester. This is an experimental release for people willing to debug a new board. <strong>The main board, Rev B, has never been built.</strong></p>
+<h3 id="changes-since-v012">Changes since v0.1.2</h3>
 <ul>
-<li><strong>Rev A Pod, plate current:</strong> the schematic, layout and PDF now show the J4 parts used in the working unit. J4 is marked <code>PLATE_I LV</code> instead of <code>FIL_LO</code>.</li>
-<li><strong>Rev A Pod, 3.3 V supply:</strong> a second AMS1117-3.3 (U10, with C16 and C17) now makes the display-side 3.3 V from the 5 V input. J10 pin 1 is no longer connected. The other J10 pins have not moved. This layout has not been made.</li>
+<li><strong>Rev A removed.</strong> The Rev A Pod, plate-current board and line-voltage board are no longer included. The only working unit was changed by hand, so those layouts no longer matched anything that had been built. Please do not build them from older releases.</li>
+<li><strong>Rev B is now the only Pod.</strong> It has never been built. The guides now cover its wiring, power-up, calibration and firmware.</li>
+<li><strong>Thermal reliefs:</strong> on the Rev B Pod, every SMD pad that joins a copper area now does so through a thermal relief.</li>
 <li><strong>Safety:</strong> the hardware guide now says how to insulate the display, and why.</li>
-<li><strong>Wiring:</strong> the guide now gives the line-voltage connection points for the Mean Well supply.</li>
-<li><strong>KiCad rules:</strong> design checks now cover the isolation gap on the Rev A Pod and plate-current board, and all copper near Rev B's tester-side mounting holes.</li>
-<li><strong>BOMs:</strong> added one for the line-voltage board, removed Pod parts that were listed twice, and corrected a Rev B footprint name.</li>
+<li><strong>Wiring:</strong> the guide now gives the line-voltage connection points for the Pod's power supply.</li>
+<li><strong>KiCad rules:</strong> design checks now cover all copper near the Pod's tester-side mounting holes.</li>
+<li><strong>BOM:</strong> corrected one Rev B footprint name.</li>
+<li><strong>Firmware:</strong> only the version number changed.</li>
 </ul>
+<h3 id="included">Included</h3>
+<ul>
+<li><strong>Rev B Pod:</strong> schematic, layout, BOM and wiring table.</li>
+<li><strong>SwitchSense:</strong> push-button sensor schematic, hand-etch layout and BOM, with STL and OpenSCAD files for the printed parts. This is built and working.</li>
+<li><strong>Firmware source</strong>, with optional Wi-Fi logging.</li>
+<li><strong>Guides</strong> for building, wiring, first power-up and calibration.</li>
+</ul>
+<h3 id="known-problems">Known problems</h3>
+<ul>
+<li>The Rev B Pod has passed KiCad's checks only. Its plate-current resistor, range switching, self-test and power supply differ from the author's working prototype and have not been tried.</li>
+<li>This exact firmware version compiles but has not been run on a display.</li>
+<li>The wiring guide has no photos of the connection points inside the tester.</li>
+<li>Accuracy has been checked against the tester's meter on only two tubes, using the prototype.</li>
+</ul>
+<p>Gerbers and compiled firmware are not included. See <a href="docs/validation.html">what has been tested</a> for details.</p>
 <h2 id="v012-january-1-2027">v0.1.2, January 1, 2027</h2>
 <p>A touchscreen readout for the Hickok 539A tube tester. This is still an experimental release. <strong>Use these board files instead of the ones in v0.1.0 and v0.1.1</strong>, where some mounting holes are too close to high voltage for metal screws.</p>
 <h3 id="changes-since-v011">Changes since v0.1.1</h3>
@@ -48,7 +72,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><strong>BOMs and diagrams:</strong> corrected and clarified, including the Rev A 3.3 V and 5 V supplies.</li>
 <li><strong>Firmware:</strong> only the version number and code comments changed.</li>
 </ul>
-<h3 id="included">Included</h3>
+<h3 id="included_1">Included</h3>
 <ul>
 <li><strong>Rev A Pod</strong>: the version that has been built and used. Schematic, board layout, and a BOM that includes the later changes.</li>
 <li><strong>Rev B Pod</strong>: a single-board redesign that has never been built. Schematic, layout, BOM and wiring table.</li>
@@ -58,7 +82,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><strong>Firmware source</strong> for Rev A and Rev B, with optional Wi-Fi logging.</li>
 <li><strong>Guides</strong> for building, wiring, first power-up and calibration.</li>
 </ul>
-<h3 id="known-problems">Known problems</h3>
+<h3 id="known-problems_1">Known problems</h3>
 <ul>
 <li>The new Rev A Pod, Rev B Pod and plate-current layouts have not been made. The circuit traces on the Rev A Pod and plate-current boards match the boards that were tested.</li>
 <li>An enclosure or bracket made for the earlier Pod sizes will not fit.</li>

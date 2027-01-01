@@ -1,58 +1,4 @@
 {
-  "rev-a-original": {
-    "component_values_and_footprints_equal": true,
-    "net_pin_partitions_equal": true,
-    "normalized_net_names_equal": true,
-    "before_drc": {
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": {
-        "count": 0,
-        "types": {}
-      },
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      }
-    },
-    "after_drc": {
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": {
-        "count": 0,
-        "types": {}
-      },
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      }
-    },
-    "erc_before": 3,
-    "erc_after": 3,
-    "published_layout": {
-      "note": "Board enlarged and mounting holes moved. J4 parts changed to plate-current values. U10, C16 and C17 added and J10 pin 1 disconnected. All other connections unchanged; copper areas refilled.",
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": 0,
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      },
-      "board_size_mm": [
-        100,
-        112
-      ],
-      "minimum_hole_center_to_tester_copper_mm": 12.64,
-      "erc": 2,
-      "minimum_display_to_tester_copper_gap_mm": 6.12
-    }
-  },
   "rev-b": {
     "component_values_and_footprints_equal": true,
     "net_pin_partitions_equal": true,
@@ -88,7 +34,7 @@
     "erc_before": 0,
     "erc_after": 0,
     "published_layout": {
-      "note": "Board enlarged, H3 and H4 moved, HGND copper area cut back near H3; copper areas refilled. Traces, other pads and parts unchanged.",
+      "note": "Board enlarged, H3 and H4 moved, HGND copper area cut back near H3; HGND copper areas changed from solid to thermal-relief SMD pad connections; copper areas refilled. Traces, pads and parts unchanged.",
       "violations": {
         "count": 0,
         "types": {}
@@ -102,135 +48,8 @@
         109,
         156
       ],
-      "minimum_hole_center_to_tester_copper_mm": 11.9
-    }
-  },
-  "plate-current": {
-    "component_values_and_footprints_equal": true,
-    "net_pin_partitions_equal": true,
-    "normalized_net_names_equal": true,
-    "before_drc": {
-      "violations": {
-        "count": 23,
-        "types": {
-          "hole_clearance": 1,
-          "copper_edge_clearance": 1,
-          "track_dangling": 1,
-          "lib_footprint_mismatch": 20
-        }
-      },
-      "unconnected_items": {
-        "count": 20,
-        "types": {
-          "unconnected_items": 20
-        }
-      },
-      "schematic_parity": {
-        "count": 2,
-        "types": {
-          "net_conflict": 2
-        }
-      }
-    },
-    "after_drc": {
-      "violations": {
-        "count": 23,
-        "types": {
-          "hole_clearance": 1,
-          "copper_edge_clearance": 1,
-          "track_dangling": 1,
-          "lib_footprint_mismatch": 20
-        }
-      },
-      "unconnected_items": {
-        "count": 20,
-        "types": {
-          "unconnected_items": 20
-        }
-      },
-      "schematic_parity": {
-        "count": 2,
-        "types": {
-          "net_conflict": 2
-        }
-      }
-    },
-    "erc_before": 0,
-    "erc_after": 0,
-    "published_layout": {
-      "note": "Spare copper removed from the isolation gap, mounting hole H3 and board edge; net names removed from remaining spare copper; board enlarged and mounting holes moved. Traces, pads and parts unchanged.",
-      "violations": {
-        "count": 21,
-        "types": {
-          "track_dangling": 1,
-          "lib_footprint_mismatch": 20
-        }
-      },
-      "unconnected_items": 0,
-      "schematic_parity": {
-        "count": 2,
-        "types": {
-          "net_conflict": 2
-        }
-      },
-      "minimum_copper_gap_across_isolation_mm": 7.85,
-      "board_size_mm": [
-        80,
-        69
-      ],
-      "minimum_hole_center_to_tester_copper_mm": 11.09
-    }
-  },
-  "line-aux": {
-    "component_values_and_footprints_equal": true,
-    "net_pin_partitions_equal": true,
-    "normalized_net_names_equal": true,
-    "before_drc": {
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": {
-        "count": 0,
-        "types": {}
-      },
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      }
-    },
-    "after_drc": {
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": {
-        "count": 0,
-        "types": {}
-      },
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      }
-    },
-    "erc_before": 0,
-    "erc_after": 0,
-    "published_layout": {
-      "note": "Layout unchanged; mounting-hole rule tightened.",
-      "violations": {
-        "count": 0,
-        "types": {}
-      },
-      "unconnected_items": 0,
-      "schematic_parity": {
-        "count": 0,
-        "types": {}
-      },
-      "board_size_mm": [
-        82,
-        40
-      ],
-      "minimum_hole_center_to_tester_copper_mm": 10.87
+      "minimum_hole_center_to_tester_copper_mm": 11.9,
+      "minimum_display_to_tester_copper_gap_mm": 6.12
     }
   },
   "switch-sense": {

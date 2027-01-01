@@ -2,7 +2,7 @@
 
 ## Reporting problems and proposing changes
 
-Build reports are especially useful, whether or not your build worked. Only one unit exists so far.
+Build reports are especially useful, whether or not your build worked. Nobody has built a Rev B Pod yet.
 
 One person maintains this project in spare time. Replies may be slow, and not every build can be debugged remotely.
 
@@ -14,7 +14,7 @@ If something gave a shock, overheated, smoked or damaged a tester, unplug it and
 
 Open an issue and include:
 
-- Which Pod you have (Rev A or Rev B) and any parts you changed
+- Which release your board files came from, and any parts you changed
 - The firmware version shown at the lower right of the Settings screen
 - Which inputs are calibrated
 - The tube, tester settings and button pressed
@@ -32,7 +32,7 @@ Before posting, remove Wi-Fi names, passwords and network addresses from logs. D
 - The KiCad ERC and DRC results, with any new message explained
 - Whether you have built and tested the change
 
-**Firmware:** run the [PC tests](docs/firmware.md#5-running-the-tests) and compile both the Rev A and Rev B versions. Mention any change to saved calibration or to the Wi-Fi data format.
+**Firmware:** run the [PC tests](docs/firmware.md#5-running-the-tests) and compile the firmware with and without Wi-Fi. Mention any change to saved calibration or to the Wi-Fi data format.
 
 **Documentation:** edit the `.md` files only. Then run `python tools/render_docs.py` to update the HTML copies. It needs the `Markdown` package.
 

@@ -6,8 +6,8 @@
   },
   {
     "path": ".github/ISSUE_TEMPLATE/engineering-report.yml",
-    "bytes": 1304,
-    "sha256": "4bbdf097401044296714ac3a2c5000dfbac9ec1c5cae7a21841c508090520e58"
+    "bytes": 1288,
+    "sha256": "cd14531ca626e5e1b9379fa3ba4305f82408c8354f48f5c8d57bfe25cb2d1ff7"
   },
   {
     "path": ".gitignore",
@@ -16,13 +16,13 @@
   },
   {
     "path": "CONTRIBUTING.html",
-    "bytes": 6038,
-    "sha256": "4a8579a71fb4f42bf40e26a2bdfe7de2d12e6adc75d2017951700f4220666a82"
+    "bytes": 6051,
+    "sha256": "55decf9d9357d0bbe666992ca5988b05257f4c97a6178e08ab49753112c5a163"
   },
   {
     "path": "CONTRIBUTING.md",
-    "bytes": 2519,
-    "sha256": "380d85525e41644134ccf050451abc6c7c3292174ca6828544f2f15b7494e29d"
+    "bytes": 2532,
+    "sha256": "7ae846641c594161e4e6738d7066a1e19818162f565b7155ad6ed20d56b99455"
   },
   {
     "path": "LICENSE",
@@ -61,98 +61,93 @@
   },
   {
     "path": "README.html",
-    "bytes": 14175,
-    "sha256": "12c6c1fb4ad6118260b77c5ead32c70a2a5a7807e0997e5d4f51dd37d345745e"
+    "bytes": 13194,
+    "sha256": "5c9a8fbd8c83c4a50f9a19eeb24da98a3699072b8cd04108915f25294ca588e3"
   },
   {
     "path": "README.md",
-    "bytes": 8403,
-    "sha256": "b7489b74709f9f98add2bd1032c5d6985f308532c7f27b935be8cd3f296438c1"
+    "bytes": 7729,
+    "sha256": "18c01b6988856d06bccfc0fb813ec835dea907b2b9fec4f9a2335f564ca2627e"
   },
   {
     "path": "RELEASE_NOTES.html",
-    "bytes": 7478,
-    "sha256": "8b064f3ee78b7d886cbecec9deefe44a385c76ca9642ef4dad79d54f29af1684"
+    "bytes": 9090,
+    "sha256": "359a7870294f296ad61046e29317504fa25b5abdc05bbe57c6bf7473d7048324"
   },
   {
     "path": "RELEASE_NOTES.md",
-    "bytes": 3539,
-    "sha256": "ed3d5fdf4b7ecfc1259982352a0703080aa58400160ef0d55e92e4d8ca7c2711"
+    "bytes": 4687,
+    "sha256": "8c149142a7538ec0b111ddfaedce37ed3a8c5b1da0271936a4de72ccf45cdb6f"
   },
   {
     "path": "docs/architecture.svg",
     "bytes": 2203,
-    "sha256": "90fc06e8bf48a53737c2d16202c1b244587f1aba8756ad3ebd1aa920244a71b0"
+    "sha256": "2c2eaa1f07b3fcd4851d85d43229fcc5d3dc0c1138e3239e7be67ba585cd94ba"
   },
   {
     "path": "docs/bring-up.html",
-    "bytes": 8993,
-    "sha256": "f3f1671d8ad818be87ea44207fe189176ef4f1098be315d3fe2b983389c103d0"
+    "bytes": 9424,
+    "sha256": "cdc762b038f0a1e2abb04928c2c881dd01a32e34305f9d1a27a42fe46d99e16d"
   },
   {
     "path": "docs/bring-up.md",
-    "bytes": 4908,
-    "sha256": "7dca2f3dfe1af8effe6a9e62df8023edb5ff0c6b044acd890d36b5fb85245c06"
+    "bytes": 5283,
+    "sha256": "d216c18c0165ce5b023bd3953bf005a248769335501da7f9bb6760248d76ec5c"
   },
   {
     "path": "docs/calibration.html",
-    "bytes": 16069,
-    "sha256": "f1407bca29c42553bd3c8f734e6eeea0b1530e843182a1dec6ec9d67ea19611f"
+    "bytes": 15657,
+    "sha256": "fbf2a77054dbe4506d3cdb1a82c9e342c84dd39642b23b84c59851ab75178b46"
   },
   {
     "path": "docs/calibration.md",
-    "bytes": 9739,
-    "sha256": "a7db7be238184afa46c070657b882857c97277e6714935c387e5945e7a024c46"
+    "bytes": 9421,
+    "sha256": "f3469c4acbf4e416f805236be8968d9b8483d033231645f961ee3cae49cc62d7"
   },
   {
     "path": "docs/firmware.html",
-    "bytes": 11581,
-    "sha256": "5eea1b927cf31ec5c4fe2b2f9a5fb441c43aa25d2b9aecbaf296bb1e5948dec3"
+    "bytes": 10969,
+    "sha256": "342eb819c930f76f8f08a2aac792eb00e1aceaa48197bfad5bcb7f952702a375"
   },
   {
     "path": "docs/firmware.md",
-    "bytes": 6296,
-    "sha256": "b1cfa5f787a2f7494f40a818b1bc7eb7ac2f62bbecd7da2ad5e6d68d2066c277"
+    "bytes": 5792,
+    "sha256": "80aeee3d7124779debca538cae1ae77953fff316f9dca1c05610bf7113fabe52"
   },
   {
     "path": "docs/hardware.html",
-    "bytes": 23957,
-    "sha256": "fb2a9160124c392dd5fd1b43a8b97005919d3f65a44f2ffcc7a4cdadf6cd6d78"
+    "bytes": 16467,
+    "sha256": "2fb3170daf619c13be7387389a1380dbff7da875fd49dbbaec734237cb0348bd"
   },
   {
     "path": "docs/hardware.md",
-    "bytes": 16095,
-    "sha256": "4aa3d412d2ea4c4faa106379f8f6575e11661ff77429810012f4077065627705"
+    "bytes": 10387,
+    "sha256": "d055cc70d4943acaaf4f3a7f1d6f37a21f095b2f606f527b92e98d7c3420b19a"
   },
   {
     "path": "docs/hookup.html",
-    "bytes": 14276,
-    "sha256": "4bea969d6a7002aed186f3ac81e7c63caed7c2d5f01e02d443454b5f21e57ddb"
+    "bytes": 12628,
+    "sha256": "df4bfd5df1f487a8cac27286664d9c02e0884eb09b77d007d183e656eaf7f721"
   },
   {
     "path": "docs/hookup.md",
-    "bytes": 8636,
-    "sha256": "64d6af0c1b520dadafaff6e83f093f09532baccd8ac4cf86e1aefad33222c407"
+    "bytes": 7464,
+    "sha256": "ee96b6a9def59a9e98d71c92d35ab3fde241dfe2950f1f27dd7834eaaa7f635b"
   },
   {
     "path": "docs/hookup_takeoffs.svg",
-    "bytes": 1594,
-    "sha256": "f78fc3bcd46d4ad98fe491a14e6717d0c8760619c552609850f42f62b07603f9"
+    "bytes": 1724,
+    "sha256": "d3948dfca84e0052faa94eaa763bc384fecca5400b86ecea482ffce1098439fe"
   },
   {
     "path": "docs/licensing.html",
-    "bytes": 6985,
-    "sha256": "eb2f65923295e7ab7c7f14bf876e8b76ed209abec4b3961496bd3c8baa0f4f2e"
+    "bytes": 6911,
+    "sha256": "78c7ab3a2f6091d8840d226c37ef9ef0917b787aa42a521816bf632d5d7f9813"
   },
   {
     "path": "docs/licensing.md",
-    "bytes": 3063,
-    "sha256": "2d865ae3657cba96c2a2a6d867fc9133f66233e05137a036b7c584fcf025718e"
-  },
-  {
-    "path": "docs/rev_a_as_built.svg",
-    "bytes": 2429,
-    "sha256": "07a857df545aaa69a208ad9bc1998b8451683532c3be57317e6e4a6b33dbbfc6"
+    "bytes": 2989,
+    "sha256": "21c2d1bb59d923e66235f9dd7f2a9ef5ded6f1666b8e4fb3d766ebaa8514c9ab"
   },
   {
     "path": "docs/switchsense.html",
@@ -166,33 +161,33 @@
   },
   {
     "path": "docs/validation-builds.json",
-    "bytes": 865,
-    "sha256": "53df9d89427f90ad2cae69cd954650585c9aca3aa73ba980f302aa616cac8528"
+    "bytes": 434,
+    "sha256": "9400d084e66a7d672ef3ef289f63e6d63c61f64865cddac0165273c5f6963814"
   },
   {
     "path": "docs/validation-geometry.json",
-    "bytes": 1494,
-    "sha256": "02afebbf9f5ec0d6a76efb0cc9015b78418e891c6ffd06c8838ec1532c4a6e07"
+    "bytes": 746,
+    "sha256": "3703d4a7d706f1da487ea08373bb0cdac3d8c3aa73571029187403080f04220d"
   },
   {
     "path": "docs/validation-hardware.json",
-    "bytes": 6198,
-    "sha256": "ca51157a6fa4a74cf75b330bc9eba963ca563b06eef2ea789b95fab530af427a"
+    "bytes": 2071,
+    "sha256": "f2a14c123137c2a9eb31b78dfd21443b2405113652736389624bd1355d3047c4"
   },
   {
     "path": "docs/validation.html",
-    "bytes": 9875,
-    "sha256": "074b8466bba16b0646ef3a5aa5bec8be8116ca08fc7edfe9b5ae06c8ebd4c731"
+    "bytes": 7907,
+    "sha256": "eb02084a6ceecd241d135769ccb6675af6a7dc21d1ac31733a2f02f898fd5474"
   },
   {
     "path": "docs/validation.md",
-    "bytes": 4789,
-    "sha256": "fcbbc912e01e082197bee6da4733b81c920e6e4a086d98078acfe6f8377a3dfb"
+    "bytes": 3793,
+    "sha256": "5b9cc374a26faaed0ee36d05491c138a179db3a146cf4ea243d95f9bb7e0c922"
   },
   {
     "path": "firmware/CMakeLists.txt",
     "bytes": 177,
-    "sha256": "b970dddaed4aa1ceabbc245fd103ef48f4369739fbfb4d568a3298541bfaa43a"
+    "sha256": "4ddb1823ccaa186157c139ff66f24aa5d974b136a7e2d0fbd8753f29c8453913"
   },
   {
     "path": "firmware/LICENSE",
@@ -465,104 +460,14 @@
     "sha256": "7ad63470a02e6dfe30ef11ce55ce52e2e833eb52c0315d0d2357797aebce5d25"
   },
   {
-    "path": "hardware/line-aux/BOM-source.csv",
-    "bytes": 978,
-    "sha256": "8c0f24f3025435bd8b179d6d16625c5ed4ca778b1cbfb30442577a85b1885789"
-  },
-  {
-    "path": "hardware/line-aux/Hickok-LineSense.kicad_dru",
-    "bytes": 309,
-    "sha256": "47f04e148b9b5319e84620e4dd6e644f5e2e1b644a8e1cf049cc1039433f9245"
-  },
-  {
-    "path": "hardware/line-aux/Hickok-LineSense.kicad_pcb",
-    "bytes": 60610,
-    "sha256": "3cb9657d4e3dd0e2acf1c281eb5e1db4dbd14dc01a0c782038c0834c063443d0"
-  },
-  {
-    "path": "hardware/line-aux/Hickok-LineSense.kicad_pro",
-    "bytes": 17738,
-    "sha256": "87a01d696cd29537bf7b3fda6b5eb69d2c63afc2ed6972b95231bf5d6cd50c66"
-  },
-  {
-    "path": "hardware/line-aux/Hickok-LineSense.kicad_sch",
-    "bytes": 43769,
-    "sha256": "4a42b970c6fe1a027b5bd41ee2a626e01d227dc128ec7e3f6224a14108187a7f"
-  },
-  {
-    "path": "hardware/line-aux/Hickok-LineSense.pdf",
-    "bytes": 95757,
-    "sha256": "d9a8b6eba3543f6323d1213343b5a166e806b26e1dc1238cd00b79bfdc521b4f"
-  },
-  {
-    "path": "hardware/plate-current/BOM-source.csv",
-    "bytes": 2094,
-    "sha256": "87a1d72a792587ebfbeaba8c4d1b641eb024842089b617ff866c66a5246f17cf"
-  },
-  {
-    "path": "hardware/plate-current/Hickok-PlateCurrent-TH.kicad_dru",
-    "bytes": 707,
-    "sha256": "ac3ab122c96d7729063a6189cded66164ce55b8b2b7659b42a06c5ec8bbf218c"
-  },
-  {
-    "path": "hardware/plate-current/Hickok-PlateCurrent-TH.kicad_pcb",
-    "bytes": 52553,
-    "sha256": "8a1988e7ff26b155a2aaa1ca6dda6c979dd78d16f249505624f17e02b5d83005"
-  },
-  {
-    "path": "hardware/plate-current/Hickok-PlateCurrent-TH.kicad_pro",
-    "bytes": 16863,
-    "sha256": "4c771d9e3c64021f5f10dda2958d186c71a975a62053dea5de52fe31dd0217b0"
-  },
-  {
-    "path": "hardware/plate-current/Hickok-PlateCurrent-TH.kicad_sch",
-    "bytes": 71745,
-    "sha256": "9e19554cc8dd4b2f563501b5b6629fd4b5fd777a83e4eba3e46fe9f24fb77fbb"
-  },
-  {
-    "path": "hardware/plate-current/Hickok-PlateCurrent-TH.pdf",
-    "bytes": 84799,
-    "sha256": "42a877f64de00500380d81b4eec038a2ed8d0fd1d8cad0e02fd3bbb2d78bb7e3"
-  },
-  {
-    "path": "hardware/rev-a-original/BOM-as-modified.csv",
-    "bytes": 3324,
-    "sha256": "e38b14d1b28119f3672b4988f7d2802f861dceeb26cedbc186223b40535e748e"
-  },
-  {
-    "path": "hardware/rev-a-original/Hickok-Pod.kicad_dru",
-    "bytes": 1176,
-    "sha256": "d7eb324a937ddcdb63d2dde56913c8142d190314217a473628c8db97dce9a567"
-  },
-  {
-    "path": "hardware/rev-a-original/Hickok-Pod.kicad_pcb",
-    "bytes": 1231100,
-    "sha256": "bd4e0f8e503b0eefcb9ee2957dd11415982181325db64bf23de3d914b1457171"
-  },
-  {
-    "path": "hardware/rev-a-original/Hickok-Pod.kicad_pro",
-    "bytes": 18867,
-    "sha256": "8d8d74bfa936f34221acbd93cf124099b7cb475042dbceaa040ac02df65977f7"
-  },
-  {
-    "path": "hardware/rev-a-original/Hickok-Pod.kicad_sch",
-    "bytes": 674222,
-    "sha256": "a7dd1496829aa021d12c91591c621cb3b4527d55e50ed9d57dbc83bc994cbcf1"
-  },
-  {
-    "path": "hardware/rev-a-original/Hickok-Pod.pdf",
-    "bytes": 470765,
-    "sha256": "7a2d7678337249eca1032b2904462a5dc431c7fc18a8f243672690a721f0a936"
-  },
-  {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_dru",
     "bytes": 2465,
     "sha256": "af932062884ca60f86804998ec6b137344e1b5e9ee4529f75984670e47cbbdc7"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_pcb",
-    "bytes": 1802884,
-    "sha256": "7b62eadd45597beb450d306cb20303260717baa63bff67317061b3acc86164d6"
+    "bytes": 1807221,
+    "sha256": "1c22729ac9b52ccb630857ac5c636a5444c3e37d82322ef16bd179018f837fe1"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_pro",
@@ -761,8 +666,8 @@
   },
   {
     "path": "hardware/system-bom.csv",
-    "bytes": 1351,
-    "sha256": "8ed9b4735cf499166f46cd0c414772dcc40744ae0986509de6674f08ab5714ba"
+    "bytes": 765,
+    "sha256": "3917e1cbf03855b7ceddf0c7f8b7f7bfcc3d2f05ee8ef43cc8c6d8a6e3151b56"
   },
   {
     "path": "requirements-tools.txt",

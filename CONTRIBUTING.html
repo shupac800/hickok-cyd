@@ -24,14 +24,14 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </div>
 </nav><main><h1 id="contributing">Contributing</h1>
 <h2 id="reporting-problems-and-proposing-changes">Reporting problems and proposing changes</h2>
-<p>Build reports are especially useful, whether or not your build worked. Only one unit exists so far.</p>
+<p>Build reports are especially useful, whether or not your build worked. Nobody has built a Rev B Pod yet.</p>
 <p>One person maintains this project in spare time. Replies may be slow, and not every build can be debugged remotely.</p>
 <h2 id="reporting-a-safety-problem">Reporting a safety problem</h2>
 <p>If something gave a shock, overheated, smoked or damaged a tester, unplug it and stop using it. Then open an issue with "Safety" at the start of the title, even if you are not sure of the cause. Say what was connected, what you touched or saw, and which board and release you used. Do not power it up again to collect more evidence.</p>
 <h2 id="reporting-a-problem">Reporting a problem</h2>
 <p>Open an issue and include:</p>
 <ul>
-<li>Which Pod you have (Rev A or Rev B) and any parts you changed</li>
+<li>Which release your board files came from, and any parts you changed</li>
 <li>The firmware version shown at the lower right of the Settings screen</li>
 <li>Which inputs are calibrated</li>
 <li>The tube, tester settings and button pressed</li>
@@ -47,7 +47,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>The KiCad ERC and DRC results, with any new message explained</li>
 <li>Whether you have built and tested the change</li>
 </ul>
-<p><strong>Firmware:</strong> run the <a href="docs/firmware.html#5-running-the-tests">PC tests</a> and compile both the Rev A and Rev B versions. Mention any change to saved calibration or to the Wi-Fi data format.</p>
+<p><strong>Firmware:</strong> run the <a href="docs/firmware.html#5-running-the-tests">PC tests</a> and compile the firmware with and without Wi-Fi. Mention any change to saved calibration or to the Wi-Fi data format.</p>
 <p><strong>Documentation:</strong> edit the <code>.md</code> files only. Then run <code>python tools/render_docs.py</code> to update the HTML copies. It needs the <code>Markdown</code> package.</p>
 <h2 id="adapting-this-to-another-tester">Adapting this to another tester</h2>
 <p>Other Hickok models may look alike but use different circuits. Before changing the design, work out the following from the schematic and from measurements:</p>

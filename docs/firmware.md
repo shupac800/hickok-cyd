@@ -8,30 +8,22 @@ The firmware runs on the display's ESP32. It is written in C for ESP-IDF 6.0.2, 
 
 1. Install [ESP-IDF v6.0.2](https://github.com/espressif/esp-idf/tree/v6.0.2) following Espressif's instructions.
 2. Open an ESP-IDF terminal and change to this repository's `firmware` folder. On Windows, keep the repository in a short path such as `C:\hickok-cyd`, because long paths can break the compiler.
-3. Run the command for your Pod.
-
-Rev A, with the plate-current board:
-
-```text
-idf.py -B build-rev-a -DIDF_TARGET=esp32 -DPOD_A_CURRENT=ON -DPOD_REV_B=OFF build
-```
-
-Rev B:
+3. Run:
 
 ```text
 idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
 ```
 
-You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append `-DPOD_WIFI=ON` and use a new folder name such as `build-rev-a-wifi`.
+To add Wi-Fi logging, append `-DPOD_WIFI=ON` and use a new folder name such as `build-rev-b-wifi`.
 
-A Rev A board made from the v0.1.2 files or earlier needs the [J4 changes](hardware.md#3-plate-current-on-rev-a). Without them, plate current and Gm will be wrong.
+The `POD_A_CURRENT` option is for the author's prototype, whose board files are not published. It reads different inputs and uses a different current scale, so leave it off.
 
 ## 2. Load it onto the display
 
 **Disconnect the display from the Pod and the tester first.** Then connect USB and run this, using your own port and build folder:
 
 ```text
-idf.py -B build-rev-a -p COM3 flash monitor
+idf.py -B build-rev-b -p COM3 flash monitor
 ```
 
 The display uses a CH340 USB chip, which may need a driver. Press `Ctrl+]` to leave the monitor. Updating the firmware keeps saved calibration. Erasing the flash deletes it.
@@ -63,9 +55,8 @@ The gas test also works. Press P5, wait for `Now add P6`, then add P6 while stil
 | `No reading yet` | P4 was released too soon, or contact was lost |
 | `Not calibrated` | Gm needs both the grid and plate-current inputs calibrated |
 | `See other boxes` | One of the other inputs is missing or bad. Gm needs all of them, including Line Adj |
-| `Line AC mode off` | In Settings, change Line Adj mode to Line AC |
 | `Grid distortion` | Usually appears while you are adjusting line or bias. Wait for it to settle |
-| `No signal` | No plate-current waveform. Check the plate-current board, and see the plate-cap note in the [wiring guide](hookup.md#3-plate-current-board) |
+| `No signal` | No plate-current waveform. Check J1 pins 15 and 16, and see the plate-cap note in the [wiring guide](hookup.md#3-plate-current-connection) |
 | `No grid signal` | The selected Gm range is not supplying a grid signal |
 | `OVERLOAD` | The input is outside its range |
 | `---` in every box | No data from the Pod. Check its power and SPI wiring |
@@ -73,7 +64,7 @@ The gas test also works. Press P5, wait for `Now add P6`, then add P6 while stil
 
 ### Settings
 
-Settings has the light or dark theme, 180-degree rotation, screen saver delay, Line Adj mode and touch alignment. On Rev A, leave Line Adj mode on **Line AC** for normal use. **Bench DC** is only for testing the J8 input with a DC supply. The firmware version is at the lower right.
+Settings has the light or dark theme, 180-degree rotation, screen saver delay and touch alignment. Line Adj mode is fixed. The firmware version is at the lower right.
 
 ## 4. Logging over Wi-Fi (optional)
 
@@ -112,11 +103,11 @@ These check the calculations, button handling and calibration storage. They cann
 | --- | --- |
 | `main.c` | Startup, sampling, dashboard |
 | `board.h` | Display pin assignments |
-| `pod_profile.h` | Rev A and Rev B current scaling |
+| `pod_profile.h` | Plate-current scaling |
 | `pod_line.c` | AC and DC measurement |
 | `pod_gm.c` | Gm calculation |
 | `pod_test.c`, `pod_switches.c` | Button handling |
-| `pod_range.c` | Rev B range switching |
+| `pod_range.c` | Range switching |
 | `pod_calibration.c`, `pod_cal_ui.c` | Calibration storage and screens |
 | `pod_message.c` | Text of the screen messages |
 | `pod_net.c` | Wi-Fi logging |

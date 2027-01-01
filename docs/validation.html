@@ -15,7 +15,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#test-results-for-release-v012-and-what-they-do-not-cover">Test results for release v0.1.2, and what they do not cover</a></li>
+<li><a href="#test-results-and-what-they-do-not-cover">Test results, and what they do not cover</a></li>
 <li><a href="#1-on-real-hardware">1. On real hardware</a></li>
 <li><a href="#2-firmware">2. Firmware</a></li>
 <li><a href="#3-schematics-and-board-layouts">3. Schematics and board layouts</a></li>
@@ -23,10 +23,10 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </ul>
 </div>
 </nav><main><h1 id="what-has-been-tested">What has been tested</h1>
-<h2 id="test-results-for-release-v012-and-what-they-do-not-cover">Test results for release v0.1.2, and what they do not cover</h2>
-<p><strong>In short:</strong> Rev A works in one tester. Rev B exists only on paper. The published firmware compiles and passes its PC tests, but this exact version has not been run on a display.</p>
+<h2 id="test-results-and-what-they-do-not-cover">Test results, and what they do not cover</h2>
+<p><strong>In short:</strong> the author's prototype works in one tester. The Rev B Pod published here exists only on paper. The firmware compiles and passes its PC tests, but this exact version has not been run on a display.</p>
 <h2 id="1-on-real-hardware">1. On real hardware</h2>
-<p>These results come from a Rev A build running an earlier build of this firmware.</p>
+<p>These results come from the author's prototype, an earlier set of boards with hand-wired changes, running an earlier build of this firmware. <strong>They do not show that the Rev B Pod works.</strong> Its plate-current resistor, range switching and power supply are different.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -56,13 +56,13 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <td>Working</td>
 </tr>
 <tr>
-<td>Rev B</td>
+<td>Rev B Pod</td>
 <td>Never built</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="2-firmware">2. Firmware</h2>
-<p>All four builds compile with ESP-IDF 6.0.2: Rev A and Rev B, each with and without Wi-Fi. The PC tests pass. They cover the measurement calculations, Gm, button handling, range switching, calibration and the Wi-Fi link.</p>
+<p>The Rev B firmware compiles with ESP-IDF 6.0.2, with and without Wi-Fi. The PC tests pass. They cover the measurement calculations, Gm, button handling, range switching, calibration and the Wi-Fi link.</p>
 <p>The hardware results above came from an earlier build. The font, screen saver, version label and the "Line Adj" name have changed since then, so check the screens when you first load this version. File sizes and checksums for the test builds are in <a href="validation-builds.json"><code>validation-builds.json</code></a>.</p>
 <h2 id="3-schematics-and-board-layouts">3. Schematics and board layouts</h2>
 <p>These are results from KiCad 10.0.8's own checks. ERC checks the schematic. DRC checks the layout.</p>
@@ -78,21 +78,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </thead>
 <tbody>
 <tr>
-<td>Rev A Pod</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td>Both are warnings about how power labels are named</td>
-</tr>
-<tr>
 <td>Rev B Pod</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>Line-voltage board</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -105,64 +91,15 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <td style="text-align: right;">0</td>
 <td>All 26 are unused copper areas that help toner stick</td>
 </tr>
-<tr>
-<td>Plate-current board</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0</td>
-<td>20 say that a part outline differs from KiCad's library copy. One is a harmless stub of trace. KiCad also notes that two unused AMC3301 pins have no net name</td>
-</tr>
 </tbody>
 </table></div>
 <p>Passing these checks means that the layout matches the schematic and keeps the set clearances. It does not show that the circuit works or is safe.</p>
 <p>The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with these exceptions:</p>
 <ul>
-<li><strong>Mounting holes.</strong> The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. This step moved no traces, pads or parts.</li>
-<li><strong>Rev A Pod circuit.</strong> Six parts at J4 now have the plate-current values used in the working unit. A regulator (U10) and two capacitors (C16, C17) were added to make 3.3 V on the display side, and J10 pin 1 was disconnected. The working unit has the same regulator circuit, wired on by hand. A netlist comparison found no other connection changed.</li>
-<li><strong>Plate-current board.</strong> Spare copper was removed from the isolation gap, from around one mounting hole and from the board edge. Every circuit connection is intact, with 7.85 mm between the two sides.</li>
+<li><strong>Mounting holes.</strong> The Rev B Pod was made taller (109 x 156 mm, from 109 x 150 mm) and two holes were moved away from high voltage. Part of one copper area was cut back near a hole.</li>
+<li><strong>Thermal reliefs.</strong> Two copper areas at plate potential now join their SMD pads through thermal reliefs instead of solid copper. The other areas already did.</li>
 </ul>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Board</th>
-<th>Size before</th>
-<th>Size now</th>
-<th style="text-align: right;">Closest tester-side copper to a 7 mm washer, before</th>
-<th style="text-align: right;">Now</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Rev A Pod</td>
-<td>100 x 100 mm</td>
-<td>100 x 112 mm</td>
-<td style="text-align: right;">3.0 mm</td>
-<td style="text-align: right;">8.9 mm</td>
-</tr>
-<tr>
-<td>Plate-current board</td>
-<td>80 x 56 mm</td>
-<td>80 x 69 mm</td>
-<td style="text-align: right;">none (washer overlapped copper)</td>
-<td style="text-align: right;">7.4 mm</td>
-</tr>
-<tr>
-<td>Rev B Pod</td>
-<td>109 x 150 mm</td>
-<td>109 x 156 mm</td>
-<td style="text-align: right;">6.1 mm</td>
-<td style="text-align: right;">8.2 mm</td>
-</tr>
-<tr>
-<td>Line-voltage board</td>
-<td>82 x 40 mm</td>
-<td>unchanged</td>
-<td style="text-align: right;">7.2 mm</td>
-<td style="text-align: right;">7.2 mm</td>
-</tr>
-</tbody>
-</table></div>
-<p>These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. The rules also check the gap between the display side and tester side: at least 6.0 mm on the Rev A Pod, limited by the pins of its isolated converter, and 7.8 mm on the plate-current board. Spacing was measured in the layout only; no board has been tested at high voltage.</p>
+<p>These changes moved no traces, pads or parts. The closest tester-side copper to a 7 mm washer is now 8.2 mm away, up from 6.1 mm, allowing 0.2 mm for screw movement in the hole. The board's KiCad rules require at least 6.4 mm. They also require at least 5.8 mm between the display side and the tester side; the isolated converter's pins are the tightest point, at 6.1 mm. Spacing was measured in the layout only; no board has been tested at high voltage.</p>
 <p>Details are in <a href="validation-hardware.json"><code>validation-hardware.json</code></a> and <a href="validation-geometry.json"><code>validation-geometry.json</code></a>. The geometry file records the comparison made before the outlines and holes were changed.</p>
 <h2 id="4-not-tested">4. Not tested</h2>
 <ul>
@@ -170,7 +107,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Accuracy across a range of tubes, or against a laboratory Gm measurement</li>
 <li>Accuracy at full plate and screen voltage</li>
 <li>Phase shift between the grid and plate-current inputs</li>
-<li>The line-voltage board's accuracy and temperature drift</li>
+<li>The line-voltage input's accuracy and temperature drift</li>
 <li>Any tester other than one 539A</li>
 <li>The fit of the printed housing on another 539A</li>
 </ul>

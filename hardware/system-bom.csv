@@ -1,13 +1,8 @@
-Assembly,Quantity,Needed for,Files or part,Notes
-Pod Rev A,1,Rev A,rev-a-original/BOM-as-modified.csv,"Main measurement board, with the plate-current changes included"
-Plate-current board,1,Rev A,plate-current/BOM-source.csv,Single-sided board that can be etched at home
-Line-voltage board,1,Rev A,line-aux/BOM-source.csv,Needed for Gm readings
-Line transformer,1,Rev A,ZMPT101B or ZMPT101K,Can be removed from a sensor module such as https://www.amazon.com/dp/B0G1S9V4D8
-Pod Rev B,1,Rev B,rev-b/RevB-parts.csv,Never built. Replaces the four items above
-Display,1,Both,Hosyond 3.5 inch ESP32-32E (model E32R35T),480 x 320 with resistive touch
-SwitchSense board,1,Both,switch-sense/BOM-source.csv,Push-button sensor. BOM includes its cable and screws
-Sensor housing,1,Both,switch-sense/housing/housing.stl,3D printed
-Screw spacers,1,Both,switch-sense/housing/screw_spacers_snap4.stl,"3D printed, one set of four"
-Isolated 5 V supply,1,Rev A,Mean Well IRM-10-5,Powers the display and Pod inside the tester. Line-voltage input: needs a 500 mA slow-blow fuse in the hot lead and an enclosure. Rev B has one on the board
-Tester wiring and connectors,as needed,Both,,See docs/hookup.md. Wire rated 600 V
-Covers and mounts,as needed,Both,,"Must cover all line-voltage and plate-voltage parts, and insulate the display's back and sockets. No design supplied"
+Assembly,Quantity,Files or part,Notes
+Pod Rev B,1,rev-b/RevB-parts.csv,Main measurement board. Never built. Includes the plate-current and line-voltage circuits and the 5 V supply
+Display,1,Hosyond 3.5 inch ESP32-32E (model E32R35T),480 x 320 with resistive touch
+SwitchSense board,1,switch-sense/BOM-source.csv,Push-button sensor. BOM includes its cable and screws
+Sensor housing,1,switch-sense/housing/housing.stl,3D printed
+Screw spacers,1,switch-sense/housing/screw_spacers_snap4.stl,"3D printed, one set of four"
+Tester wiring and connectors,as needed,rev-b/RevB-harness.csv,See docs/hookup.md. Wire rated 600 V
+Covers and mounts,as needed,,"Must cover all line-voltage and plate-voltage parts, and insulate the display's back and sockets. No design supplied"

@@ -36,19 +36,15 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <ol>
 <li>Install <a href="https://github.com/espressif/esp-idf/tree/v6.0.2">ESP-IDF v6.0.2</a> following Espressif's instructions.</li>
 <li>Open an ESP-IDF terminal and change to this repository's <code>firmware</code> folder. On Windows, keep the repository in a short path such as <code>C:\hickok-cyd</code>, because long paths can break the compiler.</li>
-<li>Run the command for your Pod.</li>
+<li>Run:</li>
 </ol>
-<p>Rev A, with the plate-current board:</p>
-<pre><code class="language-text">idf.py -B build-rev-a -DIDF_TARGET=esp32 -DPOD_A_CURRENT=ON -DPOD_REV_B=OFF build
-</code></pre>
-<p>Rev B:</p>
 <pre><code class="language-text">idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
 </code></pre>
-<p>You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append <code>-DPOD_WIFI=ON</code> and use a new folder name such as <code>build-rev-a-wifi</code>.</p>
-<p>A Rev A board made from the v0.1.2 files or earlier needs the <a href="hardware.html#3-plate-current-on-rev-a">J4 changes</a>. Without them, plate current and Gm will be wrong.</p>
+<p>To add Wi-Fi logging, append <code>-DPOD_WIFI=ON</code> and use a new folder name such as <code>build-rev-b-wifi</code>.</p>
+<p>The <code>POD_A_CURRENT</code> option is for the author's prototype, whose board files are not published. It reads different inputs and uses a different current scale, so leave it off.</p>
 <h2 id="2-load-it-onto-the-display">2. Load it onto the display</h2>
 <p><strong>Disconnect the display from the Pod and the tester first.</strong> Then connect USB and run this, using your own port and build folder:</p>
-<pre><code class="language-text">idf.py -B build-rev-a -p COM3 flash monitor
+<pre><code class="language-text">idf.py -B build-rev-b -p COM3 flash monitor
 </code></pre>
 <p>The display uses a CH340 USB chip, which may need a driver. Press <code>Ctrl+]</code> to leave the monitor. Updating the firmware keeps saved calibration. Erasing the flash deletes it.</p>
 <p>With nothing connected, the display should light up and show dashes (<code>---</code>) in most boxes.</p>
@@ -97,16 +93,12 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <td>One of the other inputs is missing or bad. Gm needs all of them, including Line Adj</td>
 </tr>
 <tr>
-<td><code>Line AC mode off</code></td>
-<td>In Settings, change Line Adj mode to Line AC</td>
-</tr>
-<tr>
 <td><code>Grid distortion</code></td>
 <td>Usually appears while you are adjusting line or bias. Wait for it to settle</td>
 </tr>
 <tr>
 <td><code>No signal</code></td>
-<td>No plate-current waveform. Check the plate-current board, and see the plate-cap note in the <a href="hookup.html#3-plate-current-board">wiring guide</a></td>
+<td>No plate-current waveform. Check J1 pins 15 and 16, and see the plate-cap note in the <a href="hookup.html#3-plate-current-connection">wiring guide</a></td>
 </tr>
 <tr>
 <td><code>No grid signal</code></td>
@@ -127,7 +119,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tbody>
 </table></div>
 <h3 id="settings">Settings</h3>
-<p>Settings has the light or dark theme, 180-degree rotation, screen saver delay, Line Adj mode and touch alignment. On Rev A, leave Line Adj mode on <strong>Line AC</strong> for normal use. <strong>Bench DC</strong> is only for testing the J8 input with a DC supply. The firmware version is at the lower right.</p>
+<p>Settings has the light or dark theme, 180-degree rotation, screen saver delay and touch alignment. Line Adj mode is fixed. The firmware version is at the lower right.</p>
 <h2 id="4-logging-over-wi-fi-optional">4. Logging over Wi-Fi (optional)</h2>
 <p>This sends readings and raw waveforms to one PC, so you can record data without a USB cable. The PC cannot send commands to the display.</p>
 <p>Install the Python packages from the repository's top folder. The tool needs <code>pyserial</code> and <code>numpy</code>:</p>
@@ -166,7 +158,7 @@ python tests/cyd_link_test.py
 </tr>
 <tr>
 <td><code>pod_profile.h</code></td>
-<td>Rev A and Rev B current scaling</td>
+<td>Plate-current scaling</td>
 </tr>
 <tr>
 <td><code>pod_line.c</code></td>
@@ -182,7 +174,7 @@ python tests/cyd_link_test.py
 </tr>
 <tr>
 <td><code>pod_range.c</code></td>
-<td>Rev B range switching</td>
+<td>Range switching</td>
 </tr>
 <tr>
 <td><code>pod_calibration.c</code>, <code>pod_cal_ui.c</code></td>

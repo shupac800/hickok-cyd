@@ -16,29 +16,31 @@ Work through these steps in order. If a step fails, find out why before moving o
 
 - [ ] Inspect solder joints, IC orientation and connector pin 1 on each board.
 - [ ] Check for shorts from each supply rail to its own ground.
-- [ ] On the Pod, confirm there is no connection between Pod ground (J9) and display ground (Rev A J10-6).
-- [ ] On the plate-current board, confirm there is no connection between any J1 terminal and any J2 terminal.
-- [ ] On the line-voltage board, expect about 60 kohm across J1, a low resistance across J2, and no connection between them.
+- [ ] On the Pod, confirm there is no connection between Pod ground (J1-5) and display ground (TP2).
+- [ ] Confirm there is no connection between J1-15 or J1-16 and either of those grounds.
+- [ ] Expect about 0.5 ohm between J1-15 and J1-16, and about 60 kohm between J1-1 and J1-2. Confirm that neither pair, nor J2, connects to either ground.
+- [ ] Confirm that J1 positions 3, 4, 13 and 14 have no pins.
 - [ ] Check every wire in the display cables, including the [reversed SwitchSense cable](switchsense.md#4-cable).
 
 ## 3. Bench test, away from the tester
 
-Leave the tester inputs disconnected. Power the display and Pod from a current-limited 5 V supply, or from USB.
+Leave J1 and J2 unplugged. Set *both* [power jumpers](hardware.md#4-power) to `CAL` with the power off, then power the display from a USB wall charger, not a PC.
 
-- [ ] Rev A: check for 5 V at J10-7 and 3.3 V at the tab of U10, both against J10-6. On boards without U10, check for 3.3 V at J10-1.
-- [ ] Measure these against Pod ground: isolated 5 V, 3.3 V, and the 3.000 V reference (U9 output).
+- [ ] Against display ground (TP2), check for 5 V at TP1 and 3.3 V at U10 pin 3.
+- [ ] Against Pod ground (J1-5), check for about 5 V at PS1 pin 7, 3.3 V at U8 pin 3, and the 3.000 V reference at U9 pin 2.
 - [ ] Load the [firmware](firmware.md). The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.
 - [ ] Check SwitchSense with a piece of card, as described in the [SwitchSense guide](switchsense.md#5-install-and-test).
 - [ ] Feed each input a safe, known voltage from an isolated supply, and check that the right box responds with about the right value.
 - [ ] Turn power off and on several times. Check that the Pod always starts.
 - [ ] [Calibrate](calibration.md) every input that you can at low voltage.
 
-For Rev B, also check both [power jumper positions](hardware.md#6-rev-b) one at a time, with J2 disconnected for `CAL`. Look for any voltage fed back into the unused source. The first time you apply line power to J2, use a fused, enclosed setup.
+Then check the `NORM` position. Disconnect the USB charger first, and move both jumpers together. Use a fused, enclosed setup the first time you apply line power to J2. In each position, look for any voltage fed back into the unused source.
 
 ## 4. Installation check, tester unplugged
 
 - [ ] Every wire is labeled, continuity checked and fixed in place.
-- [ ] Nothing at line or plate voltage can be touched, including the plate-current board, the line-voltage board and the PLATE CURRENT posts.
+- [ ] Nothing at line or plate voltage can be touched, including both faces of the Pod, its connectors and the PLATE CURRENT posts.
+- [ ] Both power jumpers are at `NORM`.
 - [ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.
 - [ ] All push buttons travel fully and spring back.
 - [ ] The USB socket is empty and covered.
@@ -52,7 +54,7 @@ Start with no tube in the tester. Use the 539A's own meters as a cross-check.
 - [ ] Filament reads close to the selected voltage. With no tube fitted, the OFF and BLST positions may show a few volts of pickup on the display.
 - [ ] Bias follows the BIAS control in both ranges.
 - [ ] Fit a known good tube and let it warm up for about 10 minutes. Press P4 and compare Gm with the tester's meter. Expect some difference; the [calibration guide](calibration.md#5-comparing-with-the-testers-meter) explains why.
-- [ ] Unplug the Pod harness and repeat the reading. The tester's own meter should read the same with and without the Pod connected.
+- [ ] Compare the tester's own meter with and without the Pod. Unplug the tester and let it discharge, disconnect J1 and J2, take the two plate-current leads off the PLATE CURRENT posts, and **refit the shorting bar** before repeating the reading. Without the bar or the Pod, the plate circuit is open and the loose end is at full plate voltage. The meter should read the same both ways.
 - [ ] After the first session, unplug the tester, let it discharge, and look for heat damage or loose wires.
 
 ## 6. Things nobody has checked yet
@@ -63,4 +65,4 @@ These apply to the published designs in general. Test them yourself if they matt
 - The effect of a component failure or a wire coming loose has not been tested.
 - Phase shift between the current and grid inputs has not been measured. It would cause an error in Gm.
 - Accuracy across many tubes, ranges and temperatures has not been measured.
-- Rev B has not been tested in any way beyond KiCad's checks and compiling its firmware.
+- The Rev B Pod has not been tested in any way beyond KiCad's checks and compiling its firmware.

@@ -1,25 +1,9 @@
 [
   {
-    "profile": "rev-a",
-    "compiled": true,
-    "bytes": 296176,
-    "sha256": "7af3f8c566d4039c1caf9a64c082988d6761627d99dbc488f9b313fdfaa594a1",
-    "hardware_tested": false,
-    "distributed": false
-  },
-  {
-    "profile": "rev-a-wifi",
-    "compiled": true,
-    "bytes": 913248,
-    "sha256": "94b03a0ae649c4276530b7bdcbd579fe5f2bbe779c183a47a5bdd9c4a3bf3807",
-    "hardware_tested": false,
-    "distributed": false
-  },
-  {
     "profile": "rev-b",
     "compiled": true,
     "bytes": 298832,
-    "sha256": "0e760fa6e8305ac5ebf365442bdb614aee8cda8bfdd81929b565d041ac90e9c3",
+    "sha256": "b6cab3fdf0f61293e429567d019b3060a9c7f6691f0e71e4d6f506cac1107fb1",
     "hardware_tested": false,
     "distributed": false
   },
@@ -27,7 +11,7 @@
     "profile": "rev-b-wifi",
     "compiled": true,
     "bytes": 916064,
-    "sha256": "5a846a3b526973ca07b66f647aa16bfed93a504c195dde012288f9fbd8efd8e2",
+    "sha256": "a76d172a85c348d23191f382157168a5cc6e16972d9c2d571e26158382e96faf",
     "hardware_tested": false,
     "distributed": false
   }

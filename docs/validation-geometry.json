@@ -1,17 +1,8 @@
 {
-  "rev-a-original": {
-    "pcb_nontext_structure_equal": true,
-    "comparison": "Complete parsed PCB structure excluding model attachments, title block and graphic/footprint text; library and Line Adj aliases normalized. Pad positions, drills, copper, routing, zones, outline and settings included.",
-    "later_change": "Compared before the board was enlarged and its mounting holes moved. See published_layout in validation-hardware.json."
-  },
   "rev-b": {
     "pcb_nontext_structure_equal": true,
     "comparison": "Complete parsed PCB structure excluding model attachments, title block and graphic/footprint text; library and Line Adj aliases normalized. Pad positions, drills, copper, routing, zones, outline and settings included.",
     "later_change": "Compared before the board was enlarged and its mounting holes moved. See published_layout in validation-hardware.json."
-  },
-  "line-aux": {
-    "pcb_nontext_structure_equal": true,
-    "comparison": "Complete parsed PCB structure excluding model attachments, title block and graphic/footprint text; library and Line Adj aliases normalized. Pad positions, drills, copper, routing, zones, outline and settings included."
   },
   "switch-sense": {
     "pcb_nontext_structure_equal": true,

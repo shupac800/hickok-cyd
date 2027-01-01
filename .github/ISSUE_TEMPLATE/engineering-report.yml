@@ -11,7 +11,7 @@ body:
     id: context
     attributes:
       label: Your setup
-      description: Rev A or Rev B, which release your board files came from, any parts you changed, firmware version (Settings screen, lower right), and tester model.
+      description: Which release your board files came from, any parts you changed, firmware version (Settings screen, lower right), and tester model.
     validations:
       required: true
   - type: textarea

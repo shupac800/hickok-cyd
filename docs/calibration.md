@@ -2,14 +2,14 @@
 
 ## Calibrating the inputs, and how Gm is calculated
 
-Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. **Line Adj and Gm, and plate current on Rev A, show `Not calibrated` until you calibrate them.** Gm needs both the grid signal and plate current calibrated.
+Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. **Line Adj and Gm show `Not calibrated` until you calibrate them.** Gm needs both the grid signal and plate current calibrated.
 
 Use a true-RMS meter that you trust. Do not calibrate against the tester's own meters.
 
 ## 1. Before you start
 
 - Do all calibration except Line Adj on the bench, with the tester disconnected.
-- Use an isolated, current-limited supply. Apply it across one input at a time, and measure at the Pod's own terminals.
+- Use an isolated, current-limited supply. Apply it across one input at a time, and measure at the Pod's J1 pins. Set both [power jumpers](hardware.md#4-power) to `CAL`.
 - Let everything warm up for about 10 minutes.
 - An asterisk beside a name means that input has a saved calibration.
 - Calibration belongs to one particular Pod. Redo it if you change the Pod or any input part.
@@ -24,34 +24,28 @@ Use a true-RMS meter that you trust. Do not calibrate against the tester's own m
 
 Each input keeps its latest 16 points. To erase them, tap **CLEAR CAL** twice. If a point is refused, the screen gives the reason, which is usually an unsteady source, or a voltage too low or too close to an earlier one.
 
-## 3. Rev A calibration points
+## 3. Calibration points
 
-| Input on screen | Pod terminals | Suggested points |
+| Input on screen | J1 pins | Suggested points |
 | --- | --- | --- |
-| Bias_Hi | J1-1 to J9 | 0 V and +8 V DC or higher |
-| Bias_Lo | J2-1 to J9 | 0 V and +8 V DC |
-| Fil_Hi | J3 | 5 to 6.3 V RMS, 50 or 60 Hz sine. One point is enough |
-| Grid_Sig | J5 | 1 V RMS, 50 or 60 Hz sine. One point is enough |
-| Plate, Screen | J6, J7 | +8 V and +25 V DC, or higher if you can do it safely |
-| Plate mA | Plate-current board J1 | 0 mA and one point up to 110 mA, such as 50 mA |
-| Line Adj | Line-voltage board J1 | 115 V, then 125 V RMS. See below |
+| Bias_Hi | 6 to 5 | 0 V and +8 V DC or higher |
+| Bias_Lo | 6 to 5 | 0 V and +8 V DC |
+| Fil_Hi, Fil_Lo | 7 and 8 | 5 to 6.3 V RMS, 50 or 60 Hz sine. One point each is enough |
+| Grid_Sig | 9 and 11 | 1 V RMS, 50 or 60 Hz sine. One point is enough |
+| Plate | 10 and 11 | +8 V and +25 V DC, or higher if you can do it safely |
+| Screen | 12 and 11 | Same as plate |
+| Plate mA | 15 and 16 | 0 mA and one point up to 410 mA, such as 50 mA |
+| Line Adj | 1 and 2 | 115 V, then 125 V RMS. See below |
+
+Bias and filament each have two ranges on the same pins. Calibrate each range separately.
 
 Enter bias as a positive number, even though the dashboard shows it as negative.
 
 **Low points and high voltages.** Calibrating the plate input at 25 V assumes that the input is equally accurate at 250 V. That should hold for this circuit, but it has not been checked. Compare it against a meter at normal plate voltage once the unit is installed.
 
-**Plate current.** Pass the current through the 2 ohm resistor with your meter in series. At zero, leave the board connected and powered. Then reverse the current and check that the `Nominal` value on the calibration screen goes negative by about the same amount. The Rev A dashboard will not show a steady bench current, because it expects the pulsating current of a tube under test. Corrections of more than 5% are refused, because they point to a wrong part or a wiring mistake.
+**Plate current.** Pass the current through J1-15 and J1-16 with your meter in series. At zero, leave the supply connected. Then reverse the current and check that the `Nominal` value on the calibration screen goes negative by about the same amount. Corrections of more than 5% are refused, because they point to a wrong part or a wiring mistake.
 
-**Line Adj.** This step uses line voltage. Use an isolation transformer with a Variac and a fuse, with everything enclosed. Measure at the line-voltage board's J1 terminals, not at its low-voltage output. Save the 115 V point first. The firmware will not accept a calibration until it has points on both sides of 120 V, at least 5 V apart. Then check it at 120 V.
-
-These steps suit 120 V mains. The Rev A firmware accepts only 110 to 130 V for this input.
-
-### Rev B differences
-
-- Fil_Lo appears as an extra input, and each bias and filament range is calibrated separately.
-- Plate current accepts up to 410 mA.
-- Line Adj accepts 80 to 130 V.
-- Rev B calibration is stored separately from Rev A's.
+**Line Adj.** This step uses line voltage. Use an isolation transformer with a Variac and a fuse, with everything enclosed. Measure at J1 pins 1 and 2. Save the 115 V point first. The firmware accepts 80 to 130 V, but will not accept a calibration until it has points on both sides of 120 V, at least 5 V apart. Then check it at 120 V.
 
 ## 4. How Gm is calculated
 
@@ -89,6 +83,8 @@ Gm is the change in plate current divided by the change in grid voltage.
 If the grid signal drops during the test, plate current changes less. The analog meter then reads low, and the touchscreen corrects for the drop.
 
 ### Measured results
+
+These readings come from the author's earlier prototype.
 
 | Tube and range | Touchscreen Gm | Plate current | Grid signal during test | Signal lost when the tube conducts | Touchscreen Gm rescaled to nominal signal | Analog meter |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

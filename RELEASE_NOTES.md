@@ -1,13 +1,35 @@
 # Release notes
 
-## Unreleased
+## v0.2.0, January 1, 2027
 
-- **Rev A Pod, plate current:** the schematic, layout and PDF now show the J4 parts used in the working unit. J4 is marked `PLATE_I LV` instead of `FIL_LO`.
-- **Rev A Pod, 3.3 V supply:** a second AMS1117-3.3 (U10, with C16 and C17) now makes the display-side 3.3 V from the 5 V input. J10 pin 1 is no longer connected. The other J10 pins have not moved. This layout has not been made.
+A touchscreen readout for the Hickok 539A tube tester. This is an experimental release for people willing to debug a new board. **The main board, Rev B, has never been built.**
+
+### Changes since v0.1.2
+
+- **Rev A removed.** The Rev A Pod, plate-current board and line-voltage board are no longer included. The only working unit was changed by hand, so those layouts no longer matched anything that had been built. Please do not build them from older releases.
+- **Rev B is now the only Pod.** It has never been built. The guides now cover its wiring, power-up, calibration and firmware.
+- **Thermal reliefs:** on the Rev B Pod, every SMD pad that joins a copper area now does so through a thermal relief.
 - **Safety:** the hardware guide now says how to insulate the display, and why.
-- **Wiring:** the guide now gives the line-voltage connection points for the Mean Well supply.
-- **KiCad rules:** design checks now cover the isolation gap on the Rev A Pod and plate-current board, and all copper near Rev B's tester-side mounting holes.
-- **BOMs:** added one for the line-voltage board, removed Pod parts that were listed twice, and corrected a Rev B footprint name.
+- **Wiring:** the guide now gives the line-voltage connection points for the Pod's power supply.
+- **KiCad rules:** design checks now cover all copper near the Pod's tester-side mounting holes.
+- **BOM:** corrected one Rev B footprint name.
+- **Firmware:** only the version number changed.
+
+### Included
+
+- **Rev B Pod:** schematic, layout, BOM and wiring table.
+- **SwitchSense:** push-button sensor schematic, hand-etch layout and BOM, with STL and OpenSCAD files for the printed parts. This is built and working.
+- **Firmware source**, with optional Wi-Fi logging.
+- **Guides** for building, wiring, first power-up and calibration.
+
+### Known problems
+
+- The Rev B Pod has passed KiCad's checks only. Its plate-current resistor, range switching, self-test and power supply differ from the author's working prototype and have not been tried.
+- This exact firmware version compiles but has not been run on a display.
+- The wiring guide has no photos of the connection points inside the tester.
+- Accuracy has been checked against the tester's meter on only two tubes, using the prototype.
+
+Gerbers and compiled firmware are not included. See [what has been tested](docs/validation.md) for details.
 
 ## v0.1.2, January 1, 2027
 

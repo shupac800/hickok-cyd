@@ -21,20 +21,16 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><a href="#mounting">Mounting</a></li>
 </ul>
 </li>
-<li><a href="#2-rev-a-inputs">2. Rev A inputs</a></li>
-<li><a href="#3-plate-current-on-rev-a">3. Plate current on Rev A</a><ul>
-<li><a href="#plate-current-board">Plate-current board</a></li>
-</ul>
-</li>
-<li><a href="#4-powering-the-rev-a-pod">4. Powering the Rev A Pod</a><ul>
+<li><a href="#2-inputs">2. Inputs</a></li>
+<li><a href="#3-plate-current-and-line-voltage">3. Plate current and line voltage</a></li>
+<li><a href="#4-power">4. Power</a><ul>
+<li><a href="#display-cable">Display cable</a></li>
 <li><a href="#insulate-the-display">Insulate the display</a></li>
 </ul>
 </li>
-<li><a href="#5-line-voltage-board">5. Line-voltage board</a></li>
-<li><a href="#6-rev-b">6. Rev B</a></li>
-<li><a href="#7-ordering-boards-and-parts">7. Ordering boards and parts</a><ul>
+<li><a href="#5-before-you-build-the-pod">5. Before you build the Pod</a></li>
+<li><a href="#6-ordering-boards-and-parts">6. Ordering boards and parts</a><ul>
 <li><a href="#bills-of-materials">Bills of materials</a></li>
-<li><a href="#soldering-order-for-the-rev-a-pod">Soldering order for the Rev A Pod</a></li>
 </ul>
 </li>
 </ul>
@@ -59,22 +55,10 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </thead>
 <tbody>
 <tr>
-<td>Pod, Rev A</td>
-<td><a href="../hardware/rev-a-original/"><code>rev-a-original/</code></a>, <a href="../hardware/rev-a-original/Hickok-Pod.pdf">schematic PDF</a></td>
-<td>100 x 112 mm, 2 layers</td>
-<td>The circuit is built and working. This layout is larger and adds a regulator that the working board has wired on by hand. It has not been made</td>
-</tr>
-<tr>
-<td>Plate-current board</td>
-<td><a href="../hardware/plate-current/"><code>plate-current/</code></a>, <a href="../hardware/plate-current/Hickok-PlateCurrent-TH.pdf">schematic PDF</a></td>
-<td>80 x 69 mm, 1 layer</td>
-<td>Circuit built and working. The layout here has a larger outline and no spare copper in the isolation gap, and has not been etched since</td>
-</tr>
-<tr>
-<td>Line-voltage board</td>
-<td><a href="../hardware/line-aux/"><code>line-aux/</code></a>, <a href="../hardware/line-aux/Hickok-LineSense.pdf">schematic PDF</a></td>
-<td>82 x 40 mm, 2 layers</td>
-<td>Layout passes KiCad's checks. Accuracy has not been measured</td>
+<td>Pod, Rev B</td>
+<td><a href="../hardware/rev-b/"><code>rev-b/</code></a>, <a href="../hardware/rev-b/Hickok-Pod-RevB.pdf">schematic PDF</a></td>
+<td>109 x 156 mm, 2 layers</td>
+<td><strong>Never built.</strong> Passes KiCad's electrical and layout checks</td>
 </tr>
 <tr>
 <td>SwitchSense</td>
@@ -82,15 +66,16 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <td>181 x 30 mm, 1 layer</td>
 <td>Built and working. See the <a href="switchsense.html">SwitchSense guide</a></td>
 </tr>
-<tr>
-<td>Pod, Rev B</td>
-<td><a href="../hardware/rev-b/"><code>rev-b/</code></a>, <a href="../hardware/rev-b/Hickok-Pod-RevB.pdf">schematic PDF</a></td>
-<td>109 x 156 mm, 2 layers</td>
-<td>Never built</td>
-</tr>
 </tbody>
 </table></div>
-<p>The Rev A KiCad files now match the circuit in the working unit. Releases up to v0.1.2 showed the board as first designed, with J4 as a second filament input and no U10. If you have one of those boards, see <a href="#3-plate-current-on-rev-a">section 3</a>.</p>
+<p><strong>Expect to debug the Pod.</strong> The author's working unit is an earlier prototype made of separate boards with hand-wired changes. Rev B uses the same connection points in the tester and calculates Gm the same way, but these parts of it are new and have not been tried:</p>
+<ul>
+<li>The 0.5 ohm plate-current resistor (the prototype uses 2 ohms)</li>
+<li>Electronic range switching for bias and filament</li>
+<li>The startup self-test</li>
+<li>The power supply and power jumpers on the board</li>
+</ul>
+<p>The prototype's files are not included, because the boards as drawn no longer matched the working unit.</p>
 <h3 id="which-display-to-buy">Which display to buy</h3>
 <p>Buy the <strong>Hosyond 3.5-inch ESP32-32E display, model E32R35T</strong>: 480 x 320 pixels with resistive touch. This is the display used in the working build. LCDWiki publishes its <a href="https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf">schematic</a>.</p>
 <ul>
@@ -127,237 +112,15 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <p>The sockets have a 1.25 mm pitch and accept Molex PicoBlade-style plugs. The vendor does not name the connector family, so try one cable before buying more. Pre-made cables differ in wire color and pin order, so check each wire with a meter.</p>
 <p>Leave the battery socket (<code>BAT</code>) empty. This project powers the display from 5 V.</p>
 <h3 id="mounting">Mounting</h3>
-<p>The Pod, plate-current and line-voltage boards have four 3.2 mm holes for M3 screws. You can use metal screws, washers and standoffs up to 7 mm across. With a 7 mm washer in place, at least 6.4 mm remains between the metal and any copper connected to the tester's circuits. The KiCad design rules enforce this spacing.</p>
+<p>The Pod has four 3.2 mm holes for M3 screws. You can use metal screws, washers and standoffs up to 7 mm across. With a 7 mm washer in place, at least 6.4 mm remains between the metal and any copper connected to the tester's circuits. The KiCad design rules enforce this spacing.</p>
 <ul>
 <li><strong>Do not use larger hardware.</strong> A wide washer or bracket uses up the spacing.</li>
-<li><strong>The two holes on the Pod's display side</strong> have display ground copper under the washer. Solder mask covers it, but assume that metal hardware there may connect to display ground.</li>
+<li><strong>The hole nearest the display connector (H2)</strong> is on the display side. Assume that metal hardware there may connect to display ground.</li>
 <li><strong>Allow for the board edges and the underside.</strong> The hole spacing does not cover them: some high-voltage copper is less than 6.4 mm from an edge. Keep a metal enclosure at least 6.4 mm from the board edges and from every solder joint and trimmed lead. Standoffs 10 mm tall leave room for this if you trim leads to 3 mm or less.</li>
 </ul>
 <p>SwitchSense carries 3.3 V only and mounts differently. See its <a href="switchsense.html">guide</a>.</p>
-<h2 id="2-rev-a-inputs">2. Rev A inputs</h2>
-<p>Each Pod input uses the same circuit: a resistor string, clamp diodes and an op amp that places the signal within the ADC's 0-3 V range. Terminal 1 of each connector is the positive input and terminal 2 is the negative input. The two bias inputs are single-ended and measure terminal 1 against Pod ground.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Connector</th>
-<th>ADC input</th>
-<th>Measures</th>
-<th>Usable range</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>J1 <code>BIAS_HI</code></td>
-<td>AIN0</td>
-<td>Bias, high range</td>
-<td>-0.8 to +73 V DC</td>
-</tr>
-<tr>
-<td>J2 <code>BIAS_LO</code></td>
-<td>AIN1</td>
-<td>Bias, low range</td>
-<td>-0.8 to +13.9 V DC</td>
-</tr>
-<tr>
-<td>J3 <code>FIL_HI</code></td>
-<td>AIN2</td>
-<td>Filament</td>
-<td>141 V RMS</td>
-</tr>
-<tr>
-<td>J4 <code>PLATE_I</code></td>
-<td>AIN3</td>
-<td>Output of the plate-current board. <strong>Low voltage only</strong></td>
-<td>+/-125 mA instantaneous</td>
-</tr>
-<tr>
-<td>J5 <code>GRID_SIG</code></td>
-<td>AIN4</td>
-<td>Grid test signal</td>
-<td>5.9 V peak, 4.2 V RMS</td>
-</tr>
-<tr>
-<td>J6 <code>PLATE</code></td>
-<td>AIN5</td>
-<td>Plate to cathode</td>
-<td>+/-300 V</td>
-</tr>
-<tr>
-<td>J7 <code>SCREEN</code></td>
-<td>AIN6</td>
-<td>Screen to cathode</td>
-<td>+/-300 V</td>
-</tr>
-<tr>
-<td>J8 <code>Line Adj</code></td>
-<td>AIN7</td>
-<td>Output of the line-voltage board</td>
-<td>3.0 V peak, 2.1 V RMS</td>
-</tr>
-<tr>
-<td>J9</td>
-<td>none</td>
-<td>Pod ground, both terminals</td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>Do not exceed 300 V peak between any two input terminals, or between any terminal and Pod ground. J4 is the exception: it is for the plate-current board only, whose output is about 2 V peak. Do not confuse J4 <code>PLATE_I</code> with J6 <code>PLATE</code>. Bias is wired as a positive voltage; the touchscreen shows it as negative grid bias. Bias uses both J1 and J2, and the firmware switches between them.</p>
-<p>"Line Adj" is the voltage across the power transformer primary, <em>after</em> the LINE ADJUST control. It is not the wall voltage. The firmware and its logs call this input <code>LINE_AUX</code>.</p>
-<h2 id="3-plate-current-on-rev-a">3. Plate current on Rev A</h2>
-<p>J4 takes the output of a separate plate-current board.</p>
-<p><img alt="Rev A plate-current connections and display-side supply" src="rev_a_as_built.svg" /></p>
-<p>The current KiCad files and BOM have the right parts for this. <strong>If you have a board or parts list from v0.1.2 or earlier</strong>, J4 was a second filament input, and these six parts must change:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Parts on the Pod</th>
-<th>Older files</th>
-<th>Fit instead</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>R401, R402, R404, R405 (1206)</td>
-<td>1 Mohm</td>
-<td>75 kohm, 0.1% (Susumu RG3216P-7502-B-T5)</td>
-</tr>
-<tr>
-<td>C404, C405 (1206)</td>
-<td>100 nF</td>
-<td>0 ohm link (Yageo RC1206JR-070RL)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Leave the other J4 parts (R407 to R409, C401 to C403) as they were. Older boards are marked <code>FIL_LO</code> at J4. Never connect the filament supply there.</p>
-<h3 id="plate-current-board">Plate-current board</h3>
-<p>A 2 ohm resistor goes in series with the tube's plate supply at the tester's PLATE CURRENT posts. The AMC3301 amplifies the voltage across it by 8.2 and passes it over its own isolation barrier. With the Pod's gain of 2/3, the ADC sees 1.500 V at zero current plus 10.93 mV per mA.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Plate-current board</th>
-<th>Connects to</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>J1-1</td>
-<td>PLATE CURRENT post on the supply side</td>
-</tr>
-<tr>
-<td>J1-2</td>
-<td>PLATE CURRENT post on the tube side</td>
-</tr>
-<tr>
-<td>J2-1 <code>OUTN</code></td>
-<td>Pod J4-2</td>
-</tr>
-<tr>
-<td>J2-2 <code>OUTP</code></td>
-<td>Pod J4-1</td>
-</tr>
-<tr>
-<td>J2-3 <code>+3V3_ISO</code></td>
-<td>Pod isolated 3.3 V, at the tab of U8</td>
-</tr>
-<tr>
-<td>J2-4 <code>POD_GND</code></td>
-<td>Pod J9</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>The J1 side of this board sits at plate voltage, roughly 150 to 260 V peak.</strong> Enclose it.</p>
-<p><strong>Making the board.</strong> The layout is 80 x 69 mm with copper on the bottom only (<code>B.Cu</code>), so you can etch it at home or order it.</p>
-<ul>
-<li>Solder the AMC3301 to the copper side. All other parts go in from the bare side.</li>
-<li>R4 and R5 are required links that carry traces over one another. Use 0 ohm resistors or bare wire.</li>
-<li>To etch it by toner transfer, print <code>B.Cu</code> the way KiCad shows it from the component side, <em>not</em> mirrored. Placing the toner face down does the mirroring.</li>
-<li>Leave the isolation gap empty. It is the strip about 8 mm wide under the AMC3301, from the top edge of the board to the bottom. Do not add copper there to save etchant or help the toner stick, and clean off any flux.</li>
-</ul>
-<p>The small hatched patches of copper on each side of the gap are unused and not connected to anything. You can delete them.</p>
-<p>If you draw your own layout, follow the AMC3301 datasheet for capacitor placement, keep the 1 nF capacitors closest to the pins, and take the amplifier's sense connections directly from the ends of the 2 ohm resistor.</p>
-<p>Changing the 2 ohm value changes the scale. The Rev A firmware assumes 2 ohms.</p>
-<h2 id="4-powering-the-rev-a-pod">4. Powering the Rev A Pod</h2>
-<p>The display side of the Pod needs 5 V. A regulator on the board (U10) makes 3.3 V from it for the display-side logic. An isolated converter (PS1) uses the same 5 V to make the measurement side's own supply.</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Pod J10 pin</th>
-<th>Signal</th>
-<th>Display connection</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Not connected</td>
-<td>Leave empty</td>
-</tr>
-<tr>
-<td>2</td>
-<td>SCLK</td>
-<td>P3 pin 3 (IO18)</td>
-</tr>
-<tr>
-<td>3</td>
-<td>MISO</td>
-<td>P3 pin 2 (IO19)</td>
-</tr>
-<tr>
-<td>4</td>
-<td>MOSI</td>
-<td>P3 pin 1 (IO23)</td>
-</tr>
-<tr>
-<td>5</td>
-<td>CS</td>
-<td>P3 pin 4 (IO21)</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Display ground</td>
-<td>P2 pin 2</td>
-</tr>
-<tr>
-<td>7</td>
-<td>5 V</td>
-<td>P2 pin 1, or the supply that powers the display</td>
-</tr>
-</tbody>
-</table></div>
-<p>These pin numbers come from the <a href="https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf">display's schematic</a>. Confirm them with a meter before connecting anything.</p>
-<p><strong>Use one 5 V supply for both.</strong> Feed the display and J10 pin 7 from the same 5 V supply, so that the ESP32 never drives an unpowered Pod.</p>
-<p><strong>Boards from v0.1.2 or earlier</strong> have no U10 and need 3.3 V on J10 pin 1. Wire an AMS1117-3.3 (LCSC C6186) to the board: input from J10 pin 7 with 10 uF to ground, output to J10 pin 1 with 22 uF to ground, and its ground pin to J10 pin 6. The working unit does it this way. U10, C16 and C17 on the new layout are the same circuit.</p>
-<p>Leave the display's microSD slot empty. It shares the same SPI pins.</p>
-<p>Inside the tester, power the display from a Mean Well IRM-10-5, an isolated module that converts line voltage to 5 V at up to 2 A. Rev B uses the same part. Its input pins are at line voltage, so put a 500 mA slow-blow fuse in the hot lead and enclose the module and its wiring. The <a href="hookup.html#5-supply-for-the-display">wiring guide</a> says where to connect it.</p>
-<h3 id="insulate-the-display">Insulate the display</h3>
-<p><strong>Mount the display so that nobody can touch its back, its sockets or the metal of its USB and microSD connectors while the tester is on.</strong> Only the glass should be exposed.</p>
-<p>The display side of the Pod is separated from the tester's high voltage by the isolator U6 and the small converter PS1. U6 is rated for this job. PS1 is not: its maker tests it at 3000 V DC for one minute but states no rated working voltage, and its pins leave about 6 mm between the two sides. If PS1 failed, the display's ground and every metal part connected to it could rise to tester voltage. Rev B uses the same converter.</p>
-<ul>
-<li>Use an insulating bezel and back cover. Do not use a metal case connected to the display's ground.</li>
-<li>Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.</li>
-<li>Treat metal screws in the Pod's two display-side holes as connected to display ground, and keep them out of reach.</li>
-</ul>
-<h2 id="5-line-voltage-board">5. Line-voltage board</h2>
-<p>This board has a small current transformer (ZMPT101B or ZMPT101K) with four 15 kohm resistors in series with its primary and a 200 ohm resistor across its secondary. It gives about 0.40 V RMS at 120 V in.</p>
-<ul>
-<li><strong>J1 is at line voltage</strong>, as is the solder side of that half of the board. Mount it on standoffs at least 10 mm tall and cover both faces.</li>
-<li>J2-2 (<code>SENSE_P</code>) goes to Pod J8-1, and J2-1 (<code>SENSE_N</code>) goes to Pod J8-2. Do not connect either one to Pod ground or chassis.</li>
-<li>Leave R6 empty. It is a spare position for adjusting the 200 ohm load.</li>
-<li>Use 1% or better metal-film resistors for R1 to R4, rated 0.25 W and 250 V or more.</li>
-<li>The board has no fuse. The four resistors limit the current to about 2 mA.</li>
-</ul>
-<p>This transformer is all that separates line voltage from the Pod, so the safest choice is a bare ZMPT101K or ZMPT101B from an electronics distributor. You can also remove one from a common ZMPT101B sensor module such as <a href="https://www.amazon.com/dp/B0G1S9V4D8">this five-pack</a>. Use only the transformer, not the module's amplifier. Its insulation rating depends on who made it, and parts from unnamed sellers may not meet the datasheet. Confirm that the pins match before soldering.</p>
-<p><strong>You need this signal for Gm.</strong> If the line reading on J8 is missing or bad, the firmware will not show a Gm value.</p>
-<h2 id="6-rev-b">6. Rev B</h2>
-<p>Rev B combines the Pod, plate-current circuit, line sensor and a line-powered 5 V supply on one board. The files are complete and pass KiCad's electrical and layout checks, but <strong>no Rev B board has ever been made</strong>. Expect to find mistakes. Main differences from Rev A:</p>
-<ul>
-<li><strong>One 16-position tester connector</strong> (J1) replaces the nine terminal blocks. The <a href="../hardware/rev-b/RevB-harness.csv">harness table</a> lists every pin.</li>
-<li><strong>Plate current uses 0.5 ohm</strong> (two 1 ohm resistors in parallel) and covers +/-500 mA instantaneous.</li>
-<li><strong>Bias and filament ranges switch electronically</strong> under firmware control, so each has one input.</li>
-<li><strong>Self-test.</strong> At startup the firmware shifts the reference level and checks that each input follows. It can miss some faults, such as a stuck filament range switch.</li>
-<li><strong>Line voltage is on the board.</strong> J2 feeds an IRM-10-5 supply through a 500 mA fuse.</li>
-</ul>
+<h2 id="2-inputs">2. Inputs</h2>
+<p>Each Pod input has a resistor divider, clamp diodes and an op amp that places the signal within the ADC's 0-3 V range. All tester signals arrive on one 16-position connector, J1. The <a href="hookup.html">wiring guide</a> lists its pins.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -400,11 +163,24 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <tr>
 <td>AIN7</td>
 <td>Plate current</td>
-<td>+/-500 mA</td>
+<td>+/-500 mA instantaneous</td>
 </tr>
 </tbody>
 </table></div>
-<p>These ranges are calculated from the schematic values.</p>
+<p>These ranges are calculated from the schematic values. Bias is wired as a positive voltage; the touchscreen shows it as negative grid bias. The firmware switches the bias and filament ranges by itself.</p>
+<p>"Line Adj" is the voltage across the power transformer primary, <em>after</em> the LINE ADJUST control. It is not the wall voltage. The firmware and its logs call this input <code>LINE_AUX</code>.</p>
+<p><strong>Self-test.</strong> At startup the firmware shifts the reference level and checks that each input follows. It can miss some faults, such as a stuck filament range switch.</p>
+<h2 id="3-plate-current-and-line-voltage">3. Plate current and line voltage</h2>
+<p><strong>Plate current.</strong> Two 1 ohm resistors in parallel (R16, R17) go in series with the tube's plate supply, at the tester's PLATE CURRENT posts. An AMC3301 amplifies the voltage across them and passes it over its own isolation barrier. The ADC sees 1.500 V at zero current plus 2.73 mV per mA.</p>
+<ul>
+<li><strong>J1 pins 15 and 16, and all copper connected to them, sit at plate voltage, roughly 150 to 260 V peak.</strong> Never plug or unplug J1 with power on.</li>
+<li>Changing the resistor value changes the scale. The firmware assumes 0.5 ohm.</li>
+</ul>
+<p><strong>Line voltage.</strong> A small current transformer (T1, a ZMPT101K) with four 15 kohm resistors in series with its primary senses the line voltage. J1 pins 1 and 2 carry line voltage to it. <strong>You need this signal for Gm.</strong> If the line reading is missing or bad, the firmware will not show a Gm value.</p>
+<p>T1 is all that separates line voltage from the Pod at this point, so buy it from an electronics distributor. Parts from unnamed sellers may not meet the datasheet.</p>
+<h2 id="4-power">4. Power</h2>
+<p>J2 feeds line voltage through a 500 mA fuse to an IRM-10-5, an isolated module on the board that makes 5 V for the Pod and the display. The <a href="hookup.html#5-line-power-for-the-pod">wiring guide</a> says where to connect J2. A small isolated converter (PS1) then makes the measurement side's own supply.</p>
+<p><strong>Line voltage is present around J2, F1, PS2 and T1, on both faces of the board.</strong> Cover both faces.</p>
 <p><strong>Power jumpers J4 and J5.</strong> Move both together, with all power off. Mixed positions are not allowed.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -424,17 +200,76 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tr>
 </tbody>
 </table></div>
-<p>Other points to know before building:</p>
+<h3 id="display-cable">Display cable</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pod J10 pin</th>
+<th>Signal</th>
+<th>Display connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Display ground</td>
+<td>P2 pin 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 V</td>
+<td>P2 pin 1</td>
+</tr>
+<tr>
+<td>3, 4</td>
+<td>None</td>
+<td>Leave empty</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CS</td>
+<td>P3 pin 4 (IO21)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SCLK</td>
+<td>P3 pin 3 (IO18)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>MISO</td>
+<td>P3 pin 2 (IO19)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MOSI</td>
+<td>P3 pin 1 (IO23)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The display pin numbers come from the <a href="https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf">display's schematic</a>. Confirm them with a meter before connecting anything. The plugs for P2, P3 and P4 are the same size and nothing stops you from swapping them, so label each one.</p>
+<p>Leave the display's microSD slot empty. It shares the same SPI pins.</p>
+<h3 id="insulate-the-display">Insulate the display</h3>
+<p><strong>Mount the display so that nobody can touch its back, its sockets or the metal of its USB and microSD connectors while the tester is on.</strong> Only the glass should be exposed.</p>
+<p>The display side of the Pod is separated from the tester's high voltage by the isolator U6 and the small converter PS1. U6 is rated for this job. PS1 is not: its maker tests it at 3000 V DC for one minute but states no rated working voltage, and its pins leave about 6 mm between the two sides. If PS1 failed, the display's ground and every metal part connected to it could rise to tester voltage.</p>
 <ul>
-<li>J1 needs a modified header. Positions 3, 4, 13 and 14 must have no pins, to keep spacing between high-voltage circuits. The standard TE part comes with all 16.</li>
-<li>J1 pins 15 and 16 carry plate voltage. Never plug or unplug J1 with power on.</li>
-<li>The <a href="../hardware/rev-b/RevB-review.csv">open items list</a> covers what still needs checking.</li>
+<li>Use an insulating bezel and back cover. Do not use a metal case connected to the display's ground.</li>
+<li>Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.</li>
+<li>Treat a metal screw in H2 as connected to display ground, and keep it out of reach.</li>
 </ul>
-<h2 id="7-ordering-boards-and-parts">7. Ordering boards and parts</h2>
+<h2 id="5-before-you-build-the-pod">5. Before you build the Pod</h2>
+<ul>
+<li><strong>J1 needs a modified header.</strong> Positions 3, 4, 13 and 14 must have no pins, to keep spacing between high-voltage circuits. The standard TE part comes with all 16.</li>
+<li><strong>Some parts are small.</strong> The board has 0402 resistors and ICs with pins 0.5 mm and 0.65 mm apart. Use a stencil and hot air, or have it assembled.</li>
+<li><strong>SMD pads join the ground areas through thermal reliefs</strong>, so a fine iron can heat them. The plate-current resistors and diodes also have wide traces and need more heat.</li>
+<li><strong>Check the <a href="../hardware/rev-b/RevB-review.csv">open items list</a>.</strong> It covers what still needs checking on a first board.</li>
+</ul>
+<p>Fit the surface-mount parts first, starting with the ICs. The 0.1% resistors carry no value marking, so keep them in their labeled strips until each is placed. Fit the connectors, transformer, fuse clips and power modules last. Then go to the <a href="bring-up.html">first power-up checklist</a>.</p>
+<h2 id="6-ordering-boards-and-parts">6. Ordering boards and parts</h2>
 <p>No Gerbers are included. To make them:</p>
 <ol>
 <li>Install KiCad 10 and open the board's <code>.kicad_pro</code> file.</li>
-<li>Open the PCB editor and run <strong>Inspect &gt; Design Rules Checker</strong>. The Rev A Pod, Rev B and line-voltage boards should report no errors. SwitchSense reports 26 "isolated copper" notices, which are expected.</li>
+<li>Open the PCB editor and run <strong>Inspect &gt; Design Rules Checker</strong>. The Pod should report no errors. SwitchSense reports 26 "isolated copper" notices, which are expected.</li>
 <li>Choose <strong>File &gt; Fabrication Outputs &gt; Gerbers</strong>, plot all copper, mask, silkscreen and edge layers, then generate the drill files from the same dialog.</li>
 <li>Zip the output and upload it to your board house. Use 1.6 mm thickness.</li>
 </ol>
@@ -453,27 +288,13 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <td>Every assembly in the project</td>
 </tr>
 <tr>
-<td><a href="../hardware/rev-a-original/BOM-as-modified.csv">Rev A Pod</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../hardware/line-aux/BOM-source.csv">Line-voltage board</a></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../hardware/plate-current/BOM-source.csv">Plate-current board</a></td>
+<td><a href="../hardware/rev-b/RevB-parts.csv">Pod</a></td>
 <td></td>
 </tr>
 <tr>
 <td><a href="../hardware/switch-sense/BOM-source.csv">SwitchSense</a></td>
 <td>Includes the cable and screws</td>
 </tr>
-<tr>
-<td><a href="../hardware/rev-b/RevB-parts.csv">Rev B Pod</a></td>
-<td></td>
-</tr>
 </tbody>
 </table></div>
-<p>BOM part numbers were not checked against current stock. Where a line has an LCSC number, confirm that it matches the manufacturer's part number before ordering. Do not swap the 0.1% resistors for 1% parts; the plate, screen and filament inputs rely on close matching to reject voltage common to both leads.</p>
-<h3 id="soldering-order-for-the-rev-a-pod">Soldering order for the Rev A Pod</h3>
-<p>Fit the surface-mount parts first, starting with the ICs. The 0.1% resistors carry no value marking, so keep them in their labeled strips until each is placed. Fit the terminal blocks, header and PS1 last. Then go to the <a href="bring-up.html">first power-up checklist</a>.</p></main></div></body></html>
+<p>BOM part numbers were not checked against current stock. Where a line has an LCSC number, confirm that it matches the manufacturer's part number before ordering. Do not swap the 0.1% resistors for 1% parts; the plate, screen and filament inputs rely on close matching to reject voltage common to both leads.</p></main></div></body></html>

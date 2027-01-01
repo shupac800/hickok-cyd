@@ -39,27 +39,29 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <ul>
 <li>[ ] Inspect solder joints, IC orientation and connector pin 1 on each board.</li>
 <li>[ ] Check for shorts from each supply rail to its own ground.</li>
-<li>[ ] On the Pod, confirm there is no connection between Pod ground (J9) and display ground (Rev A J10-6).</li>
-<li>[ ] On the plate-current board, confirm there is no connection between any J1 terminal and any J2 terminal.</li>
-<li>[ ] On the line-voltage board, expect about 60 kohm across J1, a low resistance across J2, and no connection between them.</li>
+<li>[ ] On the Pod, confirm there is no connection between Pod ground (J1-5) and display ground (TP2).</li>
+<li>[ ] Confirm there is no connection between J1-15 or J1-16 and either of those grounds.</li>
+<li>[ ] Expect about 0.5 ohm between J1-15 and J1-16, and about 60 kohm between J1-1 and J1-2. Confirm that neither pair, nor J2, connects to either ground.</li>
+<li>[ ] Confirm that J1 positions 3, 4, 13 and 14 have no pins.</li>
 <li>[ ] Check every wire in the display cables, including the <a href="switchsense.html#4-cable">reversed SwitchSense cable</a>.</li>
 </ul>
 <h2 id="3-bench-test-away-from-the-tester">3. Bench test, away from the tester</h2>
-<p>Leave the tester inputs disconnected. Power the display and Pod from a current-limited 5 V supply, or from USB.</p>
+<p>Leave J1 and J2 unplugged. Set <em>both</em> <a href="hardware.html#4-power">power jumpers</a> to <code>CAL</code> with the power off, then power the display from a USB wall charger, not a PC.</p>
 <ul>
-<li>[ ] Rev A: check for 5 V at J10-7 and 3.3 V at the tab of U10, both against J10-6. On boards without U10, check for 3.3 V at J10-1.</li>
-<li>[ ] Measure these against Pod ground: isolated 5 V, 3.3 V, and the 3.000 V reference (U9 output).</li>
+<li>[ ] Against display ground (TP2), check for 5 V at TP1 and 3.3 V at U10 pin 3.</li>
+<li>[ ] Against Pod ground (J1-5), check for about 5 V at PS1 pin 7, 3.3 V at U8 pin 3, and the 3.000 V reference at U9 pin 2.</li>
 <li>[ ] Load the <a href="firmware.html">firmware</a>. The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.</li>
 <li>[ ] Check SwitchSense with a piece of card, as described in the <a href="switchsense.html#5-install-and-test">SwitchSense guide</a>.</li>
 <li>[ ] Feed each input a safe, known voltage from an isolated supply, and check that the right box responds with about the right value.</li>
 <li>[ ] Turn power off and on several times. Check that the Pod always starts.</li>
 <li>[ ] <a href="calibration.html">Calibrate</a> every input that you can at low voltage.</li>
 </ul>
-<p>For Rev B, also check both <a href="hardware.html#6-rev-b">power jumper positions</a> one at a time, with J2 disconnected for <code>CAL</code>. Look for any voltage fed back into the unused source. The first time you apply line power to J2, use a fused, enclosed setup.</p>
+<p>Then check the <code>NORM</code> position. Disconnect the USB charger first, and move both jumpers together. Use a fused, enclosed setup the first time you apply line power to J2. In each position, look for any voltage fed back into the unused source.</p>
 <h2 id="4-installation-check-tester-unplugged">4. Installation check, tester unplugged</h2>
 <ul>
 <li>[ ] Every wire is labeled, continuity checked and fixed in place.</li>
-<li>[ ] Nothing at line or plate voltage can be touched, including the plate-current board, the line-voltage board and the PLATE CURRENT posts.</li>
+<li>[ ] Nothing at line or plate voltage can be touched, including both faces of the Pod, its connectors and the PLATE CURRENT posts.</li>
+<li>[ ] Both power jumpers are at <code>NORM</code>.</li>
 <li>[ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.</li>
 <li>[ ] All push buttons travel fully and spring back.</li>
 <li>[ ] The USB socket is empty and covered.</li>
@@ -72,7 +74,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>[ ] Filament reads close to the selected voltage. With no tube fitted, the OFF and BLST positions may show a few volts of pickup on the display.</li>
 <li>[ ] Bias follows the BIAS control in both ranges.</li>
 <li>[ ] Fit a known good tube and let it warm up for about 10 minutes. Press P4 and compare Gm with the tester's meter. Expect some difference; the <a href="calibration.html#5-comparing-with-the-testers-meter">calibration guide</a> explains why.</li>
-<li>[ ] Unplug the Pod harness and repeat the reading. The tester's own meter should read the same with and without the Pod connected.</li>
+<li>[ ] Compare the tester's own meter with and without the Pod. Unplug the tester and let it discharge, disconnect J1 and J2, take the two plate-current leads off the PLATE CURRENT posts, and <strong>refit the shorting bar</strong> before repeating the reading. Without the bar or the Pod, the plate circuit is open and the loose end is at full plate voltage. The meter should read the same both ways.</li>
 <li>[ ] After the first session, unplug the tester, let it discharge, and look for heat damage or loose wires.</li>
 </ul>
 <h2 id="6-things-nobody-has-checked-yet">6. Things nobody has checked yet</h2>
@@ -82,5 +84,5 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>The effect of a component failure or a wire coming loose has not been tested.</li>
 <li>Phase shift between the current and grid inputs has not been measured. It would cause an error in Gm.</li>
 <li>Accuracy across many tubes, ranges and temperatures has not been measured.</li>
-<li>Rev B has not been tested in any way beyond KiCad's checks and compiling its firmware.</li>
+<li>The Rev B Pod has not been tested in any way beyond KiCad's checks and compiling its firmware.</li>
 </ul></main></div></body></html>

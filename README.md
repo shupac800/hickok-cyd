@@ -4,38 +4,31 @@
 
 This project adds a 3.5-inch touchscreen to a Hickok 539A. The screen shows bias, filament, grid signal, plate, screen and line voltages, plate current, and transconductance (Gm) as numbers, all at once. The tester's own meters, switches and calibration stay in place and keep working.
 
-The repository holds the KiCad schematics and board layouts, bills of materials, ESP32 firmware, and 3D-printable parts. It is a one-person project with no connection to the Hickok company. One unit has been built and runs in a 539A.
+The repository holds the KiCad schematics and board layouts, bills of materials, ESP32 firmware, and 3D-printable parts. It is a one-person project with no connection to the Hickok company. A prototype runs in the author's 539A. The main board published here is a redesign of it that **nobody has built yet**.
 
 > **High voltage.** The 539A puts line voltage and several hundred volts DC on exposed terminals, and capacitors stay charged after you unplug it. Connecting this project means soldering inside that chassis. Do not attempt it unless you already work safely on tube equipment. Nothing here has been safety certified.
 
-## What you can build
+## Project status
 
-There are two versions of the main measurement board, called the **Pod**.
+**This is a design for people willing to debug a new board.** The prototype proved the idea, the connection points and the Gm measurement. It is a set of separate boards with hand-wired changes, so its files are not included.
 
-| Version | Status | Choose it if |
-| --- | --- | --- |
-| **Rev A** | Built and working in a 539A, using the circuit in these files. This exact board layout is newer and has not been made | You want the version that has been shown to work |
-| **Rev B** | Design only. It puts nearly everything on one board, and the layout passes KiCad's checks, but nobody has built one | You are willing to debug a new board |
-
-Start with Rev A unless you want a development project. The two versions use different firmware builds, wiring and calibration.
+The main board here, called the **Pod, Rev B**, puts that circuitry on one board. It also adds automatic range switching and its own power supply, and uses a different plate-current resistor. It passes KiCad's checks, but expect to find mistakes. The SwitchSense board and its printed housing are built and working.
 
 ## How it works
 
 ![Block diagram: the tester feeds the isolated Pod, which sends readings to the display](docs/architecture.svg)
 
-- **Pod.** Scales eight tester signals down to 0-3 V, digitizes them with a 12-bit MCP3208, and sends them across an isolation barrier over SPI.
-- **Plate-current board.** Measures the drop across a 2 ohm resistor in the plate circuit with an AMC3301 isolated amplifier. Rev B has this circuit on the main board.
-- **Line-voltage board.** A small transformer board that lets the Pod read the line voltage after the tester's LINE ADJUST control. Rev B has this on the main board too.
+- **Pod.** Scales the tester's signals down to 0-3 V, digitizes them with a 12-bit MCP3208, and sends them across an isolation barrier over SPI.
+- **Plate current.** An AMC3301 isolated amplifier on the Pod measures the drop across a 0.5 ohm resistor in the plate circuit.
+- **Line voltage.** A small transformer on the Pod senses the line voltage after the tester's LINE ADJUST control.
 - **SwitchSense.** Eight infrared beams in a 3D-printed housing detect which of the tester's push buttons is down, so the display knows when to take a Gm reading.
 - **Display.** An ESP32 board with a built-in touchscreen, of the type hobbyists call a CYD ("cheap yellow display"). It does all the calculation. Wi-Fi logging to a PC is optional.
 
-## What you need for a Rev A build
+## What you need
 
 | Item | Files | Notes |
 | --- | --- | --- |
-| Pod board | [`hardware/rev-a-original/`](hardware/rev-a-original/) | 100 x 112 mm, two layers. Use the [modified BOM](hardware/rev-a-original/BOM-as-modified.csv) |
-| Plate-current board | [`hardware/plate-current/`](hardware/plate-current/) | 80 x 69 mm, one copper layer, can be etched at home. All parts except the AMC3301 are through-hole |
-| Line-voltage board | [`hardware/line-aux/`](hardware/line-aux/) | 82 x 40 mm, two layers. The firmware needs this signal to show Gm |
+| Pod board, Rev B | [`hardware/rev-b/`](hardware/rev-b/) | 109 x 156 mm, two layers, mostly surface-mount. [BOM](hardware/rev-b/RevB-parts.csv) |
 | SwitchSense board | [`hardware/switch-sense/`](hardware/switch-sense/) | 181 x 30 mm, one copper layer, can be etched at home |
 | Printed parts | [`hardware/switch-sense/housing/`](hardware/switch-sense/housing/) | STL files plus OpenSCAD source |
 | Display | Hosyond 3.5-inch ESP32-32E, model E32R35T | 480 x 320, resistive touch. **Most other "CYD" displays will not work**; see [which display to buy](docs/hardware.md#which-display-to-buy) |
@@ -45,8 +38,8 @@ The [system BOM](hardware/system-bom.csv) lists the same assemblies in spreadshe
 
 ## Suggested order of work
 
-1. Read the [hardware guide](docs/hardware.md) and decide between Rev A and Rev B.
-2. Order boards. Open each `.kicad_pcb` file in KiCad 10 and plot Gerbers; [instructions are here](docs/hardware.md#7-ordering-boards-and-parts). No Gerbers are included.
+1. Read the [hardware guide](docs/hardware.md), including the [notes on building the Pod](docs/hardware.md#5-before-you-build-the-pod).
+2. Order boards. Open each `.kicad_pcb` file in KiCad 10 and plot Gerbers; [instructions are here](docs/hardware.md#6-ordering-boards-and-parts). No Gerbers are included.
 3. Print the housing and assemble SwitchSense, following the [SwitchSense guide](docs/switchsense.md).
 4. [Compile and load the firmware](docs/firmware.md) with only the display connected to your PC.
 5. Test the boards on the bench, away from the tester, using the [first power-up checklist](docs/bring-up.md).
@@ -55,11 +48,11 @@ The [system BOM](hardware/system-bom.csv) lists the same assemblies in spreadshe
 
 Hickok made many testers, and this design is specific to the 539A. Other models differ in voltages, signal levels and switching even when the front panel looks similar. You would need to trace that model's schematic and check every input range.
 
-The 539A and this design assume a line voltage of about 120 V. In a 220-240 V country, run the tester from a step-down transformer, as it already requires. The Rev A firmware accepts Line Adj calibration only between 110 and 130 V.
+The 539A and this design assume a line voltage of about 120 V. In a 220-240 V country, run the tester from a step-down transformer, as it already requires. The firmware accepts Line Adj calibration only between 80 and 130 V.
 
 ## Results so far
 
-These readings were taken with Rev A. The tester's own meter is shown for comparison.
+These readings were taken with the prototype, not with a Rev B Pod. The tester's own meter is shown for comparison.
 
 | Tube | 539A range | Touchscreen Gm | Plate current | Grid signal | 539A's own meter |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -70,7 +63,7 @@ These readings were taken with Rev A. The tester's own meter is shown for compar
 
 ## Known problems
 
-- **The Rev A Pod and plate-current layouts have been changed since the working boards were made, and the new versions have not been built.** Both are larger, so that metal mounting screws stay clear of high voltage. The Pod gained a regulator that the working board has wired on by hand. Spare copper was removed from the plate-current board's isolation gap.
+- **The Rev B Pod has never been built.** The readings above do not show that it works.
 - **The Pod's isolated converter has no rated working voltage.** The display must be mounted so that only its glass can be touched. See [insulate the display](docs/hardware.md#insulate-the-display).
 - **Connection points must be found on your own chassis.** The wiring guide names each point by circuit location. It has no photos of the actual solder lugs.
 - **Tubes with a plate cap may show no plate current.** On the 539A the plate-cap lead appears to bypass the point where current is measured.
@@ -81,7 +74,7 @@ These readings were taken with Rev A. The tester's own meter is shown for compar
 
 | Guide | Contents |
 | --- | --- |
-| [Hardware](docs/hardware.md) | What each board does, input ranges, Rev A modifications, power, Rev B, ordering |
+| [Hardware](docs/hardware.md) | What each board does, input ranges, power, ordering |
 | [SwitchSense and printed parts](docs/switchsense.md) | Printing the housing, building the sensor board, cable |
 | [Wiring to the tester](docs/hookup.md) | Where each lead connects, and how to confirm it |
 | [Firmware](docs/firmware.md) | Compiling, loading, using the screens, Wi-Fi logging |
