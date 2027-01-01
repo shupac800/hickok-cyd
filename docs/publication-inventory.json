@@ -6,8 +6,13 @@
   },
   {
     "path": ".github/ISSUE_TEMPLATE/engineering-report.yml",
-    "bytes": 1288,
-    "sha256": "cd14531ca626e5e1b9379fa3ba4305f82408c8354f48f5c8d57bfe25cb2d1ff7"
+    "bytes": 1442,
+    "sha256": "f85f0252f77fe493d6637eb16efb8918dc39530038ab89514d03d24be86d48b8"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "bytes": 985,
+    "sha256": "08f9b6d4e7e8b166db34ee35105300ae2fd2073189f3f8748785b3550c77d2c6"
   },
   {
     "path": ".gitignore",
@@ -16,13 +21,13 @@
   },
   {
     "path": "CONTRIBUTING.html",
-    "bytes": 6051,
-    "sha256": "55decf9d9357d0bbe666992ca5988b05257f4c97a6178e08ab49753112c5a163"
+    "bytes": 6820,
+    "sha256": "e426170b895e382e10f7a0d5bbad76fc6814a49df3421ca9abb1c10533fdf66f"
   },
   {
     "path": "CONTRIBUTING.md",
-    "bytes": 2532,
-    "sha256": "7ae846641c594161e4e6738d7066a1e19818162f565b7155ad6ed20d56b99455"
+    "bytes": 3132,
+    "sha256": "b8269dac952a7ae1e34c5406321a82c6503fe375ef32315bc2c1f3e6dc71dec9"
   },
   {
     "path": "LICENSE",
@@ -61,23 +66,33 @@
   },
   {
     "path": "README.html",
-    "bytes": 13194,
-    "sha256": "5c9a8fbd8c83c4a50f9a19eeb24da98a3699072b8cd04108915f25294ca588e3"
+    "bytes": 15091,
+    "sha256": "df661abcd94bfd263b34b5e4d6c4333d6432d74488e5eef08e3dd076293a7f33"
   },
   {
     "path": "README.md",
-    "bytes": 7729,
-    "sha256": "18c01b6988856d06bccfc0fb813ec835dea907b2b9fec4f9a2335f564ca2627e"
+    "bytes": 9342,
+    "sha256": "7b45cba5e200d615d789c1e84d29856b5061eca0b2e978ea4477404b78f11288"
   },
   {
     "path": "RELEASE_NOTES.html",
-    "bytes": 9090,
-    "sha256": "359a7870294f296ad61046e29317504fa25b5abdc05bbe57c6bf7473d7048324"
+    "bytes": 10455,
+    "sha256": "c71153c2dcd84cf3165f32747f8d849efb6e4120013100f67e638f3b37387f03"
   },
   {
     "path": "RELEASE_NOTES.md",
-    "bytes": 4687,
-    "sha256": "8c149142a7538ec0b111ddfaedce37ed3a8c5b1da0271936a4de72ccf45cdb6f"
+    "bytes": 5852,
+    "sha256": "1006ac0c7ab9e01ceff0f8cd792a5d0846d86175abfb88d7afe4401114cf5981"
+  },
+  {
+    "path": "SECURITY.html",
+    "bytes": 4095,
+    "sha256": "0953be1d700076cfeabd855e2eab5697fa3edb2c89baccdf5d4c3096f1ac77cf"
+  },
+  {
+    "path": "SECURITY.md",
+    "bytes": 1147,
+    "sha256": "8087547f03b29e81d7bd139ccf19eecad9c463249f6be64999e374b5590c425c"
   },
   {
     "path": "docs/architecture.svg",
@@ -86,23 +101,23 @@
   },
   {
     "path": "docs/bring-up.html",
-    "bytes": 9424,
-    "sha256": "cdc762b038f0a1e2abb04928c2c881dd01a32e34305f9d1a27a42fe46d99e16d"
+    "bytes": 9632,
+    "sha256": "6a7cf3f759874b87c3d05524210e922b6c62dd61806b6bd4f6f92ae0ba25ed3d"
   },
   {
     "path": "docs/bring-up.md",
-    "bytes": 5283,
-    "sha256": "d216c18c0165ce5b023bd3953bf005a248769335501da7f9bb6760248d76ec5c"
+    "bytes": 5484,
+    "sha256": "d1262c9841b52c4a08df9f14dbd0cb2f26aaf8cf5f7c2467bc91db6e4a1b851c"
   },
   {
     "path": "docs/calibration.html",
-    "bytes": 15657,
-    "sha256": "fbf2a77054dbe4506d3cdb1a82c9e342c84dd39642b23b84c59851ab75178b46"
+    "bytes": 16025,
+    "sha256": "894043b8c75c4903b8a3ae18a49c0feaa587350904373e408870b040e04515f5"
   },
   {
     "path": "docs/calibration.md",
-    "bytes": 9421,
-    "sha256": "f3469c4acbf4e416f805236be8968d9b8483d033231645f961ee3cae49cc62d7"
+    "bytes": 9783,
+    "sha256": "77aba82e30ae1a067da9ac5bfe3f6019e2472cec4e6bac5ebeaf1a9eb376b14c"
   },
   {
     "path": "docs/firmware.html",
@@ -116,23 +131,23 @@
   },
   {
     "path": "docs/hardware.html",
-    "bytes": 16467,
-    "sha256": "2fb3170daf619c13be7387389a1380dbff7da875fd49dbbaec734237cb0348bd"
+    "bytes": 17955,
+    "sha256": "561e16855ff6366769052e94314f0a25e41a8e0a29c6e2427e30514932a86984"
   },
   {
     "path": "docs/hardware.md",
-    "bytes": 10387,
-    "sha256": "d055cc70d4943acaaf4f3a7f1d6f37a21f095b2f606f527b92e98d7c3420b19a"
+    "bytes": 11798,
+    "sha256": "bc2d3ba91c9581ffe10d09e559d4f67eb1136385e8606d8185518198adee2c18"
   },
   {
     "path": "docs/hookup.html",
-    "bytes": 12628,
-    "sha256": "df4bfd5df1f487a8cac27286664d9c02e0884eb09b77d007d183e656eaf7f721"
+    "bytes": 12910,
+    "sha256": "2ce17d8dc2432d0412102e61b3beb7bf5e32e74c1729789dd22517075fbf69e0"
   },
   {
     "path": "docs/hookup.md",
-    "bytes": 7464,
-    "sha256": "ee96b6a9def59a9e98d71c92d35ab3fde241dfe2950f1f27dd7834eaaa7f635b"
+    "bytes": 7739,
+    "sha256": "abf8f227ce27e94b8ddbc709aa3bd9ee4ae8651809b201f7fc0848324f5709c4"
   },
   {
     "path": "docs/hookup_takeoffs.svg",
@@ -150,44 +165,49 @@
     "sha256": "21c2d1bb59d923e66235f9dd7f2a9ef5ded6f1666b8e4fb3d766ebaa8514c9ab"
   },
   {
+    "path": "docs/social-preview.png",
+    "bytes": 101173,
+    "sha256": "67649649b2cfb341aa694d19d6305bd8c101c4fb946df4374dbbfcd5879f3fe9"
+  },
+  {
     "path": "docs/switchsense.html",
-    "bytes": 11017,
-    "sha256": "c93af91d5ceb1f31cce1e51b7b3d0a9a6380e208df4037ef1daa131578a18f14"
+    "bytes": 12483,
+    "sha256": "ba97e3a0740ac5245abaeb31fcb20f9aeb42383369f126a43f2d1ab534243fe8"
   },
   {
     "path": "docs/switchsense.md",
-    "bytes": 5857,
-    "sha256": "038287732622627df9326795a0455edd349a2720c1ce3842c3c3dbac9a7ebdc0"
+    "bytes": 7161,
+    "sha256": "6482ed2f8a53420eb855a17fe4f4e472b46adca2adf0b5e45f930b594ecbf3a5"
   },
   {
     "path": "docs/validation-builds.json",
-    "bytes": 434,
-    "sha256": "9400d084e66a7d672ef3ef289f63e6d63c61f64865cddac0165273c5f6963814"
+    "bytes": 482,
+    "sha256": "608df3c472ed3e3edbfe34a9459733282829e4815878a697cc36b68143d9e91c"
   },
   {
     "path": "docs/validation-geometry.json",
-    "bytes": 746,
-    "sha256": "3703d4a7d706f1da487ea08373bb0cdac3d8c3aa73571029187403080f04220d"
+    "bytes": 899,
+    "sha256": "f2cb6912d0da60f9aba938540b793c9ecc50a790b2e3aa04151165b66a6f3e08"
   },
   {
     "path": "docs/validation-hardware.json",
-    "bytes": 2071,
-    "sha256": "f2a14c123137c2a9eb31b78dfd21443b2405113652736389624bd1355d3047c4"
+    "bytes": 2542,
+    "sha256": "ae9644ffd71f3c64bae5d53b1997766641e25e6736cc2699744b47e4a4a7ee47"
   },
   {
     "path": "docs/validation.html",
-    "bytes": 7907,
-    "sha256": "eb02084a6ceecd241d135769ccb6675af6a7dc21d1ac31733a2f02f898fd5474"
+    "bytes": 9904,
+    "sha256": "0666a86ac4c238e123e77250342979aaeed1ee9ce3c797ed06b4ed2ae6a11760"
   },
   {
     "path": "docs/validation.md",
-    "bytes": 3793,
-    "sha256": "5b9cc374a26faaed0ee36d05491c138a179db3a146cf4ea243d95f9bb7e0c922"
+    "bytes": 5564,
+    "sha256": "2fc36807d9b9d7a1b9d57e84176b764faaab30eaf3c0f8a7e4d6a1ed04934b42"
   },
   {
     "path": "firmware/CMakeLists.txt",
     "bytes": 177,
-    "sha256": "4ddb1823ccaa186157c139ff66f24aa5d974b136a7e2d0fbd8753f29c8453913"
+    "sha256": "6dd701e80fbc86d61b2dc33533bbbc684bfc5b7f9aa965718a7dffae6422567d"
   },
   {
     "path": "firmware/LICENSE",
@@ -496,13 +516,13 @@
   },
   {
     "path": "hardware/rev-b/RevB-parts.csv",
-    "bytes": 9535,
-    "sha256": "67b519af285de254e3830f1db28692fffaaae6f2aee63304bdef3a9445cffe82"
+    "bytes": 9721,
+    "sha256": "bff73f8726c1195f0455e44e27c3aa2120d91680eaff9e94e0fe961e7325a953"
   },
   {
     "path": "hardware/rev-b/RevB-review.csv",
-    "bytes": 1694,
-    "sha256": "fa33f373a28d93685865644b7ca3924df7183a4b8a6c23a977a64e86d74f955a"
+    "bytes": 1963,
+    "sha256": "7889ce5ce8ebf0588c060f6050a656494e09c723c19dd78e9d52511bee6a6248"
   },
   {
     "path": "hardware/rev-b/RevB.kicad_sym",
@@ -561,8 +581,8 @@
   },
   {
     "path": "hardware/rev-b/tools/check_power.py",
-    "bytes": 2882,
-    "sha256": "012ec78aa9b8119290f3a88916dd4e5f54c70bc88b2d6ee853363bbade01e8ee"
+    "bytes": 3020,
+    "sha256": "8d7f74007c6a0358e39413b0057edb6ac44c27dfa3f4d999e67b5f9d032b95b9"
   },
   {
     "path": "hardware/rev-b/tools/check_sch_junctions.py",
@@ -571,18 +591,18 @@
   },
   {
     "path": "hardware/switch-sense/BOM-source.csv",
-    "bytes": 1229,
-    "sha256": "e41916e45960ceb0dbbb895f2e3fc14dc1510a8177276ec57860343fa5b06e66"
+    "bytes": 1232,
+    "sha256": "853d2ffca0d48ee1c83c342c458f60fcc923fd08e1c1c343024244c0e761e342"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_dru",
-    "bytes": 161,
-    "sha256": "551fec7893d7f26f535c941defdeff8e244163d12a6ea6c7e750772d99b7d760"
+    "bytes": 246,
+    "sha256": "3dcf45a6374852cd93ceef3c8ac661da2f850b5a1b50f20c262e966964179092"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_pcb",
-    "bytes": 476268,
-    "sha256": "b708213b439dff7241f2e444a81ece1dbb1c82c2561fb1c3c8cc41399d09c491"
+    "bytes": 478456,
+    "sha256": "9d77c9591df728e067479ce3eea24f19b630808fcfa7d9dc69afe04ff06816b9"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_pro",
@@ -591,13 +611,13 @@
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.kicad_sch",
-    "bytes": 211621,
-    "sha256": "a34d464d147662bc02517d20cc1e6109e6f3061c3d53e00f935f4487cc6d1394"
+    "bytes": 212657,
+    "sha256": "edd33b007c017baf3c59817b0169d69cf31967456dd9792018c5901560e29207"
   },
   {
     "path": "hardware/switch-sense/SwitchSense-D-HandEtch.pdf",
-    "bytes": 141831,
-    "sha256": "c9df65de65e28dda5d20dffc26fcda827f3a2ee955e6b4c695b7e4285f558422"
+    "bytes": 210182,
+    "sha256": "ca6827bda44d0bb0e798276453e4dff17b9a460ba591d0215201d292ff57ab7b"
   },
   {
     "path": "hardware/switch-sense/SwitchSenseD.pretty/C1206_HandEtch.kicad_mod",
@@ -611,8 +631,8 @@
   },
   {
     "path": "hardware/switch-sense/SwitchSenseD.pretty/Mount_No6_4.5mm.kicad_mod",
-    "bytes": 2148,
-    "sha256": "eb7738a78a37675b57a042fd0151ff8faa1ede11a0353f2882ec334d19a3425c"
+    "bytes": 2090,
+    "sha256": "9286338dfc9c4720ac6e4d22381f54df2e8ea60d36b84f34511a78ab72e1c1a1"
   },
   {
     "path": "hardware/switch-sense/SwitchSenseD.pretty/Opto_SideLook_HandEtch.kicad_mod",
@@ -686,8 +706,8 @@
   },
   {
     "path": "tools/audit_publication.py",
-    "bytes": 2973,
-    "sha256": "b1e66d877f4aaca2b82fdd39bcd6c483cadaa109be52cb9deb9f5b492ad592c9"
+    "bytes": 3025,
+    "sha256": "b7a933a85f75d29d2e4642084addfeaa829e64ac390a6efd17c8f7f693c51475"
   },
   {
     "path": "tools/make_font.py",
@@ -696,7 +716,7 @@
   },
   {
     "path": "tools/render_docs.py",
-    "bytes": 4569,
-    "sha256": "1d6cbed028772d1c8697361cad26a29c4360ddbc9faa0643a1d75a205e1f77df"
+    "bytes": 4544,
+    "sha256": "0cb15b4486d3a42eb03ca30ebf02bfa2ee2a936964249b03c661620dc56b86cf"
   }
 ]

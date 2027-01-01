@@ -19,6 +19,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><a href="#reporting-a-safety-problem">Reporting a safety problem</a></li>
 <li><a href="#reporting-a-problem">Reporting a problem</a></li>
 <li><a href="#proposing-a-change">Proposing a change</a></li>
+<li><a href="#checking-a-pull-request">Checking a pull request</a></li>
 <li><a href="#adapting-this-to-another-tester">Adapting this to another tester</a></li>
 </ul>
 </div>
@@ -27,7 +28,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <p>Build reports are especially useful, whether or not your build worked. Nobody has built a Rev B Pod yet.</p>
 <p>One person maintains this project in spare time. Replies may be slow, and not every build can be debugged remotely.</p>
 <h2 id="reporting-a-safety-problem">Reporting a safety problem</h2>
-<p>If something gave a shock, overheated, smoked or damaged a tester, unplug it and stop using it. Then open an issue with "Safety" at the start of the title, even if you are not sure of the cause. Say what was connected, what you touched or saw, and which board and release you used. Do not power it up again to collect more evidence.</p>
+<p>Stop using the tester and disconnect power if safe. Do not power it up again to collect evidence. See <a href="SECURITY.html">safety and security reports</a> for the public hazard report and the private software vulnerability channel.</p>
 <h2 id="reporting-a-problem">Reporting a problem</h2>
 <p>Open an issue and include:</p>
 <ul>
@@ -36,7 +37,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Which inputs are calibrated</li>
 <li>The tube, tester settings and button pressed</li>
 <li>What you expected and what happened</li>
-<li>For a board that does not work, the supply voltages from the <a href="docs/bring-up.html#3-bench-test-away-from-the-tester">bench test</a></li>
+<li>J4 and J5 positions, USB connection and any supply readings already taken during the <a href="docs/bring-up.html#3-bench-test-away-from-the-tester">bench test</a></li>
 <li>A photo or log, if you have one</li>
 </ul>
 <p>Before posting, remove Wi-Fi names, passwords and network addresses from logs. Do not upload scans of Hickok manuals.</p>
@@ -48,7 +49,15 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Whether you have built and tested the change</li>
 </ul>
 <p><strong>Firmware:</strong> run the <a href="docs/firmware.html#5-running-the-tests">PC tests</a> and compile the firmware with and without Wi-Fi. Mention any change to saved calibration or to the Wi-Fi data format.</p>
-<p><strong>Documentation:</strong> edit the <code>.md</code> files only. Then run <code>python tools/render_docs.py</code> to update the HTML copies. It needs the <code>Markdown</code> package.</p>
+<p>For Rev B, run <code>python hardware/rev-b/tools/check_power.py</code> and <code>python hardware/rev-b/tools/check_sch_junctions.py</code> from the repository root. The power check uses KiCad 10's <code>kicad-cli</code> on your PATH to export the saved schematic.</p>
+<h2 id="checking-a-pull-request">Checking a pull request</h2>
+<p>Install the tools with <code>python -m pip install -r requirements-tools.txt</code>. Edit documentation in Markdown, then regenerate its HTML companions. Stage your intended changes before running the publication audit, which reads the Git index.</p>
+<pre><code class="language-text">python tools/render_docs.py
+git add &lt;changed files and their HTML companions&gt;
+python tools/audit_publication.py --write-inventory
+git add docs/publication-inventory.json
+</code></pre>
+<p>Review the staged changes before committing. CI runs the PC tests, audits the published files and checks that the inventory and HTML match the sources.</p>
 <h2 id="adapting-this-to-another-tester">Adapting this to another tester</h2>
 <p>Other Hickok models may look alike but use different circuits. Before changing the design, work out the following from the schematic and from measurements:</p>
 <ul>

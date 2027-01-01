@@ -24,11 +24,11 @@ Work through these steps in order. If a step fails, find out why before moving o
 
 ## 3. Bench test, away from the tester
 
-Leave J1 and J2 unplugged. Set *both* [power jumpers](hardware.md#4-power) to `CAL` with the power off, then power the display from a USB wall charger, not a PC.
+[Load the firmware](firmware.md) on the display alone, then disconnect PC USB. Leave J1 and J2 unplugged. With all power off, connect the display cables and set *both* [power jumpers](hardware.md#4-power) to `CAL`. Power the display from a USB wall charger.
 
 - [ ] Against display ground (TP2), check for 5 V at TP1 and 3.3 V at U10 pin 3.
 - [ ] Against Pod ground (J1-5), check for about 5 V at PS1 pin 7, 3.3 V at U8 pin 3, and the 3.000 V reference at U9 pin 2.
-- [ ] Load the [firmware](firmware.md). The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.
+- [ ] The dashboard should appear, and the dashes in the boxes should change to readings or messages.
 - [ ] Check SwitchSense with a piece of card, as described in the [SwitchSense guide](switchsense.md#5-install-and-test).
 - [ ] Feed each input a safe, known voltage from an isolated supply, and check that the right box responds with about the right value.
 - [ ] Turn power off and on several times. Check that the Pod always starts.
@@ -41,6 +41,7 @@ Then check the `NORM` position. Disconnect the USB charger first, and move both 
 - [ ] Every wire is labeled, continuity checked and fixed in place.
 - [ ] Nothing at line or plate voltage can be touched, including both faces of the Pod, its connectors and the PLATE CURRENT posts.
 - [ ] Both power jumpers are at `NORM`.
+- [ ] The insulating bezel and back cover are secure. The USB and microSD openings, screws, board edges and cable contacts are inaccessible. PC USB is disconnected.
 - [ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.
 - [ ] All push buttons travel fully and spring back.
 - [ ] The USB socket is empty and covered.

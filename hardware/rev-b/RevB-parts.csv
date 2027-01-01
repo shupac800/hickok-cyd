@@ -20,7 +20,7 @@ Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Oth
 1,J4,POD,PREC003SAAN-RC,PinHeader_1x03_P2.54mm_Vertical,,,,,
 1,J5,CYD,PREC003SAAN-RC,PinHeader_1x03_P2.54mm_Vertical,,,,,
 1,J10,CYD,53261-0871,Molex_PicoBlade_53261-0871_1x08-1MP_P1.25mm_Horizontal,,,,,Cable housing: Molex 51021-0800
-1,PS1,F0505S-1WR3,F0505S-1WR3 (EVISUN),F0505S-1WR3,,C7465182,,,
+1,PS1,F0505S-1WR3,F0505S-1WR3 (EVISUN),F0505S-1WR3,,C7465182,,,No continuous working voltage specified. See display insulation warning in docs/hardware.md
 1,PS2,IRM-10-5,IRM-10-5,MeanWell_IRM-10-5,,,,,
 2,R1 R9,10k,ERJ-3EKF1002V,R_0603_1608Metric,1% tolerance; 75 V; 0.1 W; 100 ppm/C,,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-3EKF1002V/198102,https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C304.pdf,
 4,R2 R3 R8 R25,1k,RMCF0603FT1K00,R_0603_1608Metric,1% tolerance; 75 V; 0.1 W; 100 ppm/C,C2484712,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RMCF0603FT1K00/1761077,https://www.seielect.com/Catalog/SEI-RMCF_RMCP.pdf,
@@ -46,7 +46,7 @@ Qty,References,Value,Part number,Footprint,Tolerance and ratings,LCSC number,Oth
 1,R509,750k,MCT0603MD7503BP500,R_0603_1608Metric,0.1% tolerance; 100 V; 0.1 W; 25 ppm/C,,https://www.digikey.com/en/products/detail/vishay-dale/MCT0603MD7503BP500/14324155,https://www.vishay.com/docs/28952/mcr0201at-mca1206at.pdf,
 4,R601 R604 R701 R704,3M,RGV3216P-3004-B-T1,R_1206_3216Metric,0.1% tolerance; 700 V; 0.25 W; 25 ppm/C,,https://www.digikey.com/en/products/detail/susumu/RGV3216P-3004-B-T1/13180848,https://www.susumu.co.jp/product_pdf/all-catalog/e_all.pdf#page=22,
 2,R609 R709,24k,RT0603BRD0724KL,R_0603_1608Metric,0.1% tolerance; 75 V; 0.1 W; 25 ppm/C,,https://www.digikey.com/en/products/detail/yageo/RT0603BRD0724KL/1072389,https://datasheet.lcsc.com/datasheet/pdf/46d7760c582640714d605308a25a220a.pdf?productCode=C705760,
-1,T1,ZMPT101K,ZMPT101K,ZMPT101K,,,,,
+1,T1,ZMPT101K,ZMPT101K,ZMPT101K,2 mA to 2 mA,C3034722,,,Candidate only. Verify pinout and working insulation rating before ordering
 1,TP1,5V,,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,,"Test pad, no part"
 1,TP2,RET,,TestPoint_THTPad_D2.0mm_Drill1.0mm,,,,,"Test pad, no part"
 1,TP3,MOSI,,SPI_Probe_1p7_Drill1,,,,,"Test pad, no part"

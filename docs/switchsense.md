@@ -35,15 +35,23 @@ openscad -D coupon_flags=2 -o housing_test.stl housing.scad
 
 The four screw holes are pilots for #6-19 x 3/8 inch thread-forming screws. The printed spacers go **under the screw heads**, on top of the circuit board. They stop the screws from reaching the steel bar.
 
+Check the length under each head. With a 1.6 mm board and 2 mm spacer, a nominal 9.525 mm screw enters the housing by 5.925 mm. The pilot is only 6.5 mm deep. Check the printed depth and actual screw length before tightening. Reject screws that bottom out.
+
 ## 3. Make the sensor board
 
 The board has copper on one side only and was designed for home toner transfer. KiCad shows it as `F.Cu`, seen from the copper side.
 
 - **Etching at home:** print the `F.Cu` layer mirrored, because the toner goes face down. The narrowest trace and gap are both 0.6 mm.
 - **Drilling:** 0.9 mm for the 32 LED and phototransistor leads, 4.5 mm for the four screw holes.
-- **Sending it to a board house:** the drill file is wrong for this. The screw holes are drawn as 1 mm drill guides, so change them to 4.5 mm first.
+- **Sending it to a board house:** use the v0.2.1 or later board file as drawn. Plot the front copper, front mask, front silkscreen and board outline. Generate separate plated and non-plated drill files. Check for 32 component holes at 0.9 mm and four unplated mounting holes at 4.5 mm. Earlier layouts used 1 mm drill guides.
 
 KiCad's design check reports 26 "isolated copper" notices. These are patches of unused copper that help the toner stick, and they are harmless.
+
+### Ordering parts
+
+The [SwitchSense BOM](../hardware/switch-sense/BOM-source.csv) includes the cable. DigiKey lists the [wide-body PCF8574DW](https://www.digikey.com/en/products/detail/texas-instruments/PCF8574DW/1573133), [47 kohm resistors](https://www.digikey.com/en/products/detail/yageo/RC1206FR-0747KL/731878) and [zero-ohm links](https://www.digikey.com/en/products/detail/yageo/RC1206JR-070RL/732131). Check stock and minimum quantities. The [TI datasheet](https://www.ti.com/lit/ds/symlink/pcf8574.pdf) shows the DW pinout. Avoid the PCF8574A, which uses a different address range.
+
+For screw dimensions, see [Fastener SuperStore 112442](https://www.fastenersuperstore.com/products/112442/thread-forming-screws). This is a bulk reference sold by the carton. Source four locally and check head clearance and fit in a test print first.
 
 ### Fitting the parts
 
@@ -87,6 +95,6 @@ You need this only if you are writing your own software. The board uses a PCF857
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Bit | 3 | 4 | 2 | 5 | 1 | 6 | 0 | 7 |
 
-The button names printed on the schematic run in the opposite order to the installed board. Use the table above. In the installed position, P1 is the button nearest the PCF8574.
+In the installed position, P1 is nearest the PCF8574. The schematic lists the channels in bit order. Its label "P4 free" means momentary. Schematic copies before v0.2.1 have the button names reversed.
 
 SwitchSense shows that a button has *moved*. It cannot tell whether the switch contacts behind it have closed.

@@ -6,6 +6,7 @@
   },
   "switch-sense": {
     "pcb_nontext_structure_equal": true,
+    "later_change": "Comparison predates v0.2.1. The four mounting drills and zone settings changed. See published_layout in validation-hardware.json.",
     "comparison": "Complete parsed PCB structure excluding model attachments, title block and graphic/footprint text; library and Line Adj aliases normalized. Pad positions, drills, copper, routing, zones, outline and settings included."
   }
 }

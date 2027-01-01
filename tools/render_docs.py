@@ -42,6 +42,6 @@ def render(p):
  assert output.count('<h2')==len(re.findall(r'^## ',p.read_text(encoding='utf-8'),re.M))
  return p.with_suffix('.html').relative_to(ROOT).as_posix()
 if __name__=='__main__':
- for p in sorted(ROOT.rglob('*.md')):
-  if any(s.startswith('build') or s=='.git' for s in p.relative_to(ROOT).parts):continue
+ for p in sorted([*ROOT.glob('*.md'), *(ROOT/'docs').rglob('*.md')]):
+  if p==ROOT/'temp.md':continue
   print(render(p))

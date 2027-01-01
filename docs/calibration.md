@@ -6,6 +6,8 @@ Calibration corrects each input against your own multimeter. You type in what th
 
 Use a true-RMS meter that you trust. Do not calibrate against the tester's own meters.
 
+The 539A assumes a nominal 115–120 V supply. In a 220–240 V region the tester needs a suitable step-down supply. Rev B's 80–130 V calibration limits apply to the adjusted primary voltage. A step-down transformer alone does not guarantee isolation. Without a suitable enclosed, fused and isolated setup, skip Line Adj calibration and leave Gm unavailable.
+
 ## 1. Before you start
 
 - Do all calibration except Line Adj on the bench, with the tester disconnected.

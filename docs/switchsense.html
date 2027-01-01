@@ -19,6 +19,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><a href="#1-files">1. Files</a></li>
 <li><a href="#2-print-the-housing">2. Print the housing</a></li>
 <li><a href="#3-make-the-sensor-board">3. Make the sensor board</a><ul>
+<li><a href="#ordering-parts">Ordering parts</a></li>
 <li><a href="#fitting-the-parts">Fitting the parts</a></li>
 </ul>
 </li>
@@ -83,14 +84,18 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><strong>Nozzle:</strong> use a fine one if you have it. The beam openings are only 2.3 mm across.</li>
 </ul>
 <p>The four screw holes are pilots for #6-19 x 3/8 inch thread-forming screws. The printed spacers go <strong>under the screw heads</strong>, on top of the circuit board. They stop the screws from reaching the steel bar.</p>
+<p>Check the length under each head. With a 1.6 mm board and 2 mm spacer, a nominal 9.525 mm screw enters the housing by 5.925 mm. The pilot is only 6.5 mm deep. Check the printed depth and actual screw length before tightening. Reject screws that bottom out.</p>
 <h2 id="3-make-the-sensor-board">3. Make the sensor board</h2>
 <p>The board has copper on one side only and was designed for home toner transfer. KiCad shows it as <code>F.Cu</code>, seen from the copper side.</p>
 <ul>
 <li><strong>Etching at home:</strong> print the <code>F.Cu</code> layer mirrored, because the toner goes face down. The narrowest trace and gap are both 0.6 mm.</li>
 <li><strong>Drilling:</strong> 0.9 mm for the 32 LED and phototransistor leads, 4.5 mm for the four screw holes.</li>
-<li><strong>Sending it to a board house:</strong> the drill file is wrong for this. The screw holes are drawn as 1 mm drill guides, so change them to 4.5 mm first.</li>
+<li><strong>Sending it to a board house:</strong> use the v0.2.1 or later board file as drawn. Plot the front copper, front mask, front silkscreen and board outline. Generate separate plated and non-plated drill files. Check for 32 component holes at 0.9 mm and four unplated mounting holes at 4.5 mm. Earlier layouts used 1 mm drill guides.</li>
 </ul>
 <p>KiCad's design check reports 26 "isolated copper" notices. These are patches of unused copper that help the toner stick, and they are harmless.</p>
+<h3 id="ordering-parts">Ordering parts</h3>
+<p>The <a href="../hardware/switch-sense/BOM-source.csv">SwitchSense BOM</a> includes the cable. DigiKey lists the <a href="https://www.digikey.com/en/products/detail/texas-instruments/PCF8574DW/1573133">wide-body PCF8574DW</a>, <a href="https://www.digikey.com/en/products/detail/yageo/RC1206FR-0747KL/731878">47 kohm resistors</a> and <a href="https://www.digikey.com/en/products/detail/yageo/RC1206JR-070RL/732131">zero-ohm links</a>. Check stock and minimum quantities. The <a href="https://www.ti.com/lit/ds/symlink/pcf8574.pdf">TI datasheet</a> shows the DW pinout. Avoid the PCF8574A, which uses a different address range.</p>
+<p>For screw dimensions, see <a href="https://www.fastenersuperstore.com/products/112442/thread-forming-screws">Fastener SuperStore 112442</a>. This is a bulk reference sold by the carton. Source four locally and check head clearance and fit in a test print first.</p>
 <h3 id="fitting-the-parts">Fitting the parts</h3>
 <p>The LEDs and phototransistors go in from the bare side. Everything else, including the cable connector, solders to the copper side.</p>
 <p>With the lens facing you and the leads pointing down, <strong>the left lead goes to the square pad</strong>:</p>
@@ -188,5 +193,5 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tr>
 </tbody>
 </table></div>
-<p>The button names printed on the schematic run in the opposite order to the installed board. Use the table above. In the installed position, P1 is the button nearest the PCF8574.</p>
+<p>In the installed position, P1 is nearest the PCF8574. The schematic lists the channels in bit order. Its label "P4 free" means momentary. Schematic copies before v0.2.1 have the button names reversed.</p>
 <p>SwitchSense shows that a button has <em>moved</em>. It cannot tell whether the switch contacts behind it have closed.</p></main></div></body></html>

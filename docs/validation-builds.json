@@ -3,16 +3,18 @@
     "profile": "rev-b",
     "compiled": true,
     "bytes": 298832,
-    "sha256": "b6cab3fdf0f61293e429567d019b3060a9c7f6691f0e71e4d6f506cac1107fb1",
+    "sha256": "5ec36c8bdbb34bd787c4b09ddfe7cc38305eda6e96b249905dda8e459feae3e4",
     "hardware_tested": false,
-    "distributed": false
+    "distributed": false,
+    "version": "0.2.1"
   },
   {
     "profile": "rev-b-wifi",
     "compiled": true,
     "bytes": 916064,
-    "sha256": "a76d172a85c348d23191f382157168a5cc6e16972d9c2d571e26158382e96faf",
+    "sha256": "2c6ce9beb688dfd4ae62314fd933c334e486fb84e9b66db7bc6f32b0f8bfd5bd",
     "hardware_tested": false,
-    "distributed": false
+    "distributed": false,
+    "version": "0.2.1"
   }
 ]

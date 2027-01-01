@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "e2f8be33-e828-5d00-bf9a-60c9caedf15c")
 	(paper "A3")
-	(title_block (title "Hickok 539A | SwitchSense D, single-sided hand etch") (date "2026-12-05") (rev "D") (company "Hickok-CYD") (comment 1 "Optical sensing only: no connection to the tester."))
+	(title_block (title "Hickok 539A | SwitchSense D, single-sided hand etch") (date "2026-12-05") (rev "D") (company "Hickok-CYD") (comment 1 "Optical sensing only: no connection to the tester.") (comment 2 "Layout and button labels revised by OpenAI GPT-6"))
 	(lib_symbols
 		(symbol "Interface_Expansion:PCF8574T"
 			(exclude_from_sim no)
@@ -1840,104 +1840,104 @@
 		)
 	)
 	(junction
-		(at 80.01 45.72)
+		(at 138.43 66.04)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ca855bed-2e72-5d5f-a319-498184961024")
 	)
 	(junction
-		(at 80.01 71.12)
+		(at 138.43 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ac8a87cb-879f-596e-b15d-48ead5da9418")
 	)
 	(junction
-		(at 80.01 96.52)
+		(at 138.43 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ff4a109a-a699-5cfd-9d15-3aa37c46fde8")
 	)
 	(junction
-		(at 80.01 121.92)
+		(at 138.43 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c033679a-088b-5799-a98e-7cb68590b377")
 	)
 	(junction
-		(at 80.01 147.32)
+		(at 138.43 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad36b276-74ac-5d4f-97bf-543af3de1b3f")
 	)
 	(junction
-		(at 80.01 172.72)
+		(at 138.43 193.04)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a8834b74-33b6-598f-ba32-72b7e1fd0fcc")
 	)
 	(junction
-		(at 80.01 198.12)
+		(at 138.43 218.44)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "78e17a2a-ebfb-5ca7-8d95-041314268c71")
 	)
 	(junction
-		(at 80.01 223.52)
+		(at 138.43 243.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4f2e6359-9a4c-57bd-b251-3aca2c234ca9")
 	)
 	(junction
-		(at 160.02 140.97)
+		(at 218.44 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "065a7a13-c35f-50bc-8098-d913364026bc")
 	)
 	(junction
-		(at 160.02 143.51)
+		(at 218.44 163.83)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "47766686-b60a-5ef4-a27b-b048d449525f")
 	)
 	(junction
-		(at 165.1 125.73)
+		(at 223.52 146.05)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4084db52-9bb7-5cfa-9d27-e8e0cc5349be")
 	)
 	(junction
-		(at 175.26 128.27)
+		(at 233.68 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d95dfd5c-1d0f-5025-bbcb-0b627329eac8")
 	)
 	(junction
-		(at 203.2 105.41)
+		(at 261.62 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cc5cab04-3b47-5a20-bce8-2a9486cb4ea2")
 	)
 	(junction
-		(at 198.12 140.97)
+		(at 252.73 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "57c9ebeb-27d5-5852-9b43-5516a68849db")
 	)
 	(junction
-		(at 205.74 140.97)
+		(at 264.16 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a111782c-9d78-507b-90fe-5f65018ddc15")
 	)
 	(junction
-		(at 215.9 140.97)
+		(at 274.32 161.29)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d82c9a76-041d-58e7-8b53-481f6a411e81")
 	)
 	(wire
 		(pts
-			(xy 22.86 43.18) (xy 22.86 45.72)
+			(xy 81.28 63.5) (xy 81.28 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1947,7 +1947,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 45.72) (xy 25.4 45.72)
+			(xy 81.28 66.04) (xy 83.82 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1957,7 +1957,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 45.72) (xy 38.1 45.72)
+			(xy 91.44 66.04) (xy 96.52 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1967,7 +1967,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 45.72) (xy 50.8 45.72)
+			(xy 104.14 66.04) (xy 109.22 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1977,7 +1977,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 45.72) (xy 50.8 48.26)
+			(xy 109.22 66.04) (xy 109.22 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1987,7 +1987,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 45.72) (xy 59.69 48.26)
+			(xy 118.11 66.04) (xy 118.11 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1997,7 +1997,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 45.72) (xy 63.5 45.72)
+			(xy 118.11 66.04) (xy 121.92 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2007,7 +2007,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 33.02) (xy 80.01 34.29)
+			(xy 138.43 53.34) (xy 138.43 54.61)
 		)
 		(stroke
 			(width 0)
@@ -2017,7 +2017,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 45.72) (xy 80.01 45.72)
+			(xy 132.08 66.04) (xy 138.43 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2027,7 +2027,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 41.91) (xy 80.01 45.72)
+			(xy 138.43 62.23) (xy 138.43 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2037,7 +2037,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 45.72) (xy 86.36 45.72)
+			(xy 138.43 66.04) (xy 144.78 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2047,7 +2047,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 45.72) (xy 121.92 45.72)
+			(xy 152.4 66.04) (xy 180.34 66.04)
 		)
 		(stroke
 			(width 0)
@@ -2057,7 +2057,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 45.72) (xy 121.92 125.73)
+			(xy 180.34 66.04) (xy 180.34 146.05)
 		)
 		(stroke
 			(width 0)
@@ -2067,7 +2067,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 125.73) (xy 132.08 125.73)
+			(xy 180.34 146.05) (xy 190.5 146.05)
 		)
 		(stroke
 			(width 0)
@@ -2077,7 +2077,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 68.58) (xy 22.86 71.12)
+			(xy 81.28 88.9) (xy 81.28 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2087,7 +2087,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 71.12) (xy 25.4 71.12)
+			(xy 81.28 91.44) (xy 83.82 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2097,7 +2097,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 71.12) (xy 38.1 71.12)
+			(xy 91.44 91.44) (xy 96.52 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2107,7 +2107,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 71.12) (xy 50.8 71.12)
+			(xy 104.14 91.44) (xy 109.22 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2117,7 +2117,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 71.12) (xy 50.8 73.66)
+			(xy 109.22 91.44) (xy 109.22 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2127,7 +2127,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 71.12) (xy 59.69 73.66)
+			(xy 118.11 91.44) (xy 118.11 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2137,7 +2137,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 71.12) (xy 63.5 71.12)
+			(xy 118.11 91.44) (xy 121.92 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2147,7 +2147,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 58.42) (xy 80.01 59.69)
+			(xy 138.43 78.74) (xy 138.43 80.01)
 		)
 		(stroke
 			(width 0)
@@ -2157,7 +2157,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 71.12) (xy 80.01 71.12)
+			(xy 132.08 91.44) (xy 138.43 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2167,7 +2167,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 67.31) (xy 80.01 71.12)
+			(xy 138.43 87.63) (xy 138.43 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2177,7 +2177,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 71.12) (xy 86.36 71.12)
+			(xy 138.43 91.44) (xy 144.78 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2187,7 +2187,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 71.12) (xy 118.11 71.12)
+			(xy 152.4 91.44) (xy 176.53 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2197,7 +2197,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 71.12) (xy 118.11 128.27)
+			(xy 176.53 91.44) (xy 176.53 148.59)
 		)
 		(stroke
 			(width 0)
@@ -2207,7 +2207,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 128.27) (xy 132.08 128.27)
+			(xy 176.53 148.59) (xy 190.5 148.59)
 		)
 		(stroke
 			(width 0)
@@ -2217,7 +2217,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 93.98) (xy 22.86 96.52)
+			(xy 81.28 114.3) (xy 81.28 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2227,7 +2227,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 96.52) (xy 25.4 96.52)
+			(xy 81.28 116.84) (xy 83.82 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2237,7 +2237,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 96.52) (xy 38.1 96.52)
+			(xy 91.44 116.84) (xy 96.52 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2247,7 +2247,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 96.52) (xy 50.8 96.52)
+			(xy 104.14 116.84) (xy 109.22 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2257,7 +2257,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 96.52) (xy 50.8 99.06)
+			(xy 109.22 116.84) (xy 109.22 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2267,7 +2267,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 96.52) (xy 59.69 99.06)
+			(xy 118.11 116.84) (xy 118.11 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2277,7 +2277,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 96.52) (xy 63.5 96.52)
+			(xy 118.11 116.84) (xy 121.92 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2287,7 +2287,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 83.82) (xy 80.01 85.09)
+			(xy 138.43 104.14) (xy 138.43 105.41)
 		)
 		(stroke
 			(width 0)
@@ -2297,7 +2297,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 96.52) (xy 80.01 96.52)
+			(xy 132.08 116.84) (xy 138.43 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2307,7 +2307,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 92.71) (xy 80.01 96.52)
+			(xy 138.43 113.03) (xy 138.43 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2317,7 +2317,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 96.52) (xy 86.36 96.52)
+			(xy 138.43 116.84) (xy 144.78 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2327,7 +2327,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 96.52) (xy 114.3 96.52)
+			(xy 152.4 116.84) (xy 172.72 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2337,7 +2337,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 96.52) (xy 114.3 130.81)
+			(xy 172.72 116.84) (xy 172.72 151.13)
 		)
 		(stroke
 			(width 0)
@@ -2347,7 +2347,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 130.81) (xy 132.08 130.81)
+			(xy 172.72 151.13) (xy 190.5 151.13)
 		)
 		(stroke
 			(width 0)
@@ -2357,7 +2357,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 119.38) (xy 22.86 121.92)
+			(xy 81.28 139.7) (xy 81.28 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2367,7 +2367,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 121.92) (xy 25.4 121.92)
+			(xy 81.28 142.24) (xy 83.82 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2377,7 +2377,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 121.92) (xy 38.1 121.92)
+			(xy 91.44 142.24) (xy 96.52 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2387,7 +2387,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 121.92) (xy 50.8 121.92)
+			(xy 104.14 142.24) (xy 109.22 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2397,7 +2397,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 121.92) (xy 50.8 124.46)
+			(xy 109.22 142.24) (xy 109.22 144.78)
 		)
 		(stroke
 			(width 0)
@@ -2407,7 +2407,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 121.92) (xy 59.69 124.46)
+			(xy 118.11 142.24) (xy 118.11 144.78)
 		)
 		(stroke
 			(width 0)
@@ -2417,7 +2417,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 121.92) (xy 63.5 121.92)
+			(xy 118.11 142.24) (xy 121.92 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2427,7 +2427,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 109.22) (xy 80.01 110.49)
+			(xy 138.43 129.54) (xy 138.43 130.81)
 		)
 		(stroke
 			(width 0)
@@ -2437,7 +2437,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 121.92) (xy 80.01 121.92)
+			(xy 132.08 142.24) (xy 138.43 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2447,7 +2447,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 118.11) (xy 80.01 121.92)
+			(xy 138.43 138.43) (xy 138.43 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2457,7 +2457,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 121.92) (xy 86.36 121.92)
+			(xy 138.43 142.24) (xy 144.78 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2467,7 +2467,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 121.92) (xy 110.49 121.92)
+			(xy 152.4 142.24) (xy 168.91 142.24)
 		)
 		(stroke
 			(width 0)
@@ -2477,7 +2477,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 121.92) (xy 110.49 133.35)
+			(xy 168.91 142.24) (xy 168.91 153.67)
 		)
 		(stroke
 			(width 0)
@@ -2487,7 +2487,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 133.35) (xy 132.08 133.35)
+			(xy 168.91 153.67) (xy 190.5 153.67)
 		)
 		(stroke
 			(width 0)
@@ -2497,7 +2497,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 144.78) (xy 22.86 147.32)
+			(xy 81.28 165.1) (xy 81.28 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2507,7 +2507,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 147.32) (xy 25.4 147.32)
+			(xy 81.28 167.64) (xy 83.82 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2517,7 +2517,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 147.32) (xy 38.1 147.32)
+			(xy 91.44 167.64) (xy 96.52 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2527,7 +2527,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 147.32) (xy 50.8 147.32)
+			(xy 104.14 167.64) (xy 109.22 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2537,7 +2537,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 147.32) (xy 50.8 149.86)
+			(xy 109.22 167.64) (xy 109.22 170.18)
 		)
 		(stroke
 			(width 0)
@@ -2547,7 +2547,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 147.32) (xy 59.69 149.86)
+			(xy 118.11 167.64) (xy 118.11 170.18)
 		)
 		(stroke
 			(width 0)
@@ -2557,7 +2557,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 147.32) (xy 63.5 147.32)
+			(xy 118.11 167.64) (xy 121.92 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2567,7 +2567,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 134.62) (xy 80.01 135.89)
+			(xy 138.43 154.94) (xy 138.43 156.21)
 		)
 		(stroke
 			(width 0)
@@ -2577,7 +2577,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 147.32) (xy 80.01 147.32)
+			(xy 132.08 167.64) (xy 138.43 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2587,7 +2587,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 143.51) (xy 80.01 147.32)
+			(xy 138.43 163.83) (xy 138.43 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2597,7 +2597,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 147.32) (xy 86.36 147.32)
+			(xy 138.43 167.64) (xy 144.78 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2607,7 +2607,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 147.32) (xy 110.49 147.32)
+			(xy 152.4 167.64) (xy 168.91 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2617,7 +2617,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 135.89) (xy 110.49 147.32)
+			(xy 168.91 156.21) (xy 168.91 167.64)
 		)
 		(stroke
 			(width 0)
@@ -2627,7 +2627,7 @@
 	)
 	(wire
 		(pts
-			(xy 110.49 135.89) (xy 132.08 135.89)
+			(xy 168.91 156.21) (xy 190.5 156.21)
 		)
 		(stroke
 			(width 0)
@@ -2637,7 +2637,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 170.18) (xy 22.86 172.72)
+			(xy 81.28 190.5) (xy 81.28 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2647,7 +2647,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 172.72) (xy 25.4 172.72)
+			(xy 81.28 193.04) (xy 83.82 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2657,7 +2657,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 172.72) (xy 38.1 172.72)
+			(xy 91.44 193.04) (xy 96.52 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2667,7 +2667,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 172.72) (xy 50.8 172.72)
+			(xy 104.14 193.04) (xy 109.22 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2677,7 +2677,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 172.72) (xy 50.8 175.26)
+			(xy 109.22 193.04) (xy 109.22 195.58)
 		)
 		(stroke
 			(width 0)
@@ -2687,7 +2687,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 172.72) (xy 59.69 175.26)
+			(xy 118.11 193.04) (xy 118.11 195.58)
 		)
 		(stroke
 			(width 0)
@@ -2697,7 +2697,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 172.72) (xy 63.5 172.72)
+			(xy 118.11 193.04) (xy 121.92 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2707,7 +2707,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 160.02) (xy 80.01 161.29)
+			(xy 138.43 180.34) (xy 138.43 181.61)
 		)
 		(stroke
 			(width 0)
@@ -2717,7 +2717,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 172.72) (xy 80.01 172.72)
+			(xy 132.08 193.04) (xy 138.43 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2727,7 +2727,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 168.91) (xy 80.01 172.72)
+			(xy 138.43 189.23) (xy 138.43 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2737,7 +2737,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 172.72) (xy 86.36 172.72)
+			(xy 138.43 193.04) (xy 144.78 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2747,7 +2747,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 172.72) (xy 114.3 172.72)
+			(xy 152.4 193.04) (xy 172.72 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2757,7 +2757,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 138.43) (xy 114.3 172.72)
+			(xy 172.72 158.75) (xy 172.72 193.04)
 		)
 		(stroke
 			(width 0)
@@ -2767,7 +2767,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 138.43) (xy 132.08 138.43)
+			(xy 172.72 158.75) (xy 190.5 158.75)
 		)
 		(stroke
 			(width 0)
@@ -2777,7 +2777,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 195.58) (xy 22.86 198.12)
+			(xy 81.28 215.9) (xy 81.28 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2787,7 +2787,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 198.12) (xy 25.4 198.12)
+			(xy 81.28 218.44) (xy 83.82 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2797,7 +2797,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 198.12) (xy 38.1 198.12)
+			(xy 91.44 218.44) (xy 96.52 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2807,7 +2807,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 198.12) (xy 50.8 198.12)
+			(xy 104.14 218.44) (xy 109.22 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2817,7 +2817,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 198.12) (xy 50.8 200.66)
+			(xy 109.22 218.44) (xy 109.22 220.98)
 		)
 		(stroke
 			(width 0)
@@ -2827,7 +2827,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 198.12) (xy 59.69 200.66)
+			(xy 118.11 218.44) (xy 118.11 220.98)
 		)
 		(stroke
 			(width 0)
@@ -2837,7 +2837,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 198.12) (xy 63.5 198.12)
+			(xy 118.11 218.44) (xy 121.92 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2847,7 +2847,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 185.42) (xy 80.01 186.69)
+			(xy 138.43 205.74) (xy 138.43 207.01)
 		)
 		(stroke
 			(width 0)
@@ -2857,7 +2857,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 198.12) (xy 80.01 198.12)
+			(xy 132.08 218.44) (xy 138.43 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2867,7 +2867,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 194.31) (xy 80.01 198.12)
+			(xy 138.43 214.63) (xy 138.43 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2877,7 +2877,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 198.12) (xy 86.36 198.12)
+			(xy 138.43 218.44) (xy 144.78 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2887,7 +2887,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 198.12) (xy 118.11 198.12)
+			(xy 152.4 218.44) (xy 176.53 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2897,7 +2897,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 140.97) (xy 118.11 198.12)
+			(xy 176.53 161.29) (xy 176.53 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2907,7 +2907,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 140.97) (xy 132.08 140.97)
+			(xy 176.53 161.29) (xy 190.5 161.29)
 		)
 		(stroke
 			(width 0)
@@ -2917,7 +2917,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 220.98) (xy 22.86 223.52)
+			(xy 81.28 241.3) (xy 81.28 243.84)
 		)
 		(stroke
 			(width 0)
@@ -2927,7 +2927,7 @@
 	)
 	(wire
 		(pts
-			(xy 22.86 223.52) (xy 25.4 223.52)
+			(xy 81.28 243.84) (xy 83.82 243.84)
 		)
 		(stroke
 			(width 0)
@@ -2937,7 +2937,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 223.52) (xy 38.1 223.52)
+			(xy 91.44 243.84) (xy 96.52 243.84)
 		)
 		(stroke
 			(width 0)
@@ -2947,7 +2947,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 223.52) (xy 50.8 223.52)
+			(xy 104.14 243.84) (xy 109.22 243.84)
 		)
 		(stroke
 			(width 0)
@@ -2957,7 +2957,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 223.52) (xy 50.8 226.06)
+			(xy 109.22 243.84) (xy 109.22 246.38)
 		)
 		(stroke
 			(width 0)
@@ -2967,7 +2967,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 223.52) (xy 59.69 226.06)
+			(xy 118.11 243.84) (xy 118.11 246.38)
 		)
 		(stroke
 			(width 0)
@@ -2977,7 +2977,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 223.52) (xy 63.5 223.52)
+			(xy 118.11 243.84) (xy 121.92 243.84)
 		)
 		(stroke
 			(width 0)
@@ -2987,7 +2987,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 210.82) (xy 80.01 212.09)
+			(xy 138.43 231.14) (xy 138.43 232.41)
 		)
 		(stroke
 			(width 0)
@@ -2997,7 +2997,7 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 223.52) (xy 80.01 223.52)
+			(xy 132.08 243.84) (xy 138.43 243.84)
 		)
 		(stroke
 			(width 0)
@@ -3007,7 +3007,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 219.71) (xy 80.01 223.52)
+			(xy 138.43 240.03) (xy 138.43 243.84)
 		)
 		(stroke
 			(width 0)
@@ -3017,7 +3017,7 @@
 	)
 	(wire
 		(pts
-			(xy 80.01 223.52) (xy 86.36 223.52)
+			(xy 138.43 243.84) (xy 144.78 243.84)
 		)
 		(stroke
 			(width 0)
@@ -3027,7 +3027,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 223.52) (xy 121.92 223.52)
+			(xy 152.4 243.84) (xy 180.34 243.84)
 		)
 		(stroke
 			(width 0)
@@ -3037,7 +3037,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 143.51) (xy 121.92 223.52)
+			(xy 180.34 163.83) (xy 180.34 243.84)
 		)
 		(stroke
 			(width 0)
@@ -3047,7 +3047,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 143.51) (xy 132.08 143.51)
+			(xy 180.34 163.83) (xy 190.5 163.83)
 		)
 		(stroke
 			(width 0)
@@ -3057,7 +3057,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 118.11) (xy 142.24 120.65)
+			(xy 200.66 138.43) (xy 200.66 140.97)
 		)
 		(stroke
 			(width 0)
@@ -3067,7 +3067,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 148.59) (xy 142.24 151.13)
+			(xy 200.66 168.91) (xy 200.66 171.45)
 		)
 		(stroke
 			(width 0)
@@ -3077,7 +3077,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 138.43) (xy 160.02 138.43)
+			(xy 210.82 158.75) (xy 218.44 158.75)
 		)
 		(stroke
 			(width 0)
@@ -3087,7 +3087,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 140.97) (xy 160.02 140.97)
+			(xy 210.82 161.29) (xy 218.44 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3097,7 +3097,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 143.51) (xy 160.02 143.51)
+			(xy 210.82 163.83) (xy 218.44 163.83)
 		)
 		(stroke
 			(width 0)
@@ -3107,7 +3107,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 138.43) (xy 160.02 140.97)
+			(xy 218.44 158.75) (xy 218.44 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3117,7 +3117,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 140.97) (xy 160.02 143.51)
+			(xy 218.44 161.29) (xy 218.44 163.83)
 		)
 		(stroke
 			(width 0)
@@ -3127,7 +3127,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 143.51) (xy 160.02 147.32)
+			(xy 218.44 163.83) (xy 218.44 167.64)
 		)
 		(stroke
 			(width 0)
@@ -3137,7 +3137,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 125.73) (xy 165.1 125.73)
+			(xy 210.82 146.05) (xy 223.52 146.05)
 		)
 		(stroke
 			(width 0)
@@ -3147,7 +3147,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 121.92) (xy 165.1 125.73)
+			(xy 223.52 142.24) (xy 223.52 146.05)
 		)
 		(stroke
 			(width 0)
@@ -3157,7 +3157,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 125.73) (xy 195.58 125.73)
+			(xy 223.52 146.05) (xy 254.0 146.05)
 		)
 		(stroke
 			(width 0)
@@ -3167,7 +3167,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 128.27) (xy 175.26 128.27)
+			(xy 210.82 148.59) (xy 233.68 148.59)
 		)
 		(stroke
 			(width 0)
@@ -3177,7 +3177,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 121.92) (xy 175.26 128.27)
+			(xy 233.68 142.24) (xy 233.68 148.59)
 		)
 		(stroke
 			(width 0)
@@ -3187,7 +3187,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 128.27) (xy 195.58 128.27)
+			(xy 233.68 148.59) (xy 254.0 148.59)
 		)
 		(stroke
 			(width 0)
@@ -3197,7 +3197,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 113.03) (xy 165.1 114.3)
+			(xy 223.52 133.35) (xy 223.52 134.62)
 		)
 		(stroke
 			(width 0)
@@ -3207,7 +3207,7 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 113.03) (xy 175.26 114.3)
+			(xy 233.68 133.35) (xy 233.68 134.62)
 		)
 		(stroke
 			(width 0)
@@ -3217,7 +3217,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 105.41) (xy 190.5 123.19)
+			(xy 248.92 125.73) (xy 248.92 143.51)
 		)
 		(stroke
 			(width 0)
@@ -3227,7 +3227,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 105.41) (xy 203.2 105.41)
+			(xy 248.92 125.73) (xy 261.62 125.73)
 		)
 		(stroke
 			(width 0)
@@ -3237,7 +3237,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 123.19) (xy 195.58 123.19)
+			(xy 248.92 143.51) (xy 254.0 143.51)
 		)
 		(stroke
 			(width 0)
@@ -3247,7 +3247,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 135.89) (xy 198.12 137.16)
+			(xy 297.18 156.21) (xy 297.18 157.48)
 		)
 		(stroke
 			(width 0)
@@ -3257,7 +3257,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 135.89) (xy 200.66 135.89)
+			(xy 297.18 156.21) (xy 259.08 156.21)
 		)
 		(stroke
 			(width 0)
@@ -3267,7 +3267,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 105.41) (xy 213.36 105.41)
+			(xy 261.62 125.73) (xy 271.78 125.73)
 		)
 		(stroke
 			(width 0)
@@ -3277,7 +3277,7 @@
 	)
 	(wire
 		(pts
-			(xy 213.36 105.41) (xy 213.36 107.95)
+			(xy 271.78 125.73) (xy 271.78 128.27)
 		)
 		(stroke
 			(width 0)
@@ -3287,7 +3287,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 130.81) (xy 190.5 140.97)
+			(xy 248.92 151.13) (xy 248.92 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3297,7 +3297,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 130.81) (xy 195.58 130.81)
+			(xy 248.92 151.13) (xy 254.0 151.13)
 		)
 		(stroke
 			(width 0)
@@ -3307,7 +3307,7 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 140.97) (xy 198.12 140.97)
+			(xy 248.92 161.29) (xy 252.73 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3317,7 +3317,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 140.97) (xy 205.74 140.97)
+			(xy 252.73 161.29) (xy 264.16 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3327,7 +3327,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 140.97) (xy 215.9 140.97)
+			(xy 264.16 161.29) (xy 274.32 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3337,7 +3337,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 140.97) (xy 215.9 143.51)
+			(xy 274.32 161.29) (xy 274.32 163.83)
 		)
 		(stroke
 			(width 0)
@@ -3347,7 +3347,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 140.97) (xy 228.6 140.97)
+			(xy 274.32 161.29) (xy 287.02 161.29)
 		)
 		(stroke
 			(width 0)
@@ -3357,7 +3357,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 140.97) (xy 228.6 143.51)
+			(xy 287.02 161.29) (xy 287.02 163.83)
 		)
 		(stroke
 			(width 0)
@@ -3367,7 +3367,7 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 151.13) (xy 215.9 153.67)
+			(xy 274.32 171.45) (xy 274.32 173.99)
 		)
 		(stroke
 			(width 0)
@@ -3377,7 +3377,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 151.13) (xy 228.6 153.67)
+			(xy 287.02 171.45) (xy 287.02 173.99)
 		)
 		(stroke
 			(width 0)
@@ -3386,12 +3386,12 @@
 		(uuid "4e162f7f-5c23-5465-87d6-930c1446dd27")
 	)
 	(no_connect
-		(at 152.4 133.35)
+		(at 210.82 153.67)
 		(uuid "6b710fec-b770-5138-9403-19fca21c70a6")
 	)
 	(text "SWITCHSENSE D, SINGLE-SIDED HAND ETCH"
 		(exclude_from_sim no)
-		(at 17.78 15.24 0)
+		(at 76.2 35.56 0)
 		(effects
 			(font
 				(size 2.8 2.8)
@@ -3402,7 +3402,7 @@
 	)
 	(text "Eight always-lit infrared beams read as eight logic inputs over a 3.3 V I2C cable. Nothing connects to the tester."
 		(exclude_from_sim no)
-		(at 17.78 20.32 0)
+		(at 76.2 40.64 0)
 		(effects
 			(font
 				(size 1.4 1.4)
@@ -3411,9 +3411,9 @@
 		)
 		(uuid "03044139-53aa-5f6e-bf6d-37b37d5344a3")
 	)
-	(text "P2   (port bit 0)"
+	(text "P6   (port bit 0)"
 		(exclude_from_sim no)
-		(at 17.78 31.75 0)
+		(at 76.2 52.07 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3422,9 +3422,9 @@
 		)
 		(uuid "7f775e62-2002-5f55-a400-8a54ca22e370")
 	)
-	(text "P4 free   (port bit 1)"
+	(text "P4 lock   (port bit 1)"
 		(exclude_from_sim no)
-		(at 17.78 57.15 0)
+		(at 76.2 77.47 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3433,9 +3433,9 @@
 		)
 		(uuid "29d23e58-3f14-55e7-988a-36a8b6e76868")
 	)
-	(text "P5   (port bit 2)"
+	(text "P3   (port bit 2)"
 		(exclude_from_sim no)
-		(at 17.78 82.55 0)
+		(at 76.2 102.87 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3444,9 +3444,9 @@
 		)
 		(uuid "0d90171a-818b-5ab4-9051-92f2187eacf9")
 	)
-	(text "P7   (port bit 3)"
+	(text "P1   (port bit 3)"
 		(exclude_from_sim no)
-		(at 17.78 107.95 0)
+		(at 76.2 128.27 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3455,9 +3455,9 @@
 		)
 		(uuid "d94a391e-5e3b-591b-8ea2-31bb92d281b6")
 	)
-	(text "P6   (port bit 4)"
+	(text "P2   (port bit 4)"
 		(exclude_from_sim no)
-		(at 17.78 133.35 0)
+		(at 76.2 153.67 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3466,9 +3466,9 @@
 		)
 		(uuid "2eb31b79-190a-5bfb-90ce-8514318de937")
 	)
-	(text "P4 lock   (port bit 5)"
+	(text "P4 free   (port bit 5)"
 		(exclude_from_sim no)
-		(at 17.78 158.75 0)
+		(at 76.2 179.07 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3477,9 +3477,9 @@
 		)
 		(uuid "caa952a5-7610-5901-859e-f5a28173e406")
 	)
-	(text "P3   (port bit 6)"
+	(text "P5   (port bit 6)"
 		(exclude_from_sim no)
-		(at 17.78 184.15 0)
+		(at 76.2 204.47 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3488,9 +3488,9 @@
 		)
 		(uuid "e93aa798-9bed-541e-837a-e39fd6871cec")
 	)
-	(text "P1   (port bit 7)"
+	(text "P7   (port bit 7)"
 		(exclude_from_sim no)
-		(at 17.78 209.55 0)
+		(at 76.2 229.87 0)
 		(effects
 			(font
 				(size 1.7 1.7)
@@ -3501,7 +3501,7 @@
 	)
 	(text "A0 = A1 = A2 = 0: address 0x20"
 		(exclude_from_sim no)
-		(at 154.94 154.94 0)
+		(at 213.36 175.26 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3512,7 +3512,7 @@
 	)
 	(text "R31, R32: fit only if the bus rise time needs them."
 		(exclude_from_sim no)
-		(at 157.48 104.14 0)
+		(at 215.9 116.84 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3523,7 +3523,7 @@
 	)
 	(text "The display already has 10k on each line."
 		(exclude_from_sim no)
-		(at 157.48 106.05 0)
+		(at 215.9 119.38 0)
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -3534,7 +3534,7 @@
 	)
 	(text "J1: 1 = GND, 2 = SCL, 3 = SDA, 4 = 3V3"
 		(exclude_from_sim no)
-		(at 190.5 161.29 0)
+		(at 248.92 181.61 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3545,7 +3545,7 @@
 	)
 	(text "Molex 0151340405 only (1-4/2-3/3-2/4-1). No straight cable."
 		(exclude_from_sim no)
-		(at 190.5 163.83 0)
+		(at 248.92 184.15 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3554,9 +3554,9 @@
 		)
 		(uuid "282a740a-4407-5f7c-81e1-2b29b8a4abf8")
 	)
-	(text "H1-H4: #6-19 x 3/8; 2mm insulating spacer UNDER HEAD; 3.0mm housing pilot, conical bottom"
+	(text "H1-H4  #6-19 x 3/8 in screws, 2 mm spacers under heads, 3 mm housing pilots"
 		(exclude_from_sim no)
-		(at 190.5 207.01 0)
+		(at 248.92 217.17 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3567,7 +3567,7 @@
 	)
 	(text "BIT MAP (clear beam = 0, blocked beam = 1; write 0xFF once, then read one byte)"
 		(exclude_from_sim no)
-		(at 157.48 218.44 0)
+		(at 215.9 228.6 0)
 		(effects
 			(font
 				(size 1.3 1.3)
@@ -3576,9 +3576,9 @@
 		)
 		(uuid "58fa8c4d-1f5e-5b8b-a316-abceb7ed40a9")
 	)
-	(text "bit 0  U1 pin  4  Q2  P2"
+	(text "bit 0  U1 pin  4  Q2  P6"
 		(exclude_from_sim no)
-		(at 157.48 221.49 0)
+		(at 215.9 231.65 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3587,9 +3587,9 @@
 		)
 		(uuid "5a76ff59-31c5-5eb4-b460-2420f40e0144")
 	)
-	(text "bit 1  U1 pin  5  Q4  P4 free"
+	(text "bit 1  U1 pin  5  Q4  P4 lock"
 		(exclude_from_sim no)
-		(at 157.48 224.03 0)
+		(at 215.9 234.19 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3598,9 +3598,9 @@
 		)
 		(uuid "fc93988f-3a2c-5937-b375-cc7941f63639")
 	)
-	(text "bit 2  U1 pin  6  Q6  P5"
+	(text "bit 2  U1 pin  6  Q6  P3"
 		(exclude_from_sim no)
-		(at 157.48 226.57 0)
+		(at 215.9 236.73 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3609,9 +3609,9 @@
 		)
 		(uuid "d7b6b4fa-c239-58c9-bba7-93ddca4b3a48")
 	)
-	(text "bit 3  U1 pin  7  Q8  P7"
+	(text "bit 3  U1 pin  7  Q8  P1"
 		(exclude_from_sim no)
-		(at 157.48 229.11 0)
+		(at 215.9 239.27 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3620,9 +3620,9 @@
 		)
 		(uuid "e4ccc68e-b4f3-5699-8602-4dab1e0b6b20")
 	)
-	(text "bit 4  U1 pin  9  Q7  P6"
+	(text "bit 4  U1 pin  9  Q7  P2"
 		(exclude_from_sim no)
-		(at 200.66 221.49 0)
+		(at 259.08 231.65 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3631,9 +3631,9 @@
 		)
 		(uuid "ab02442e-1979-5157-8ade-34a0f0741114")
 	)
-	(text "bit 5  U1 pin 10  Q5  P4 lock"
+	(text "bit 5  U1 pin 10  Q5  P4 free"
 		(exclude_from_sim no)
-		(at 200.66 224.03 0)
+		(at 259.08 234.19 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3642,9 +3642,9 @@
 		)
 		(uuid "9342de77-4d86-58ba-9437-e03fe517a7c4")
 	)
-	(text "bit 6  U1 pin 11  Q3  P3"
+	(text "bit 6  U1 pin 11  Q3  P5"
 		(exclude_from_sim no)
-		(at 200.66 226.57 0)
+		(at 259.08 236.73 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3653,9 +3653,9 @@
 		)
 		(uuid "90d2fee9-40ee-5326-9b9a-c9e09517a6e4")
 	)
-	(text "bit 7  U1 pin 12  Q1  P1"
+	(text "bit 7  U1 pin 12  Q1  P7"
 		(exclude_from_sim no)
-		(at 200.66 229.11 0)
+		(at 259.08 239.27 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3666,7 +3666,7 @@
 	)
 	(text "Lead rule: footprint pad 1 (square) takes the SHORT lead. LTE-302 short = cathode (datasheet)."
 		(exclude_from_sim no)
-		(at 157.48 233.68 0)
+		(at 215.9 243.84 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3675,9 +3675,9 @@
 		)
 		(uuid "7dc1404c-fb1f-55b0-9161-0b83c0bcfef9")
 	)
-	(text "LTR-301 short = emitter: TO BE CONFIRMED on a real part before etching or ordering."
+	(text "Check LTR-301 emitter orientation against the actual part before soldering."
 		(exclude_from_sim no)
-		(at 157.48 236.22 0)
+		(at 215.9 246.38 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3688,7 +3688,7 @@
 	)
 	(text "R1-R8 and R11-R18 are starting values; set them from a beam-current measurement in the printed coupon."
 		(exclude_from_sim no)
-		(at 157.48 238.76 0)
+		(at 215.9 248.92 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3699,7 +3699,7 @@
 	)
 	(text "R21-R28 (0R) are the single-sided board's jumpers: each carries a sense line over the 3.3 V rail."
 		(exclude_from_sim no)
-		(at 157.48 241.3 0)
+		(at 215.9 251.46 0)
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -3710,7 +3710,7 @@
 	)
 	(symbol
 		(lib_id "Interface_Expansion:PCF8574T")
-		(at 142.24 135.89 0)
+		(at 200.66 156.21 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -3721,7 +3721,7 @@
 		(dnp no)
 		(uuid "056f11e8-e5d7-5266-906f-5802691f2e7a")
 		(property "Reference" "U1"
-			(at 133.35 118.11 0)
+			(at 191.77 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3732,7 +3732,7 @@
 			)
 		)
 		(property "Value" "PCF8574DW"
-			(at 133.35 151.13 0)
+			(at 191.77 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3743,7 +3743,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
-			(at 142.24 135.89 0)
+			(at 200.66 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3754,7 +3754,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/pcf8574.pdf"
-			(at 142.24 135.89 0)
+			(at 200.66 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3765,7 +3765,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 135.89 0)
+			(at 200.66 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3776,7 +3776,7 @@
 			)
 		)
 		(property "MPN" "Texas Instruments PCF8574DW"
-			(at 142.24 135.89 0)
+			(at 200.66 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3786,8 +3786,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 142.24 135.89 0)
+		(property "DigiKey" "296-26294-5-ND"
+			(at 200.66 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3817,7 +3817,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 45.72 90)
+		(at 87.63 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3827,7 +3827,7 @@
 		(dnp no)
 		(uuid "a5a1a383-fab5-5ea8-9bd2-e3c5a51d4a37")
 		(property "Reference" "R2"
-			(at 26.67 43.18 90)
+			(at 85.09 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3837,7 +3837,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 43.18 90)
+			(at 90.17 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3847,7 +3847,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 45.72 0)
+			(at 87.63 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3858,7 +3858,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 45.72 0)
+			(at 87.63 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3869,7 +3869,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 45.72 0)
+			(at 87.63 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3880,7 +3880,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 45.72 0)
+			(at 87.63 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3891,7 +3891,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 45.72 0)
+			(at 87.63 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3907,7 +3907,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 43.18 0)
+		(at 81.28 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3917,7 +3917,7 @@
 		(dnp no)
 		(uuid "b126f8b7-6cc2-52a5-b249-762b6b9189ad")
 		(property "Reference" "#PWR001"
-			(at 22.86 44.45 0)
+			(at 81.28 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3928,7 +3928,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 39.12 0)
+			(at 81.28 59.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3938,7 +3938,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 43.18 0)
+			(at 81.28 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3949,7 +3949,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 43.18 0)
+			(at 81.28 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3960,7 +3960,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 43.18 0)
+			(at 81.28 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3971,7 +3971,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 43.18 0)
+			(at 81.28 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3982,7 +3982,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 43.18 0)
+			(at 81.28 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3997,7 +3997,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 45.72 180)
+		(at 100.33 66.04 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4007,7 +4007,7 @@
 		(dnp no)
 		(uuid "3dd588cf-f9db-5621-ab47-4c9dc4c8e207")
 		(property "Reference" "D2"
-			(at 41.91 40.64 0)
+			(at 100.33 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4017,7 +4017,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 49.53 0)
+			(at 100.33 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4027,7 +4027,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 45.72 0)
+			(at 100.33 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4038,7 +4038,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 45.72 0)
+			(at 100.33 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4049,7 +4049,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 45.72 0)
+			(at 100.33 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4060,7 +4060,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 45.72 0)
+			(at 100.33 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4071,7 +4071,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 45.72 0)
+			(at 100.33 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4087,7 +4087,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 48.26 0)
+		(at 109.22 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4097,7 +4097,7 @@
 		(dnp no)
 		(uuid "1ff9ef74-8b0a-59c7-8f83-ebe89174264d")
 		(property "Reference" "#PWR002"
-			(at 50.8 49.53 0)
+			(at 109.22 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4108,7 +4108,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 52.83 0)
+			(at 109.22 73.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4118,7 +4118,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 48.26 0)
+			(at 109.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4129,7 +4129,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 48.26 0)
+			(at 109.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4140,7 +4140,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 48.26 0)
+			(at 109.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4151,7 +4151,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 48.26 0)
+			(at 109.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4162,7 +4162,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 48.26 0)
+			(at 109.22 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4177,7 +4177,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 43.18 270)
+		(at 127.0 63.5 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4187,7 +4187,7 @@
 		(dnp no)
 		(uuid "f78f5a60-d4fd-5910-b99c-6f6e20dcab02")
 		(property "Reference" "Q2"
-			(at 64.77 38.1 90)
+			(at 123.19 58.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4197,7 +4197,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 50.8 90)
+			(at 127.0 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4207,7 +4207,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 43.18 0)
+			(at 127.0 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4218,7 +4218,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 43.18 0)
+			(at 127.0 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4229,7 +4229,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 43.18 0)
+			(at 127.0 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4240,7 +4240,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 43.18 0)
+			(at 127.0 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4251,7 +4251,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 43.18 0)
+			(at 127.0 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4267,7 +4267,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 48.26 0)
+		(at 118.11 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4277,7 +4277,7 @@
 		(dnp no)
 		(uuid "c2eb06da-7206-546b-b6ea-4cc59367892f")
 		(property "Reference" "#PWR003"
-			(at 59.69 49.53 0)
+			(at 118.11 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4288,7 +4288,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 52.83 0)
+			(at 118.11 73.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4298,7 +4298,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 48.26 0)
+			(at 118.11 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4309,7 +4309,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 48.26 0)
+			(at 118.11 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4320,7 +4320,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 48.26 0)
+			(at 118.11 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4331,7 +4331,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 48.26 0)
+			(at 118.11 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4342,7 +4342,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 48.26 0)
+			(at 118.11 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4357,7 +4357,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 38.1 0)
+		(at 138.43 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4367,7 +4367,7 @@
 		(dnp no)
 		(uuid "522328eb-c12f-537c-862b-206d2d97862e")
 		(property "Reference" "R12"
-			(at 82.55 36.83 0)
+			(at 140.97 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4378,7 +4378,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 39.37 0)
+			(at 140.97 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4389,7 +4389,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 38.1 0)
+			(at 138.43 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4400,7 +4400,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 38.1 0)
+			(at 138.43 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4411,7 +4411,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 38.1 0)
+			(at 138.43 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4422,7 +4422,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 38.1 0)
+			(at 138.43 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4432,8 +4432,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 38.1 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4449,7 +4449,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 33.02 0)
+		(at 138.43 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4459,7 +4459,7 @@
 		(dnp no)
 		(uuid "a3208d6f-2cdd-5ed4-9c2c-86dce257f568")
 		(property "Reference" "#PWR004"
-			(at 80.01 34.29 0)
+			(at 138.43 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4470,7 +4470,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 28.96 0)
+			(at 138.43 49.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4480,7 +4480,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 33.02 0)
+			(at 138.43 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4491,7 +4491,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 33.02 0)
+			(at 138.43 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4502,7 +4502,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 33.02 0)
+			(at 138.43 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4513,7 +4513,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 33.02 0)
+			(at 138.43 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4524,7 +4524,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 33.02 0)
+			(at 138.43 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4539,7 +4539,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 45.72 90)
+		(at 148.59 66.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4549,7 +4549,7 @@
 		(dnp no)
 		(uuid "3921a83a-4801-5cb3-b1e4-f03925a41e85")
 		(property "Reference" "R22"
-			(at 87.63 43.18 90)
+			(at 146.05 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4559,7 +4559,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 43.18 90)
+			(at 151.13 63.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4569,7 +4569,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 45.72 0)
+			(at 148.59 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4580,7 +4580,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 45.72 0)
+			(at 148.59 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4591,7 +4591,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 45.72 0)
+			(at 148.59 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4602,7 +4602,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 45.72 0)
+			(at 148.59 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4612,8 +4612,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 45.72 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4629,7 +4629,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 71.12 90)
+		(at 87.63 91.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4639,7 +4639,7 @@
 		(dnp no)
 		(uuid "dd0b26a3-8711-5523-b473-23e55e10f287")
 		(property "Reference" "R4"
-			(at 26.67 68.58 90)
+			(at 85.09 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4649,7 +4649,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 68.58 90)
+			(at 90.17 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4659,7 +4659,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 71.12 0)
+			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4670,7 +4670,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 71.12 0)
+			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4681,7 +4681,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 71.12 0)
+			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4692,7 +4692,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 71.12 0)
+			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4703,7 +4703,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 71.12 0)
+			(at 87.63 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4719,7 +4719,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 68.58 0)
+		(at 81.28 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4729,7 +4729,7 @@
 		(dnp no)
 		(uuid "61ca847c-2cab-535e-80f1-2ebd564fff47")
 		(property "Reference" "#PWR005"
-			(at 22.86 69.85 0)
+			(at 81.28 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4740,7 +4740,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 64.52 0)
+			(at 81.28 84.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4750,7 +4750,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 68.58 0)
+			(at 81.28 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4761,7 +4761,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 68.58 0)
+			(at 81.28 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4772,7 +4772,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 68.58 0)
+			(at 81.28 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4783,7 +4783,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 68.58 0)
+			(at 81.28 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4794,7 +4794,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 68.58 0)
+			(at 81.28 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4809,7 +4809,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 71.12 180)
+		(at 100.33 91.44 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4819,7 +4819,7 @@
 		(dnp no)
 		(uuid "3e4fbd04-77a9-5e30-957d-ca23257a3b72")
 		(property "Reference" "D4"
-			(at 41.91 66.04 0)
+			(at 100.33 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4829,7 +4829,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 74.93 0)
+			(at 100.33 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4839,7 +4839,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 71.12 0)
+			(at 100.33 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4850,7 +4850,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 71.12 0)
+			(at 100.33 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4861,7 +4861,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 71.12 0)
+			(at 100.33 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4872,7 +4872,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 71.12 0)
+			(at 100.33 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4883,7 +4883,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 71.12 0)
+			(at 100.33 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4899,7 +4899,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 73.66 0)
+		(at 109.22 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4909,7 +4909,7 @@
 		(dnp no)
 		(uuid "c501a379-303e-5dfe-a29d-ba4e7d8ea770")
 		(property "Reference" "#PWR006"
-			(at 50.8 74.93 0)
+			(at 109.22 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4920,7 +4920,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 78.23 0)
+			(at 109.22 98.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4930,7 +4930,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 73.66 0)
+			(at 109.22 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4941,7 +4941,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 73.66 0)
+			(at 109.22 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4952,7 +4952,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 73.66 0)
+			(at 109.22 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4963,7 +4963,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 73.66 0)
+			(at 109.22 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4974,7 +4974,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 73.66 0)
+			(at 109.22 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4989,7 +4989,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 68.58 270)
+		(at 127.0 88.9 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4999,7 +4999,7 @@
 		(dnp no)
 		(uuid "6cc824f7-c33e-5df7-a992-c60ae09aceb3")
 		(property "Reference" "Q4"
-			(at 64.77 63.5 90)
+			(at 123.19 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5009,7 +5009,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 76.2 90)
+			(at 127.0 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5019,7 +5019,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 68.58 0)
+			(at 127.0 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5030,7 +5030,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 68.58 0)
+			(at 127.0 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5041,7 +5041,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 68.58 0)
+			(at 127.0 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5052,7 +5052,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 68.58 0)
+			(at 127.0 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5063,7 +5063,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 68.58 0)
+			(at 127.0 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5079,7 +5079,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 73.66 0)
+		(at 118.11 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5089,7 +5089,7 @@
 		(dnp no)
 		(uuid "8e1b024d-f0b1-5cf1-9762-b30bb7d69de8")
 		(property "Reference" "#PWR007"
-			(at 59.69 74.93 0)
+			(at 118.11 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5100,7 +5100,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 78.23 0)
+			(at 118.11 98.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5110,7 +5110,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 73.66 0)
+			(at 118.11 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5121,7 +5121,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 73.66 0)
+			(at 118.11 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5132,7 +5132,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 73.66 0)
+			(at 118.11 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5143,7 +5143,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 73.66 0)
+			(at 118.11 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5154,7 +5154,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 73.66 0)
+			(at 118.11 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5169,7 +5169,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 63.5 0)
+		(at 138.43 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5179,7 +5179,7 @@
 		(dnp no)
 		(uuid "6ad02ac7-5b54-52b8-8e44-ac5fee66d2c8")
 		(property "Reference" "R14"
-			(at 82.55 62.23 0)
+			(at 140.97 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5190,7 +5190,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 64.77 0)
+			(at 140.97 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5201,7 +5201,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 63.5 0)
+			(at 138.43 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5212,7 +5212,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 63.5 0)
+			(at 138.43 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5223,7 +5223,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 63.5 0)
+			(at 138.43 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5234,7 +5234,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 63.5 0)
+			(at 138.43 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5244,8 +5244,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 63.5 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5261,7 +5261,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 58.42 0)
+		(at 138.43 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5271,7 +5271,7 @@
 		(dnp no)
 		(uuid "693fd4c2-6631-5510-b8e2-df48041cc4cc")
 		(property "Reference" "#PWR008"
-			(at 80.01 59.69 0)
+			(at 138.43 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5282,7 +5282,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 54.36 0)
+			(at 138.43 74.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5292,7 +5292,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 58.42 0)
+			(at 138.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5303,7 +5303,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 58.42 0)
+			(at 138.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5314,7 +5314,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 58.42 0)
+			(at 138.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5325,7 +5325,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 58.42 0)
+			(at 138.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5336,7 +5336,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 58.42 0)
+			(at 138.43 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5351,7 +5351,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 71.12 90)
+		(at 148.59 91.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5361,7 +5361,7 @@
 		(dnp no)
 		(uuid "446fdb1a-749c-566e-bc71-dd3a4ba3e9a5")
 		(property "Reference" "R24"
-			(at 87.63 68.58 90)
+			(at 146.05 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5371,7 +5371,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 68.58 90)
+			(at 151.13 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5381,7 +5381,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 71.12 0)
+			(at 148.59 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5392,7 +5392,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 71.12 0)
+			(at 148.59 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5403,7 +5403,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 71.12 0)
+			(at 148.59 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5414,7 +5414,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 71.12 0)
+			(at 148.59 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5424,8 +5424,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 71.12 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5441,7 +5441,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 96.52 90)
+		(at 87.63 116.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5451,7 +5451,7 @@
 		(dnp no)
 		(uuid "f4655e4f-2884-5b14-a0d7-60fa18026ab0")
 		(property "Reference" "R6"
-			(at 26.67 93.98 90)
+			(at 85.09 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5461,7 +5461,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 93.98 90)
+			(at 90.17 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5471,7 +5471,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 96.52 0)
+			(at 87.63 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5482,7 +5482,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 96.52 0)
+			(at 87.63 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5493,7 +5493,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 96.52 0)
+			(at 87.63 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5504,7 +5504,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 96.52 0)
+			(at 87.63 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5515,7 +5515,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 96.52 0)
+			(at 87.63 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5531,7 +5531,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 93.98 0)
+		(at 81.28 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5541,7 +5541,7 @@
 		(dnp no)
 		(uuid "6f32fd65-0eeb-5383-94bc-154cad54e471")
 		(property "Reference" "#PWR009"
-			(at 22.86 95.25 0)
+			(at 81.28 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5552,7 +5552,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 89.92 0)
+			(at 81.28 110.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5562,7 +5562,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 93.98 0)
+			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5573,7 +5573,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 93.98 0)
+			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5584,7 +5584,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 93.98 0)
+			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5595,7 +5595,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 93.98 0)
+			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5606,7 +5606,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 93.98 0)
+			(at 81.28 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5621,7 +5621,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 96.52 180)
+		(at 100.33 116.84 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5631,7 +5631,7 @@
 		(dnp no)
 		(uuid "b5861b47-d160-5c4e-b7c4-bbe1a231e889")
 		(property "Reference" "D6"
-			(at 41.91 91.44 0)
+			(at 100.33 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5641,7 +5641,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 100.33 0)
+			(at 100.33 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5651,7 +5651,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 96.52 0)
+			(at 100.33 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5662,7 +5662,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 96.52 0)
+			(at 100.33 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5673,7 +5673,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 96.52 0)
+			(at 100.33 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5684,7 +5684,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 96.52 0)
+			(at 100.33 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5695,7 +5695,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 96.52 0)
+			(at 100.33 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5711,7 +5711,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 99.06 0)
+		(at 109.22 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5721,7 +5721,7 @@
 		(dnp no)
 		(uuid "09249562-732d-5a16-8e0b-444ba2088432")
 		(property "Reference" "#PWR010"
-			(at 50.8 100.33 0)
+			(at 109.22 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5732,7 +5732,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 103.63 0)
+			(at 109.22 123.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5742,7 +5742,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 99.06 0)
+			(at 109.22 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5753,7 +5753,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 99.06 0)
+			(at 109.22 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5764,7 +5764,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 99.06 0)
+			(at 109.22 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5775,7 +5775,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 99.06 0)
+			(at 109.22 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5786,7 +5786,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 99.06 0)
+			(at 109.22 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5801,7 +5801,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 93.98 270)
+		(at 127.0 114.3 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5811,7 +5811,7 @@
 		(dnp no)
 		(uuid "73d15d07-e4ff-58d4-925f-a5e9c76e3346")
 		(property "Reference" "Q6"
-			(at 64.77 88.9 90)
+			(at 123.19 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5821,7 +5821,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 101.6 90)
+			(at 127.0 121.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5831,7 +5831,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 93.98 0)
+			(at 127.0 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5842,7 +5842,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 93.98 0)
+			(at 127.0 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5853,7 +5853,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 93.98 0)
+			(at 127.0 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5864,7 +5864,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 93.98 0)
+			(at 127.0 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5875,7 +5875,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 93.98 0)
+			(at 127.0 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5891,7 +5891,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 99.06 0)
+		(at 118.11 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5901,7 +5901,7 @@
 		(dnp no)
 		(uuid "2e261fd0-9d3e-54de-bdeb-4b53ce16ae7d")
 		(property "Reference" "#PWR011"
-			(at 59.69 100.33 0)
+			(at 118.11 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5912,7 +5912,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 103.63 0)
+			(at 118.11 123.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5922,7 +5922,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 99.06 0)
+			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5933,7 +5933,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 99.06 0)
+			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5944,7 +5944,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 99.06 0)
+			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5955,7 +5955,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 99.06 0)
+			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5966,7 +5966,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 99.06 0)
+			(at 118.11 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5981,7 +5981,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 88.9 0)
+		(at 138.43 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5991,7 +5991,7 @@
 		(dnp no)
 		(uuid "fb2760d2-6097-5fa2-b6df-558ac29f43cc")
 		(property "Reference" "R16"
-			(at 82.55 87.63 0)
+			(at 140.97 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6002,7 +6002,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 90.17 0)
+			(at 140.97 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6013,7 +6013,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 88.9 0)
+			(at 138.43 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6024,7 +6024,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 88.9 0)
+			(at 138.43 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6035,7 +6035,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 88.9 0)
+			(at 138.43 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6046,7 +6046,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 88.9 0)
+			(at 138.43 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6056,8 +6056,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 88.9 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6073,7 +6073,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 83.82 0)
+		(at 138.43 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6083,7 +6083,7 @@
 		(dnp no)
 		(uuid "c65d2471-66b7-51f7-aaae-a1e7c2bcb13c")
 		(property "Reference" "#PWR012"
-			(at 80.01 85.09 0)
+			(at 138.43 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6094,7 +6094,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 79.76 0)
+			(at 138.43 100.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6104,7 +6104,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 83.82 0)
+			(at 138.43 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6115,7 +6115,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 83.82 0)
+			(at 138.43 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6126,7 +6126,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 83.82 0)
+			(at 138.43 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6137,7 +6137,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 83.82 0)
+			(at 138.43 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6148,7 +6148,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 83.82 0)
+			(at 138.43 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6163,7 +6163,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 96.52 90)
+		(at 148.59 116.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6173,7 +6173,7 @@
 		(dnp no)
 		(uuid "535a1a53-b07a-5964-84fc-1ca08d9942c2")
 		(property "Reference" "R26"
-			(at 87.63 93.98 90)
+			(at 146.05 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6183,7 +6183,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 93.98 90)
+			(at 151.13 114.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6193,7 +6193,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 96.52 0)
+			(at 148.59 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6204,7 +6204,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 96.52 0)
+			(at 148.59 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6215,7 +6215,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 96.52 0)
+			(at 148.59 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6226,7 +6226,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 96.52 0)
+			(at 148.59 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6236,8 +6236,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 96.52 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6253,7 +6253,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 121.92 90)
+		(at 87.63 142.24 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6263,7 +6263,7 @@
 		(dnp no)
 		(uuid "4bc81275-469d-5c99-abcf-1fda0f73c13d")
 		(property "Reference" "R8"
-			(at 26.67 119.38 90)
+			(at 85.09 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6273,7 +6273,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 119.38 90)
+			(at 90.17 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6283,7 +6283,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 121.92 0)
+			(at 87.63 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6294,7 +6294,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 121.92 0)
+			(at 87.63 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6305,7 +6305,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 121.92 0)
+			(at 87.63 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6316,7 +6316,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 121.92 0)
+			(at 87.63 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6327,7 +6327,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 121.92 0)
+			(at 87.63 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6343,7 +6343,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 119.38 0)
+		(at 81.28 139.7 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6353,7 +6353,7 @@
 		(dnp no)
 		(uuid "37464438-29f3-5a5c-8488-3cc604bc8ccd")
 		(property "Reference" "#PWR013"
-			(at 22.86 120.65 0)
+			(at 81.28 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6364,7 +6364,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 115.32 0)
+			(at 81.28 135.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6374,7 +6374,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 119.38 0)
+			(at 81.28 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6385,7 +6385,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 119.38 0)
+			(at 81.28 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6396,7 +6396,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 119.38 0)
+			(at 81.28 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6407,7 +6407,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 119.38 0)
+			(at 81.28 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6418,7 +6418,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 119.38 0)
+			(at 81.28 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6433,7 +6433,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 121.92 180)
+		(at 100.33 142.24 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6443,7 +6443,7 @@
 		(dnp no)
 		(uuid "b8315f3f-3f31-58d9-a41b-438649e58a10")
 		(property "Reference" "D8"
-			(at 41.91 116.84 0)
+			(at 100.33 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6453,7 +6453,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 125.73 0)
+			(at 100.33 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6463,7 +6463,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 121.92 0)
+			(at 100.33 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6474,7 +6474,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 121.92 0)
+			(at 100.33 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6485,7 +6485,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 121.92 0)
+			(at 100.33 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6496,7 +6496,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 121.92 0)
+			(at 100.33 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6507,7 +6507,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 121.92 0)
+			(at 100.33 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6523,7 +6523,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 124.46 0)
+		(at 109.22 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6533,7 +6533,7 @@
 		(dnp no)
 		(uuid "f53fc2e8-fcf7-5fa1-b2ec-e9ee3d010977")
 		(property "Reference" "#PWR014"
-			(at 50.8 125.73 0)
+			(at 109.22 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6544,7 +6544,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 129.03 0)
+			(at 109.22 149.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6554,7 +6554,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 124.46 0)
+			(at 109.22 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6565,7 +6565,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 124.46 0)
+			(at 109.22 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6576,7 +6576,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 124.46 0)
+			(at 109.22 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6587,7 +6587,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 124.46 0)
+			(at 109.22 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6598,7 +6598,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 124.46 0)
+			(at 109.22 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6613,7 +6613,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 119.38 270)
+		(at 127.0 139.7 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6623,7 +6623,7 @@
 		(dnp no)
 		(uuid "c6c40127-3e7b-540e-b528-45213b5e6f17")
 		(property "Reference" "Q8"
-			(at 64.77 114.3 90)
+			(at 123.19 134.62 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6633,7 +6633,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 127 90)
+			(at 127.0 147.32 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6643,7 +6643,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 119.38 0)
+			(at 127.0 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6654,7 +6654,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 119.38 0)
+			(at 127.0 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6665,7 +6665,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 119.38 0)
+			(at 127.0 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6676,7 +6676,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 119.38 0)
+			(at 127.0 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6687,7 +6687,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 119.38 0)
+			(at 127.0 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6703,7 +6703,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 124.46 0)
+		(at 118.11 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6713,7 +6713,7 @@
 		(dnp no)
 		(uuid "8e9d0807-b97f-525e-9462-d4b12712bc30")
 		(property "Reference" "#PWR015"
-			(at 59.69 125.73 0)
+			(at 118.11 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6724,7 +6724,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 129.03 0)
+			(at 118.11 149.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6734,7 +6734,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 124.46 0)
+			(at 118.11 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6745,7 +6745,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 124.46 0)
+			(at 118.11 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6756,7 +6756,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 124.46 0)
+			(at 118.11 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6767,7 +6767,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 124.46 0)
+			(at 118.11 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6778,7 +6778,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 124.46 0)
+			(at 118.11 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6793,7 +6793,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 114.3 0)
+		(at 138.43 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6803,7 +6803,7 @@
 		(dnp no)
 		(uuid "0973e8f2-95b6-5a4c-bfb2-c9a35026b4d2")
 		(property "Reference" "R18"
-			(at 82.55 113.03 0)
+			(at 140.97 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6814,7 +6814,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 115.57 0)
+			(at 140.97 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6825,7 +6825,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 114.3 0)
+			(at 138.43 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6836,7 +6836,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 114.3 0)
+			(at 138.43 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6847,7 +6847,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 114.3 0)
+			(at 138.43 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6858,7 +6858,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 114.3 0)
+			(at 138.43 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6868,8 +6868,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 114.3 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6885,7 +6885,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 109.22 0)
+		(at 138.43 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6895,7 +6895,7 @@
 		(dnp no)
 		(uuid "a4badcda-4495-5971-92e4-f0bcc936f32a")
 		(property "Reference" "#PWR016"
-			(at 80.01 110.49 0)
+			(at 138.43 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6906,7 +6906,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 105.16 0)
+			(at 138.43 125.48 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6916,7 +6916,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 109.22 0)
+			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6927,7 +6927,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 109.22 0)
+			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6938,7 +6938,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 109.22 0)
+			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6949,7 +6949,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 109.22 0)
+			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6960,7 +6960,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 109.22 0)
+			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6975,7 +6975,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 121.92 90)
+		(at 148.59 142.24 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6985,7 +6985,7 @@
 		(dnp no)
 		(uuid "26e944b5-23a3-540c-821a-0de24a7efec3")
 		(property "Reference" "R28"
-			(at 87.63 119.38 90)
+			(at 146.05 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6995,7 +6995,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 119.38 90)
+			(at 151.13 139.7 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7005,7 +7005,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 121.92 0)
+			(at 148.59 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7016,7 +7016,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 121.92 0)
+			(at 148.59 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7027,7 +7027,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 121.92 0)
+			(at 148.59 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7038,7 +7038,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 121.92 0)
+			(at 148.59 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7048,8 +7048,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 121.92 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7065,7 +7065,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 147.32 90)
+		(at 87.63 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7075,7 +7075,7 @@
 		(dnp no)
 		(uuid "3bf6d910-1872-533f-b84f-fa0605ce51dd")
 		(property "Reference" "R7"
-			(at 26.67 144.78 90)
+			(at 85.09 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7085,7 +7085,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 144.78 90)
+			(at 90.17 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7095,7 +7095,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 147.32 0)
+			(at 87.63 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7106,7 +7106,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 147.32 0)
+			(at 87.63 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7117,7 +7117,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 147.32 0)
+			(at 87.63 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7128,7 +7128,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 147.32 0)
+			(at 87.63 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7139,7 +7139,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 147.32 0)
+			(at 87.63 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7155,7 +7155,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 144.78 0)
+		(at 81.28 165.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7165,7 +7165,7 @@
 		(dnp no)
 		(uuid "c3c7aeb2-3c45-5de3-98bd-e4711d63c2a0")
 		(property "Reference" "#PWR017"
-			(at 22.86 146.05 0)
+			(at 81.28 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7176,7 +7176,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 140.72 0)
+			(at 81.28 161.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7186,7 +7186,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 144.78 0)
+			(at 81.28 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7197,7 +7197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 144.78 0)
+			(at 81.28 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7208,7 +7208,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 144.78 0)
+			(at 81.28 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7219,7 +7219,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 144.78 0)
+			(at 81.28 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7230,7 +7230,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 144.78 0)
+			(at 81.28 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7245,7 +7245,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 147.32 180)
+		(at 100.33 167.64 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7255,7 +7255,7 @@
 		(dnp no)
 		(uuid "f6dfa4af-3c0b-5ae9-8b31-514f4ca0cdfb")
 		(property "Reference" "D7"
-			(at 41.91 142.24 0)
+			(at 100.33 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7265,7 +7265,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 151.13 0)
+			(at 100.33 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7275,7 +7275,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 147.32 0)
+			(at 100.33 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7286,7 +7286,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 147.32 0)
+			(at 100.33 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7297,7 +7297,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 147.32 0)
+			(at 100.33 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7308,7 +7308,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 147.32 0)
+			(at 100.33 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7319,7 +7319,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 147.32 0)
+			(at 100.33 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7335,7 +7335,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 149.86 0)
+		(at 109.22 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7345,7 +7345,7 @@
 		(dnp no)
 		(uuid "2f6515a7-3aa9-5ea0-842d-268653480b50")
 		(property "Reference" "#PWR018"
-			(at 50.8 151.13 0)
+			(at 109.22 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7356,7 +7356,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 154.43 0)
+			(at 109.22 174.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7366,7 +7366,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 149.86 0)
+			(at 109.22 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7377,7 +7377,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 149.86 0)
+			(at 109.22 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7388,7 +7388,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 149.86 0)
+			(at 109.22 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7399,7 +7399,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 149.86 0)
+			(at 109.22 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7410,7 +7410,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 149.86 0)
+			(at 109.22 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7425,7 +7425,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 144.78 270)
+		(at 127.0 165.1 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7435,7 +7435,7 @@
 		(dnp no)
 		(uuid "cdf97c84-0d9c-5fa9-87c0-ec0a5d37ef3b")
 		(property "Reference" "Q7"
-			(at 64.77 139.7 90)
+			(at 123.19 160.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7445,7 +7445,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 152.4 90)
+			(at 127.0 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7455,7 +7455,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 144.78 0)
+			(at 127.0 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7466,7 +7466,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 144.78 0)
+			(at 127.0 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7477,7 +7477,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 144.78 0)
+			(at 127.0 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7488,7 +7488,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 144.78 0)
+			(at 127.0 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7499,7 +7499,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 144.78 0)
+			(at 127.0 165.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7515,7 +7515,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 149.86 0)
+		(at 118.11 170.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7525,7 +7525,7 @@
 		(dnp no)
 		(uuid "1e7c1bd6-6556-5c4a-b30f-4052ca2efcd3")
 		(property "Reference" "#PWR019"
-			(at 59.69 151.13 0)
+			(at 118.11 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7536,7 +7536,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 154.43 0)
+			(at 118.11 174.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7546,7 +7546,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 149.86 0)
+			(at 118.11 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7557,7 +7557,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 149.86 0)
+			(at 118.11 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7568,7 +7568,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 149.86 0)
+			(at 118.11 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7579,7 +7579,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 149.86 0)
+			(at 118.11 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7590,7 +7590,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 149.86 0)
+			(at 118.11 170.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7605,7 +7605,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 139.7 0)
+		(at 138.43 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7615,7 +7615,7 @@
 		(dnp no)
 		(uuid "73d11ced-4551-5c3d-8a0d-61e5c84edd42")
 		(property "Reference" "R17"
-			(at 82.55 138.43 0)
+			(at 140.97 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7626,7 +7626,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 140.97 0)
+			(at 140.97 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7637,7 +7637,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 139.7 0)
+			(at 138.43 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7648,7 +7648,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 139.7 0)
+			(at 138.43 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7659,7 +7659,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 139.7 0)
+			(at 138.43 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7670,7 +7670,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 139.7 0)
+			(at 138.43 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7680,8 +7680,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 139.7 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7697,7 +7697,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 134.62 0)
+		(at 138.43 154.94 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7707,7 +7707,7 @@
 		(dnp no)
 		(uuid "a0bea43f-b336-56a1-9cf2-9b970b6686c2")
 		(property "Reference" "#PWR020"
-			(at 80.01 135.89 0)
+			(at 138.43 156.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7718,7 +7718,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 130.56 0)
+			(at 138.43 150.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7728,7 +7728,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 134.62 0)
+			(at 138.43 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7739,7 +7739,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 134.62 0)
+			(at 138.43 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7750,7 +7750,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 134.62 0)
+			(at 138.43 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7761,7 +7761,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 134.62 0)
+			(at 138.43 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7772,7 +7772,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 134.62 0)
+			(at 138.43 154.94 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7787,7 +7787,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 147.32 90)
+		(at 148.59 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7797,7 +7797,7 @@
 		(dnp no)
 		(uuid "a908e3b2-5067-5cf8-b72a-46aee9f63d41")
 		(property "Reference" "R27"
-			(at 87.63 144.78 90)
+			(at 146.05 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7807,7 +7807,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 144.78 90)
+			(at 151.13 165.1 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7817,7 +7817,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 147.32 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7828,7 +7828,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 147.32 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7839,7 +7839,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 147.32 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7850,7 +7850,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 147.32 0)
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7860,8 +7860,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 147.32 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7877,7 +7877,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 172.72 90)
+		(at 87.63 193.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7887,7 +7887,7 @@
 		(dnp no)
 		(uuid "326bcf6d-4ffe-5a03-a911-d85c1b29fe1f")
 		(property "Reference" "R5"
-			(at 26.67 170.18 90)
+			(at 85.09 190.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7897,7 +7897,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 170.18 90)
+			(at 90.17 190.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7907,7 +7907,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 172.72 0)
+			(at 87.63 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7918,7 +7918,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 172.72 0)
+			(at 87.63 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7929,7 +7929,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 172.72 0)
+			(at 87.63 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7940,7 +7940,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 172.72 0)
+			(at 87.63 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7951,7 +7951,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 172.72 0)
+			(at 87.63 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7967,7 +7967,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 170.18 0)
+		(at 81.28 190.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7977,7 +7977,7 @@
 		(dnp no)
 		(uuid "fecc5543-2db1-51d0-af85-1b3164d8890c")
 		(property "Reference" "#PWR021"
-			(at 22.86 171.45 0)
+			(at 81.28 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7988,7 +7988,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 166.12 0)
+			(at 81.28 186.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7998,7 +7998,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 170.18 0)
+			(at 81.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8009,7 +8009,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 170.18 0)
+			(at 81.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8020,7 +8020,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 170.18 0)
+			(at 81.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8031,7 +8031,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 170.18 0)
+			(at 81.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8042,7 +8042,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 170.18 0)
+			(at 81.28 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8057,7 +8057,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 172.72 180)
+		(at 100.33 193.04 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8067,7 +8067,7 @@
 		(dnp no)
 		(uuid "946f1e47-d678-5afd-8b77-3eedb78704ae")
 		(property "Reference" "D5"
-			(at 41.91 167.64 0)
+			(at 100.33 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8077,7 +8077,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 176.53 0)
+			(at 100.33 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8087,7 +8087,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 172.72 0)
+			(at 100.33 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8098,7 +8098,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 172.72 0)
+			(at 100.33 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8109,7 +8109,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 172.72 0)
+			(at 100.33 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8120,7 +8120,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 172.72 0)
+			(at 100.33 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8131,7 +8131,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 172.72 0)
+			(at 100.33 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8147,7 +8147,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 175.26 0)
+		(at 109.22 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8157,7 +8157,7 @@
 		(dnp no)
 		(uuid "45e8f339-172a-5127-a630-cd21dc708970")
 		(property "Reference" "#PWR022"
-			(at 50.8 176.53 0)
+			(at 109.22 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8168,7 +8168,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 179.83 0)
+			(at 109.22 200.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8178,7 +8178,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 175.26 0)
+			(at 109.22 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8189,7 +8189,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 175.26 0)
+			(at 109.22 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8200,7 +8200,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 175.26 0)
+			(at 109.22 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8211,7 +8211,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 175.26 0)
+			(at 109.22 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8222,7 +8222,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 175.26 0)
+			(at 109.22 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8237,7 +8237,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 170.18 270)
+		(at 127.0 190.5 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8247,7 +8247,7 @@
 		(dnp no)
 		(uuid "14467997-bf7d-5058-934c-bce90a8d8a62")
 		(property "Reference" "Q5"
-			(at 64.77 165.1 90)
+			(at 123.19 185.42 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8257,7 +8257,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 177.8 90)
+			(at 127.0 198.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8267,7 +8267,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 170.18 0)
+			(at 127.0 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8278,7 +8278,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 170.18 0)
+			(at 127.0 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8289,7 +8289,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 170.18 0)
+			(at 127.0 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8300,7 +8300,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 170.18 0)
+			(at 127.0 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8311,7 +8311,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 170.18 0)
+			(at 127.0 190.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8327,7 +8327,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 175.26 0)
+		(at 118.11 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8337,7 +8337,7 @@
 		(dnp no)
 		(uuid "aded6353-c17b-588b-af20-78f853383150")
 		(property "Reference" "#PWR023"
-			(at 59.69 176.53 0)
+			(at 118.11 196.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8348,7 +8348,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 179.83 0)
+			(at 118.11 200.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8358,7 +8358,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 175.26 0)
+			(at 118.11 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8369,7 +8369,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 175.26 0)
+			(at 118.11 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8380,7 +8380,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 175.26 0)
+			(at 118.11 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8391,7 +8391,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 175.26 0)
+			(at 118.11 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8402,7 +8402,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 175.26 0)
+			(at 118.11 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8417,7 +8417,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 165.1 0)
+		(at 138.43 185.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8427,7 +8427,7 @@
 		(dnp no)
 		(uuid "ecfbcd78-4cf1-59c9-91c6-9383b121773b")
 		(property "Reference" "R15"
-			(at 82.55 163.83 0)
+			(at 140.97 184.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8438,7 +8438,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 166.37 0)
+			(at 140.97 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8449,7 +8449,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 165.1 0)
+			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8460,7 +8460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 165.1 0)
+			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8471,7 +8471,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 165.1 0)
+			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8482,7 +8482,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 165.1 0)
+			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8492,8 +8492,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 165.1 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 185.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8509,7 +8509,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 160.02 0)
+		(at 138.43 180.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8519,7 +8519,7 @@
 		(dnp no)
 		(uuid "fde100f4-d1df-5ca9-a104-78790c7ff5fb")
 		(property "Reference" "#PWR024"
-			(at 80.01 161.29 0)
+			(at 138.43 181.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8530,7 +8530,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 155.96 0)
+			(at 138.43 176.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8540,7 +8540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 160.02 0)
+			(at 138.43 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8551,7 +8551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 160.02 0)
+			(at 138.43 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8562,7 +8562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 160.02 0)
+			(at 138.43 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8573,7 +8573,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 160.02 0)
+			(at 138.43 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8584,7 +8584,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 160.02 0)
+			(at 138.43 180.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8599,7 +8599,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 172.72 90)
+		(at 148.59 193.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8609,7 +8609,7 @@
 		(dnp no)
 		(uuid "1c916da4-ccf7-5440-adb0-63188bfefcfd")
 		(property "Reference" "R25"
-			(at 87.63 170.18 90)
+			(at 146.05 190.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8619,7 +8619,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 170.18 90)
+			(at 151.13 190.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8629,7 +8629,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 172.72 0)
+			(at 148.59 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8640,7 +8640,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 172.72 0)
+			(at 148.59 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8651,7 +8651,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 172.72 0)
+			(at 148.59 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8662,7 +8662,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 172.72 0)
+			(at 148.59 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8672,8 +8672,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 172.72 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8689,7 +8689,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 198.12 90)
+		(at 87.63 218.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8699,7 +8699,7 @@
 		(dnp no)
 		(uuid "ab42afef-2b55-5fd5-a95a-9225b99bc5ee")
 		(property "Reference" "R3"
-			(at 26.67 195.58 90)
+			(at 85.09 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8709,7 +8709,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 195.58 90)
+			(at 90.17 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8719,7 +8719,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 198.12 0)
+			(at 87.63 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8730,7 +8730,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 198.12 0)
+			(at 87.63 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8741,7 +8741,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 198.12 0)
+			(at 87.63 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8752,7 +8752,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 198.12 0)
+			(at 87.63 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8763,7 +8763,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 198.12 0)
+			(at 87.63 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8779,7 +8779,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 195.58 0)
+		(at 81.28 215.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8789,7 +8789,7 @@
 		(dnp no)
 		(uuid "76694d6c-79a0-5328-833a-91dfb719e6e2")
 		(property "Reference" "#PWR025"
-			(at 22.86 196.85 0)
+			(at 81.28 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8800,7 +8800,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 191.52 0)
+			(at 81.28 211.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8810,7 +8810,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 195.58 0)
+			(at 81.28 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8821,7 +8821,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 195.58 0)
+			(at 81.28 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8832,7 +8832,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 195.58 0)
+			(at 81.28 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8843,7 +8843,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 195.58 0)
+			(at 81.28 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8854,7 +8854,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 195.58 0)
+			(at 81.28 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8869,7 +8869,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 198.12 180)
+		(at 100.33 218.44 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8879,7 +8879,7 @@
 		(dnp no)
 		(uuid "147d0147-3246-5153-ae11-f6af6f280163")
 		(property "Reference" "D3"
-			(at 41.91 193.04 0)
+			(at 100.33 213.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8889,7 +8889,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 201.93 0)
+			(at 100.33 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8899,7 +8899,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 198.12 0)
+			(at 100.33 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8910,7 +8910,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 198.12 0)
+			(at 100.33 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8921,7 +8921,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 198.12 0)
+			(at 100.33 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8932,7 +8932,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 198.12 0)
+			(at 100.33 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8943,7 +8943,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 198.12 0)
+			(at 100.33 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8959,7 +8959,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 200.66 0)
+		(at 109.22 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8969,7 +8969,7 @@
 		(dnp no)
 		(uuid "acb65d2c-af74-5a47-864c-6a10b7b5a1fa")
 		(property "Reference" "#PWR026"
-			(at 50.8 201.93 0)
+			(at 109.22 222.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8980,7 +8980,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 205.23 0)
+			(at 109.22 225.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8990,7 +8990,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 200.66 0)
+			(at 109.22 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9001,7 +9001,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 200.66 0)
+			(at 109.22 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9012,7 +9012,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 200.66 0)
+			(at 109.22 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9023,7 +9023,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 200.66 0)
+			(at 109.22 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9034,7 +9034,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 200.66 0)
+			(at 109.22 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9049,7 +9049,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 195.58 270)
+		(at 127.0 215.9 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9059,7 +9059,7 @@
 		(dnp no)
 		(uuid "dd47e881-46f1-503c-a611-a4d39ecc2934")
 		(property "Reference" "Q3"
-			(at 64.77 190.5 90)
+			(at 123.19 210.82 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9069,7 +9069,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 203.2 90)
+			(at 127.0 223.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9079,7 +9079,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 195.58 0)
+			(at 127.0 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9090,7 +9090,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 195.58 0)
+			(at 127.0 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9101,7 +9101,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 195.58 0)
+			(at 127.0 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9112,7 +9112,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 195.58 0)
+			(at 127.0 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9123,7 +9123,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 195.58 0)
+			(at 127.0 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9139,7 +9139,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 200.66 0)
+		(at 118.11 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9149,7 +9149,7 @@
 		(dnp no)
 		(uuid "23cf1e21-7a25-5de7-bdfd-55a330094278")
 		(property "Reference" "#PWR027"
-			(at 59.69 201.93 0)
+			(at 118.11 222.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9160,7 +9160,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 205.23 0)
+			(at 118.11 225.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9170,7 +9170,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 200.66 0)
+			(at 118.11 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9181,7 +9181,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 200.66 0)
+			(at 118.11 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9192,7 +9192,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 200.66 0)
+			(at 118.11 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9203,7 +9203,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 200.66 0)
+			(at 118.11 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9214,7 +9214,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 200.66 0)
+			(at 118.11 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9229,7 +9229,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 190.5 0)
+		(at 138.43 210.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9239,7 +9239,7 @@
 		(dnp no)
 		(uuid "d8031e47-9d88-512a-84e4-f66244d771d3")
 		(property "Reference" "R13"
-			(at 82.55 189.23 0)
+			(at 140.97 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9250,7 +9250,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 191.77 0)
+			(at 140.97 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9261,7 +9261,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 190.5 0)
+			(at 138.43 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9272,7 +9272,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 190.5 0)
+			(at 138.43 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9283,7 +9283,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 190.5 0)
+			(at 138.43 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9294,7 +9294,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 190.5 0)
+			(at 138.43 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9304,8 +9304,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 190.5 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9321,7 +9321,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 185.42 0)
+		(at 138.43 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9331,7 +9331,7 @@
 		(dnp no)
 		(uuid "272e56fc-6b2f-5c58-a55b-705572aaf9b6")
 		(property "Reference" "#PWR028"
-			(at 80.01 186.69 0)
+			(at 138.43 207.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9342,7 +9342,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 181.36 0)
+			(at 138.43 201.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9352,7 +9352,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 185.42 0)
+			(at 138.43 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9363,7 +9363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 185.42 0)
+			(at 138.43 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9374,7 +9374,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 185.42 0)
+			(at 138.43 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9385,7 +9385,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 185.42 0)
+			(at 138.43 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9396,7 +9396,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 185.42 0)
+			(at 138.43 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9411,7 +9411,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 198.12 90)
+		(at 148.59 218.44 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9421,7 +9421,7 @@
 		(dnp no)
 		(uuid "c8b6e452-4e9d-5a3d-b28c-9506963bd11d")
 		(property "Reference" "R23"
-			(at 87.63 195.58 90)
+			(at 146.05 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9431,7 +9431,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 195.58 90)
+			(at 151.13 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9441,7 +9441,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 198.12 0)
+			(at 148.59 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9452,7 +9452,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 198.12 0)
+			(at 148.59 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9463,7 +9463,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 198.12 0)
+			(at 148.59 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9474,7 +9474,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 198.12 0)
+			(at 148.59 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9484,8 +9484,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 198.12 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9501,7 +9501,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 223.52 90)
+		(at 87.63 243.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9511,7 +9511,7 @@
 		(dnp no)
 		(uuid "f16ee74e-d724-5fd0-a563-bfb774c252e1")
 		(property "Reference" "R1"
-			(at 26.67 220.98 90)
+			(at 85.09 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9521,7 +9521,7 @@
 			)
 		)
 		(property "Value" "330R"
-			(at 31.75 220.98 90)
+			(at 90.17 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9531,7 +9531,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 29.21 223.52 0)
+			(at 87.63 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9542,7 +9542,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 29.21 223.52 0)
+			(at 87.63 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9553,7 +9553,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 29.21 223.52 0)
+			(at 87.63 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9564,7 +9564,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-07330RL"
-			(at 29.21 223.52 0)
+			(at 87.63 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9575,7 +9575,7 @@
 			)
 		)
 		(property "DigiKey" "311-330FRCT-ND"
-			(at 29.21 223.52 0)
+			(at 87.63 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9591,7 +9591,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 22.86 220.98 0)
+		(at 81.28 241.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9601,7 +9601,7 @@
 		(dnp no)
 		(uuid "8752e2bc-8621-532c-9a1b-202f234e8570")
 		(property "Reference" "#PWR029"
-			(at 22.86 222.25 0)
+			(at 81.28 242.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9612,7 +9612,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 22.86 216.92 0)
+			(at 81.28 237.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9622,7 +9622,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 22.86 220.98 0)
+			(at 81.28 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9633,7 +9633,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 220.98 0)
+			(at 81.28 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9644,7 +9644,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 220.98 0)
+			(at 81.28 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9655,7 +9655,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 22.86 220.98 0)
+			(at 81.28 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9666,7 +9666,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 22.86 220.98 0)
+			(at 81.28 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9681,7 +9681,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 41.91 223.52 180)
+		(at 100.33 243.84 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9691,7 +9691,7 @@
 		(dnp no)
 		(uuid "51f9fafa-94b8-5300-b5e8-a6aaddb02e83")
 		(property "Reference" "D1"
-			(at 41.91 218.44 0)
+			(at 100.33 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9701,7 +9701,7 @@
 			)
 		)
 		(property "Value" "LTE-302"
-			(at 41.91 227.33 0)
+			(at 100.33 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9711,7 +9711,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 41.91 223.52 0)
+			(at 100.33 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9722,7 +9722,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 223.52 0)
+			(at 100.33 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9733,7 +9733,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 41.91 223.52 0)
+			(at 100.33 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9744,7 +9744,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTE-302"
-			(at 41.91 223.52 0)
+			(at 100.33 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9755,7 +9755,7 @@
 			)
 		)
 		(property "DigiKey" "160-1063-ND"
-			(at 41.91 223.52 0)
+			(at 100.33 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9771,7 +9771,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 226.06 0)
+		(at 109.22 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9781,7 +9781,7 @@
 		(dnp no)
 		(uuid "55872c66-b6ad-5568-9252-edd82806284d")
 		(property "Reference" "#PWR030"
-			(at 50.8 227.33 0)
+			(at 109.22 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9792,7 +9792,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 230.63 0)
+			(at 109.22 250.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9802,7 +9802,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 226.06 0)
+			(at 109.22 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9813,7 +9813,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 226.06 0)
+			(at 109.22 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9824,7 +9824,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 50.8 226.06 0)
+			(at 109.22 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9835,7 +9835,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 50.8 226.06 0)
+			(at 109.22 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9846,7 +9846,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 50.8 226.06 0)
+			(at 109.22 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9861,7 +9861,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_Photo_NPN_EC")
-		(at 68.58 220.98 270)
+		(at 127.0 241.3 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9871,7 +9871,7 @@
 		(dnp no)
 		(uuid "37aec482-e1b6-5b43-bac9-c85eb3d4f6e9")
 		(property "Reference" "Q1"
-			(at 64.77 215.9 90)
+			(at 123.19 236.22 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9881,7 +9881,7 @@
 			)
 		)
 		(property "Value" "LTR-301"
-			(at 68.58 228.6 90)
+			(at 127.0 248.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9891,7 +9891,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Opto_SideLook_HandEtch"
-			(at 68.58 220.98 0)
+			(at 127.0 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9902,7 +9902,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 68.58 220.98 0)
+			(at 127.0 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9913,7 +9913,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 68.58 220.98 0)
+			(at 127.0 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9924,7 +9924,7 @@
 			)
 		)
 		(property "MPN" "Lite-On LTR-301"
-			(at 68.58 220.98 0)
+			(at 127.0 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9935,7 +9935,7 @@
 			)
 		)
 		(property "DigiKey" "160-1065-ND"
-			(at 68.58 220.98 0)
+			(at 127.0 241.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9951,7 +9951,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 226.06 0)
+		(at 118.11 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9961,7 +9961,7 @@
 		(dnp no)
 		(uuid "0de9424c-591e-5ea0-af7e-64014de054a0")
 		(property "Reference" "#PWR031"
-			(at 59.69 227.33 0)
+			(at 118.11 247.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9972,7 +9972,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 230.63 0)
+			(at 118.11 250.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9982,7 +9982,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 226.06 0)
+			(at 118.11 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9993,7 +9993,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 226.06 0)
+			(at 118.11 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10004,7 +10004,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 59.69 226.06 0)
+			(at 118.11 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10015,7 +10015,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 59.69 226.06 0)
+			(at 118.11 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10026,7 +10026,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 59.69 226.06 0)
+			(at 118.11 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10041,7 +10041,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 80.01 215.9 0)
+		(at 138.43 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10051,7 +10051,7 @@
 		(dnp no)
 		(uuid "83e2b4c8-d6ea-5494-ae9e-dd99fa3330cb")
 		(property "Reference" "R11"
-			(at 82.55 214.63 0)
+			(at 140.97 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10062,7 +10062,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 82.55 217.17 0)
+			(at 140.97 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10073,7 +10073,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 80.01 215.9 0)
+			(at 138.43 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10084,7 +10084,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 215.9 0)
+			(at 138.43 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10095,7 +10095,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 215.9 0)
+			(at 138.43 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10106,7 +10106,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-0747KL"
-			(at 80.01 215.9 0)
+			(at 138.43 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10116,8 +10116,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 80.01 215.9 0)
+		(property "DigiKey" "311-47.0KFRCT-ND"
+			(at 138.43 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10133,7 +10133,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 80.01 210.82 0)
+		(at 138.43 231.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10143,7 +10143,7 @@
 		(dnp no)
 		(uuid "6020c5e3-3e49-5bec-8ef9-f5ec673c3a27")
 		(property "Reference" "#PWR032"
-			(at 80.01 212.09 0)
+			(at 138.43 232.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10154,7 +10154,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 80.01 206.76 0)
+			(at 138.43 227.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10164,7 +10164,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 80.01 210.82 0)
+			(at 138.43 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10175,7 +10175,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 80.01 210.82 0)
+			(at 138.43 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10186,7 +10186,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 80.01 210.82 0)
+			(at 138.43 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10197,7 +10197,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 80.01 210.82 0)
+			(at 138.43 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10208,7 +10208,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 80.01 210.82 0)
+			(at 138.43 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10223,7 +10223,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 90.17 223.52 90)
+		(at 148.59 243.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10233,7 +10233,7 @@
 		(dnp no)
 		(uuid "b1c97ae9-8d5c-5fb6-8e7f-dc7a855de6de")
 		(property "Reference" "R21"
-			(at 87.63 220.98 90)
+			(at 146.05 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10243,7 +10243,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 92.71 220.98 90)
+			(at 151.13 241.3 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10253,7 +10253,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 90.17 223.52 0)
+			(at 148.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10264,7 +10264,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 90.17 223.52 0)
+			(at 148.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10275,7 +10275,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 90.17 223.52 0)
+			(at 148.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10286,7 +10286,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206JR-070RL"
-			(at 90.17 223.52 0)
+			(at 148.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10296,8 +10296,8 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
-			(at 90.17 223.52 0)
+		(property "DigiKey" "311-0.0ERCT-ND"
+			(at 148.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10313,7 +10313,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 142.24 118.11 0)
+		(at 200.66 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10323,7 +10323,7 @@
 		(dnp no)
 		(uuid "fc25dc0a-ef28-50fc-9424-b52b017fbaad")
 		(property "Reference" "#PWR033"
-			(at 142.24 119.38 0)
+			(at 200.66 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10334,7 +10334,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 142.24 114.05 0)
+			(at 200.66 134.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10344,7 +10344,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 118.11 0)
+			(at 200.66 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10355,7 +10355,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 118.11 0)
+			(at 200.66 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10366,7 +10366,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 118.11 0)
+			(at 200.66 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10377,7 +10377,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 142.24 118.11 0)
+			(at 200.66 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10388,7 +10388,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 142.24 118.11 0)
+			(at 200.66 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10403,7 +10403,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 142.24 151.13 0)
+		(at 200.66 171.45 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10413,7 +10413,7 @@
 		(dnp no)
 		(uuid "f43ca31a-cdf2-5585-8695-7ffa9123aba6")
 		(property "Reference" "#PWR034"
-			(at 142.24 152.4 0)
+			(at 200.66 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10424,7 +10424,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 142.24 155.7 0)
+			(at 200.66 176.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10434,7 +10434,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 151.13 0)
+			(at 200.66 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10445,7 +10445,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 151.13 0)
+			(at 200.66 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10456,7 +10456,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 151.13 0)
+			(at 200.66 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10467,7 +10467,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 142.24 151.13 0)
+			(at 200.66 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10478,7 +10478,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 142.24 151.13 0)
+			(at 200.66 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10493,7 +10493,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 147.32 0)
+		(at 218.44 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10503,7 +10503,7 @@
 		(dnp no)
 		(uuid "d80035a9-4ad1-586b-af57-26ee3bdc346f")
 		(property "Reference" "#PWR035"
-			(at 160.02 148.59 0)
+			(at 218.44 168.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10514,7 +10514,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 151.89 0)
+			(at 218.44 172.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10524,7 +10524,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 147.32 0)
+			(at 218.44 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10535,7 +10535,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 147.32 0)
+			(at 218.44 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10546,7 +10546,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 160.02 147.32 0)
+			(at 218.44 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10557,7 +10557,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 160.02 147.32 0)
+			(at 218.44 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10568,7 +10568,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 160.02 147.32 0)
+			(at 218.44 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10583,7 +10583,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
-		(at 200.66 125.73 0)
+		(at 259.08 146.05 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10593,7 +10593,7 @@
 		(dnp no)
 		(uuid "d44c5358-15cc-575e-b8d2-05836586bff9")
 		(property "Reference" "J1"
-			(at 204.47 125.73 0)
+			(at 262.89 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10604,7 +10604,7 @@
 			)
 		)
 		(property "Value" "53261-0471"
-			(at 204.47 128.27 0)
+			(at 262.89 148.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10615,7 +10615,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:PicoBlade4_HandEtch"
-			(at 200.66 125.73 0)
+			(at 259.08 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10626,7 +10626,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/0532610471"
-			(at 200.66 125.73 0)
+			(at 259.08 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10637,7 +10637,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 200.66 125.73 0)
+			(at 259.08 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10648,7 +10648,7 @@
 			)
 		)
 		(property "MPN" "Molex 0532610471"
-			(at 200.66 125.73 0)
+			(at 259.08 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10659,7 +10659,7 @@
 			)
 		)
 		(property "DigiKey" "WM7622CT-ND"
-			(at 200.66 125.73 0)
+			(at 259.08 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10678,7 +10678,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 165.1 118.11 0)
+		(at 223.52 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10688,7 +10688,7 @@
 		(dnp yes)
 		(uuid "f356625a-d141-5bb3-88f6-2cd476200cc8")
 		(property "Reference" "R32"
-			(at 167.64 116.84 0)
+			(at 226.06 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10699,7 +10699,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 167.64 119.38 0)
+			(at 226.06 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10710,7 +10710,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 165.1 118.11 0)
+			(at 223.52 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10721,7 +10721,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 118.11 0)
+			(at 223.52 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10732,7 +10732,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 165.1 118.11 0)
+			(at 223.52 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10743,7 +10743,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-074K7L"
-			(at 165.1 118.11 0)
+			(at 223.52 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10754,7 +10754,7 @@
 			)
 		)
 		(property "DigiKey" "311-4.70KFRCT-ND"
-			(at 165.1 118.11 0)
+			(at 223.52 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10770,7 +10770,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 165.1 113.03 0)
+		(at 223.52 133.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10780,7 +10780,7 @@
 		(dnp no)
 		(uuid "28b898e3-62fe-54e0-85b3-ac076e85a895")
 		(property "Reference" "#PWR036"
-			(at 165.1 114.3 0)
+			(at 223.52 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10791,7 +10791,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 165.1 108.97 0)
+			(at 223.52 129.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10801,7 +10801,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 165.1 113.03 0)
+			(at 223.52 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10812,7 +10812,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 113.03 0)
+			(at 223.52 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10823,7 +10823,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 165.1 113.03 0)
+			(at 223.52 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10834,7 +10834,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 165.1 113.03 0)
+			(at 223.52 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10845,7 +10845,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 165.1 113.03 0)
+			(at 223.52 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10860,7 +10860,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 175.26 118.11 0)
+		(at 233.68 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10870,7 +10870,7 @@
 		(dnp yes)
 		(uuid "85ac23e4-434a-5654-aff0-f7430e50dc8a")
 		(property "Reference" "R31"
-			(at 177.8 116.84 0)
+			(at 236.22 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10881,7 +10881,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 177.8 119.38 0)
+			(at 236.22 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10892,7 +10892,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:R1206_HandEtch"
-			(at 175.26 118.11 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10903,7 +10903,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 118.11 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10914,7 +10914,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175.26 118.11 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10925,7 +10925,7 @@
 			)
 		)
 		(property "MPN" "Yageo RC1206FR-074K7L"
-			(at 175.26 118.11 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10936,7 +10936,7 @@
 			)
 		)
 		(property "DigiKey" "311-4.70KFRCT-ND"
-			(at 175.26 118.11 0)
+			(at 233.68 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10952,7 +10952,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 175.26 113.03 0)
+		(at 233.68 133.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10962,7 +10962,7 @@
 		(dnp no)
 		(uuid "2a374d56-4e52-5bf6-9e0c-5acd098a141e")
 		(property "Reference" "#PWR037"
-			(at 175.26 114.3 0)
+			(at 233.68 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10973,7 +10973,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 175.26 108.97 0)
+			(at 233.68 129.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10983,7 +10983,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 113.03 0)
+			(at 233.68 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10994,7 +10994,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 113.03 0)
+			(at 233.68 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11005,7 +11005,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175.26 113.03 0)
+			(at 233.68 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11016,7 +11016,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 175.26 113.03 0)
+			(at 233.68 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11027,7 +11027,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 175.26 113.03 0)
+			(at 233.68 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11042,7 +11042,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 198.12 137.16 0)
+		(at 297.18 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11052,7 +11052,7 @@
 		(dnp no)
 		(uuid "030ec11c-cffd-553f-9e83-7ab5da6e45af")
 		(property "Reference" "#PWR038"
-			(at 198.12 138.43 0)
+			(at 297.18 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11063,7 +11063,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 198.12 141.73 0)
+			(at 297.18 162.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11073,7 +11073,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 198.12 137.16 0)
+			(at 297.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11084,7 +11084,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 137.16 0)
+			(at 297.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11095,7 +11095,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 198.12 137.16 0)
+			(at 297.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11106,7 +11106,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 198.12 137.16 0)
+			(at 297.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11117,7 +11117,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 198.12 137.16 0)
+			(at 297.18 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11132,7 +11132,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 213.36 107.95 0)
+		(at 271.78 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11142,7 +11142,7 @@
 		(dnp no)
 		(uuid "bc0dd1ef-fa8d-5d9c-99bc-265d6e9cb209")
 		(property "Reference" "#PWR039"
-			(at 213.36 109.22 0)
+			(at 271.78 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11153,7 +11153,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 213.36 112.52 0)
+			(at 271.78 132.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11163,7 +11163,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 213.36 107.95 0)
+			(at 271.78 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11174,7 +11174,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 213.36 107.95 0)
+			(at 271.78 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11185,7 +11185,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 213.36 107.95 0)
+			(at 271.78 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11196,7 +11196,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 213.36 107.95 0)
+			(at 271.78 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11207,7 +11207,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 213.36 107.95 0)
+			(at 271.78 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11222,7 +11222,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 203.2 105.41 0)
+		(at 261.62 125.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11232,7 +11232,7 @@
 		(dnp no)
 		(uuid "ac9f6da0-abc5-596d-9c56-2983cf713a8c")
 		(property "Reference" "#FLG040"
-			(at 203.2 102.87 0)
+			(at 261.62 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11243,7 +11243,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 203.2 101.6 0)
+			(at 261.62 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11254,7 +11254,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 203.2 105.41 0)
+			(at 261.62 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11265,7 +11265,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 105.41 0)
+			(at 261.62 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11276,7 +11276,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 105.41 0)
+			(at 261.62 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11287,7 +11287,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 203.2 105.41 0)
+			(at 261.62 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11298,7 +11298,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 203.2 105.41 0)
+			(at 261.62 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11313,7 +11313,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 198.12 140.97 0)
+		(at 252.73 161.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11323,7 +11323,7 @@
 		(dnp no)
 		(uuid "e2e8bd15-1273-5cb7-9480-8790c7839363")
 		(property "Reference" "#PWR041"
-			(at 198.12 142.24 0)
+			(at 252.73 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11334,7 +11334,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 198.12 136.91 0)
+			(at 252.73 157.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11344,7 +11344,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 198.12 140.97 0)
+			(at 252.73 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11355,7 +11355,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 140.97 0)
+			(at 252.73 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11366,7 +11366,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 198.12 140.97 0)
+			(at 252.73 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11377,7 +11377,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 198.12 140.97 0)
+			(at 252.73 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11388,7 +11388,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 198.12 140.97 0)
+			(at 252.73 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11403,7 +11403,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 205.74 140.97 0)
+		(at 264.16 161.29 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11413,7 +11413,7 @@
 		(dnp no)
 		(uuid "6c2e4c00-69e9-5eb8-bd54-c73e7423168c")
 		(property "Reference" "#FLG042"
-			(at 205.74 138.43 0)
+			(at 264.16 158.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11424,7 +11424,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 205.74 137.16 0)
+			(at 264.16 157.48 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11435,7 +11435,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 140.97 0)
+			(at 264.16 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11446,7 +11446,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 140.97 0)
+			(at 264.16 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11457,7 +11457,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 205.74 140.97 0)
+			(at 264.16 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11468,7 +11468,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 205.74 140.97 0)
+			(at 264.16 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11479,7 +11479,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 205.74 140.97 0)
+			(at 264.16 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11494,7 +11494,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 215.9 147.32 0)
+		(at 274.32 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11504,7 +11504,7 @@
 		(dnp no)
 		(uuid "8a52dfb0-65f8-50b4-9eb0-011b9bbd2cad")
 		(property "Reference" "C1"
-			(at 218.44 146.05 0)
+			(at 276.86 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11515,7 +11515,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 218.44 148.59 0)
+			(at 276.86 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11526,7 +11526,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:C1206_HandEtch"
-			(at 215.9 147.32 0)
+			(at 274.32 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11537,7 +11537,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 147.32 0)
+			(at 274.32 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11548,7 +11548,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 147.32 0)
+			(at 274.32 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11559,7 +11559,7 @@
 			)
 		)
 		(property "MPN" "Murata GRM31CR71E106KA12L"
-			(at 215.9 147.32 0)
+			(at 274.32 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11570,7 +11570,7 @@
 			)
 		)
 		(property "DigiKey" "490-6518-1-ND"
-			(at 215.9 147.32 0)
+			(at 274.32 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11586,7 +11586,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 215.9 153.67 0)
+		(at 274.32 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11596,7 +11596,7 @@
 		(dnp no)
 		(uuid "9489a219-78e8-5acb-a69d-7b54b8d5da3c")
 		(property "Reference" "#PWR043"
-			(at 215.9 154.94 0)
+			(at 274.32 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11607,7 +11607,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 215.9 158.24 0)
+			(at 274.32 178.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11617,7 +11617,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.9 153.67 0)
+			(at 274.32 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11628,7 +11628,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.9 153.67 0)
+			(at 274.32 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11639,7 +11639,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.9 153.67 0)
+			(at 274.32 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11650,7 +11650,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 215.9 153.67 0)
+			(at 274.32 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11661,7 +11661,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 215.9 153.67 0)
+			(at 274.32 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11676,7 +11676,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 228.6 147.32 0)
+		(at 287.02 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11686,7 +11686,7 @@
 		(dnp no)
 		(uuid "6d29fd66-0ded-5704-a441-112f7591ddc7")
 		(property "Reference" "C2"
-			(at 231.14 146.05 0)
+			(at 289.56 166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11697,7 +11697,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 231.14 148.59 0)
+			(at 289.56 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11708,7 +11708,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:C1206_HandEtch"
-			(at 228.6 147.32 0)
+			(at 287.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11719,7 +11719,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 147.32 0)
+			(at 287.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11730,7 +11730,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 147.32 0)
+			(at 287.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11741,7 +11741,7 @@
 			)
 		)
 		(property "MPN" "Yageo AC1206KRX7R9BB104"
-			(at 228.6 147.32 0)
+			(at 287.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11752,7 +11752,7 @@
 			)
 		)
 		(property "DigiKey" "311-3232-1-ND"
-			(at 228.6 147.32 0)
+			(at 287.02 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11768,7 +11768,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 228.6 153.67 0)
+		(at 287.02 173.99 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11778,7 +11778,7 @@
 		(dnp no)
 		(uuid "b5fd2f97-2757-5199-a74d-6136c515a660")
 		(property "Reference" "#PWR044"
-			(at 228.6 154.94 0)
+			(at 287.02 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11789,7 +11789,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 158.24 0)
+			(at 287.02 178.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11799,7 +11799,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 153.67 0)
+			(at 287.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11810,7 +11810,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 153.67 0)
+			(at 287.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11821,7 +11821,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 228.6 153.67 0)
+			(at 287.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11832,7 +11832,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 228.6 153.67 0)
+			(at 287.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11843,7 +11843,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 228.6 153.67 0)
+			(at 287.02 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11858,7 +11858,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 193.04 198.12 0)
+		(at 236.22 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11868,7 +11868,7 @@
 		(dnp no)
 		(uuid "90fb968a-1ac2-5be6-bc48-4d970cb4073f")
 		(property "Reference" "H1"
-			(at 193.04 194.31 0)
+			(at 236.22 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11878,7 +11878,7 @@
 			)
 		)
 		(property "Value" "#6-19 / 4.5mm"
-			(at 193.04 201.93 0)
+			(at 236.22 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11888,7 +11888,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Mount_No6_4.5mm"
-			(at 193.04 198.12 0)
+			(at 236.22 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11899,7 +11899,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 198.12 0)
+			(at 236.22 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11910,7 +11910,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 198.12 0)
+			(at 236.22 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11921,7 +11921,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 193.04 198.12 0)
+			(at 236.22 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11932,7 +11932,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 193.04 198.12 0)
+			(at 236.22 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11946,7 +11946,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 203.2 198.12 0)
+		(at 256.54 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11956,7 +11956,7 @@
 		(dnp no)
 		(uuid "e895b12a-123f-585d-a9c9-821f31356ecc")
 		(property "Reference" "H2"
-			(at 203.2 194.31 0)
+			(at 256.54 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11966,7 +11966,7 @@
 			)
 		)
 		(property "Value" "#6-19 / 4.5mm"
-			(at 203.2 201.93 0)
+			(at 256.54 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11976,7 +11976,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Mount_No6_4.5mm"
-			(at 203.2 198.12 0)
+			(at 256.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11987,7 +11987,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 203.2 198.12 0)
+			(at 256.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11998,7 +11998,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 203.2 198.12 0)
+			(at 256.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12009,7 +12009,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 203.2 198.12 0)
+			(at 256.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12020,7 +12020,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 203.2 198.12 0)
+			(at 256.54 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12034,7 +12034,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 213.36 198.12 0)
+		(at 276.86 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12044,7 +12044,7 @@
 		(dnp no)
 		(uuid "622033a7-4254-547c-8daa-dcebc8c95c9e")
 		(property "Reference" "H3"
-			(at 213.36 194.31 0)
+			(at 276.86 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12054,7 +12054,7 @@
 			)
 		)
 		(property "Value" "#6-19 / 4.5mm"
-			(at 213.36 201.93 0)
+			(at 276.86 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12064,7 +12064,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Mount_No6_4.5mm"
-			(at 213.36 198.12 0)
+			(at 276.86 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12075,7 +12075,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 213.36 198.12 0)
+			(at 276.86 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12086,7 +12086,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 213.36 198.12 0)
+			(at 276.86 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12097,7 +12097,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 213.36 198.12 0)
+			(at 276.86 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12108,7 +12108,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 213.36 198.12 0)
+			(at 276.86 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12122,7 +12122,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 223.52 198.12 0)
+		(at 297.18 208.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12132,7 +12132,7 @@
 		(dnp no)
 		(uuid "78a59aca-cbbb-5fcf-904d-f8ab6bb4d358")
 		(property "Reference" "H4"
-			(at 223.52 194.31 0)
+			(at 297.18 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12142,7 +12142,7 @@
 			)
 		)
 		(property "Value" "#6-19 / 4.5mm"
-			(at 223.52 201.93 0)
+			(at 297.18 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12152,7 +12152,7 @@
 			)
 		)
 		(property "Footprint" "SwitchSenseD:Mount_No6_4.5mm"
-			(at 223.52 198.12 0)
+			(at 297.18 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12163,7 +12163,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 198.12 0)
+			(at 297.18 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12174,7 +12174,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 198.12 0)
+			(at 297.18 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12185,7 +12185,7 @@
 			)
 		)
 		(property "MPN" ""
-			(at 223.52 198.12 0)
+			(at 297.18 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12196,7 +12196,7 @@
 			)
 		)
 		(property "DigiKey" ""
-			(at 223.52 198.12 0)
+			(at 297.18 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

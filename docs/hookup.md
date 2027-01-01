@@ -108,6 +108,7 @@ The supply on the Pod powers both the Pod and the display. It takes line voltage
 - Label both ends of every wire with its Pod pin and tester connection point.
 - Keep wires away from tubes, power resistors and moving switch parts. Fix them so they cannot pull on the solder lugs.
 - Keep the two filament leads together. Keep the line-voltage wires away from everything else.
+- Keep all J1 and J2 wiring inside the tester. Route only the insulated display and SwitchSense cables through a smooth, bushed opening with strain relief. Keep them separate from mains and plate wiring. Check that closing the case cannot pinch them or pull on P2, P3 or P4.
 - With the harness disconnected at both ends, check each wire for continuity and check for shorts between wires.
 - Remove any jumpers you added during bench testing.
 

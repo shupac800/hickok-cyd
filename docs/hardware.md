@@ -14,7 +14,7 @@ Two terms appear throughout:
 | Board | KiCad files | Size | Status |
 | --- | --- | --- | --- |
 | Pod, Rev B | [`rev-b/`](../hardware/rev-b/), [schematic PDF](../hardware/rev-b/Hickok-Pod-RevB.pdf) | 109 x 156 mm, 2 layers | **Never built.** Passes KiCad's electrical and layout checks |
-| SwitchSense | [`switch-sense/`](../hardware/switch-sense/), [schematic PDF](../hardware/switch-sense/SwitchSense-D-HandEtch.pdf) | 181 x 30 mm, 1 layer | Built and working. See the [SwitchSense guide](switchsense.md) |
+| SwitchSense | [`switch-sense/`](../hardware/switch-sense/), [schematic PDF](../hardware/switch-sense/SwitchSense-D-HandEtch.pdf) | 181 x 30 mm, 1 copper layer | Original hand-etched board working. The [revised drill files](switchsense.md#3-make-the-sensor-board) are unbuilt |
 
 **Expect to debug the Pod.** The author's working unit is an earlier prototype made of separate boards with hand-wired changes. Rev B uses the same connection points in the tester and calculates Gm the same way, but these parts of it are new and have not been tried:
 
@@ -83,7 +83,7 @@ These ranges are calculated from the schematic values. Bias is wired as a positi
 
 **Line voltage.** A small current transformer (T1, a ZMPT101K) with four 15 kohm resistors in series with its primary senses the line voltage. J1 pins 1 and 2 carry line voltage to it. **You need this signal for Gm.** If the line reading is missing or bad, the firmware will not show a Gm value.
 
-T1 is all that separates line voltage from the Pod at this point, so buy it from an electronics distributor. Parts from unnamed sellers may not meet the datasheet.
+T1 is all that separates line voltage from the Pod at this point. [LCSC C3034722](https://www.lcsc.com/product-detail/Current-Transformers_ZHE-MING-LANG-XI-ZMPT101K_C3034722.html) lists a ZMPT101K with a 2 mA primary and 2 mA secondary. Treat it as a sourcing lead. Verify winding pairs, the 10 x 12.7 mm pin pattern and insulation ratings against the actual manufacturer's drawing before ordering. A withstand test voltage alone cannot establish a working voltage.
 
 ## 4. Power
 
@@ -112,6 +112,8 @@ J2 feeds line voltage through a 500 mA fuse to an IRM-10-5, an isolated module o
 
 The display pin numbers come from the [display's schematic](https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf). Confirm them with a meter before connecting anything. The plugs for P2, P3 and P4 are the same size and nothing stops you from swapping them, so label each one.
 
+The [harness table](../hardware/rev-b/RevB-harness.csv) calls for a Molex 51021-0800 at J10 and two 51021-0400 housings at P2 and P3. P4 takes a separate [reversed cable](switchsense.md#4-cable).
+
 Leave the display's microSD slot empty. It shares the same SPI pins.
 
 ### Insulate the display
@@ -123,6 +125,10 @@ The display side of the Pod is separated from the tester's high voltage by the i
 - Use an insulating bezel and back cover. Do not use a metal case connected to the display's ground.
 - Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.
 - Treat a metal screw in H2 as connected to display ground, and keep it out of reach.
+
+**PS1 remains an open design issue.** The enclosure is a precaution. The display glass and the complete assembly have no verified protective insulation rating. Keep the system off the tester until a qualified person has assessed the barrier and all accessible surfaces.
+
+For the next board revision, specify reinforced isolation at the actual worst-case working voltage. Start with a design target of at least 300 V RMS continuous and 8 mm creepage. Check fault and surge voltages, clearance, operating environment and applicable equipment requirements separately. Verify the 5 V supply under load, startup, temperature rise and pinout. Redraw the footprint and adjust the board rules to match the qualified part. No drop-in substitute has been verified. See [TI's guide to isolation ratings and spacing](https://www.ti.com/lit/an/sdaa268/sdaa268.pdf).
 
 ## 5. Before you build the Pod
 

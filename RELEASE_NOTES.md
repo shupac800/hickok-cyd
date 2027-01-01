@@ -1,5 +1,16 @@
 # Release notes
 
+## v0.2.1, January 1, 2027
+
+**Experimental. The Rev B Pod is unbuilt.** PS1 still has no specified continuous working voltage. Review [display insulation](docs/hardware.md#insulate-the-display) before ordering. This release does not qualify the board for use on a live tester.
+
+- SwitchSense now exports four 4.5 mm non-plated mounting holes. Its schematic and PDF match the installed button order. The electrical connections are unchanged. The revised artwork has not been fabricated.
+- The SwitchSense BOM and KiCad fields now identify the missing DigiKey parts. The guides cover harness routing, ordering, calibration limits and the checks still needed on hardware.
+- The Rev B power checker exports its own netlist. GitHub Actions checks the firmware host tests, Wi-Fi receiver, publication inventory and HTML copies.
+- The firmware version is 0.2.1. Both Rev B builds compiled with ESP-IDF 6.0.2. Neither has been flashed or run on a display. See [validation](docs/validation.md) for test coverage.
+
+**Do not build from v0.1.x.** The first two releases have insufficient clearance around metal mounting hardware. Rev A was withdrawn because its drawings differ from the modified prototype. The older entries below describe those releases at the time of publication.
+
 ## v0.2.0, January 1, 2027
 
 A touchscreen readout for the Hickok 539A tube tester. This is an experimental release for people willing to debug a new board. **The main board, Rev B, has never been built.**
@@ -33,7 +44,7 @@ Gerbers and compiled firmware are not included. See [what has been tested](docs/
 
 ## v0.1.2, January 1, 2027
 
-A touchscreen readout for the Hickok 539A tube tester. This is still an experimental release. **Use these board files instead of the ones in v0.1.0 and v0.1.1**, where some mounting holes are too close to high voltage for metal screws.
+Historical release. This revision increased mounting-hole clearance after v0.1.0 and v0.1.1. **Rev A has since been withdrawn.**
 
 ### Changes since v0.1.1
 

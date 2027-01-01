@@ -8,11 +8,17 @@ The repository holds the KiCad schematics and board layouts, bills of materials,
 
 > **High voltage.** The 539A puts line voltage and several hundred volts DC on exposed terminals, and capacitors stay charged after you unplug it. Connecting this project means soldering inside that chassis. Do not attempt it unless you already work safely on tube equipment. Nothing here has been safety certified.
 
+> **Do not build from v0.1.x.** The first two releases have inadequate clearance for metal mounting hardware. The Rev A files in all three releases differ from the working prototype. The [current release](https://github.com/shupac800/hickok-cyd/releases/tag/v0.2.1) is experimental.
+
 ## Project status
 
 **This is a design for people willing to debug a new board.** The prototype proved the idea, the connection points and the Gm measurement. It is a set of separate boards with hand-wired changes, so its files are not included.
 
 The main board here, called the **Pod, Rev B**, puts that circuitry on one board. It also adds automatic range switching and its own power supply, and uses a different plate-current resistor. It passes KiCad's checks, but expect to find mistakes. The SwitchSense board and its printed housing are built and working.
+
+**Planning a first build?** Allow roughly USD 150–300 and 30–60 hours for one hand-assembled system. That assumes USD 20–40 for the display, 30–60 for boards and printing, and 100–200 for parts, wiring and covers. These are planning allowances. Nobody has priced and timed a complete Rev B build. Allow extra for shipping, tools, calibration equipment and debugging.
+
+**Before ordering**, read [how to insulate the display](docs/hardware.md#insulate-the-display). The converter in the isolation barrier has no specified continuous working voltage. You must supply your own insulating enclosure and mounts.
 
 ## How it works
 
@@ -85,6 +91,14 @@ These readings were taken with the prototype, not with a Rev B Pod. The tester's
 | [Contributing](CONTRIBUTING.md) | Reporting problems and proposing changes |
 
 Each guide also has an HTML copy for reading offline.
+
+## Questions and support
+
+**Can I buy a kit?** This repository supplies design files. Builders arrange fabrication, assembly and enclosures.
+
+**Will it work on a 539B or 539C?** Only the 539A is supported. See [adapting to another tester](CONTRIBUTING.md#adapting-this-to-another-tester).
+
+**Where can I ask questions?** Use [Discussions](https://github.com/shupac800/hickok-cyd/discussions) for questions and build photos, and [Issues](https://github.com/shupac800/hickok-cyd/issues) for reproducible problems. One person maintains the project in spare time and cannot promise a response time or supervise live high-voltage work. For hazards or vulnerabilities, see [safety and security reports](SECURITY.md).
 
 ## License
 

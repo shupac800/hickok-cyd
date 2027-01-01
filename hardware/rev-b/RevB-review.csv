@@ -1,5 +1,6 @@
 Topic,How it is designed,What to check on the first board
 Overall status,"Schematic, layout and BOM are complete. Never built",Everything. Expect to find mistakes
+Display isolation,"PS1 F0505S-1WR3 lacks a continuous working voltage rating. Enclose all accessible metal.","Before tester use assess touch protection. Next revision needs a qualified reinforced converter, revised footprint and clearance rules. See docs/hardware.md."
 Tester connections,See RevB-harness.csv,Confirm each connection point on your tester with the power off
 Plate current,AMC3301 across two 1 ohm resistors in parallel (0.5 ohm). 2.73333 mV per mA at the ADC,"Polarity, peak current range, and accuracy. Plate-cap tubes may bypass this path"
 Bias ranges,High: about -1.80 to 61.06 V. Low: -1.80 to 10.77 V,Calibrate each range. Check that a reading settles within 20 ms of a range change

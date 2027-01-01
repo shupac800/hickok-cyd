@@ -1,13 +1,12 @@
 '''Verify the Rev B power routes using the KiCad XML. No source or load simulation.
 
-First export the netlist, from the hardware/rev-b folder:
-    mkdir qa
-    kicad-cli sch export netlist --format kicadxml -o qa/netlist.xml Hickok-Pod-RevB.kicad_sch
-Then run: python tools/check_power.py
+Run python hardware/rev-b/tools/check_power.py with kicad-cli on PATH.
+Always export a fresh netlist so the report reflects the saved schematic.
 '''
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import csv
+import subprocess
 
 root = Path(__file__).resolve().parents[1]
 qa = root / 'qa'
@@ -18,7 +17,10 @@ def pins(path):
     return {p.get('ref') + '.' + p.get('pin'): n.get('name')
             for n in tree.findall('./nets/net') for p in n.findall('node')}
 
-p = pins(qa / 'netlist.xml')
+netlist = qa / 'netlist.xml'
+subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                '-o', netlist, root / 'Hickok-Pod-RevB.kicad_sch'], check=True)
+p = pins(netlist)
 mw, pod, uart, switched = (p[k] for k in ('PS2.4','TP1.1','J10.2','U13.1'))
 assert (mw, pod, uart, switched) == ('/MW_5V','HOST_5V','/CYD_5V','/CAL_SW')
 for name, group in [(mw, 'PS2.4 J4.1 J5.1'), (uart, 'J5.2 J10.2 U13.4 R8.1 R9.1'),

@@ -35,6 +35,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <h2 id="calibrating-the-inputs-and-how-gm-is-calculated">Calibrating the inputs, and how Gm is calculated</h2>
 <p>Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. <strong>Line Adj and Gm show <code>Not calibrated</code> until you calibrate them.</strong> Gm needs both the grid signal and plate current calibrated.</p>
 <p>Use a true-RMS meter that you trust. Do not calibrate against the tester's own meters.</p>
+<p>The 539A assumes a nominal 115–120 V supply. In a 220–240 V region the tester needs a suitable step-down supply. Rev B's 80–130 V calibration limits apply to the adjusted primary voltage. A step-down transformer alone does not guarantee isolation. Without a suitable enclosed, fused and isolated setup, skip Line Adj calibration and leave Gm unavailable.</p>
 <h2 id="1-before-you-start">1. Before you start</h2>
 <ul>
 <li>Do all calibration except Line Adj on the bench, with the tester disconnected.</li>

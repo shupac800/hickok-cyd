@@ -89,6 +89,22 @@
       }
     },
     "erc_before": 0,
-    "erc_after": 0
+    "erc_after": 0,
+    "published_layout": {
+      "version": "0.2.1",
+      "erc": 0,
+      "violations": {
+        "count": 26,
+        "types": {"isolated_copper": 26}
+      },
+      "unconnected_items": 0,
+      "schematic_parity": {"count": 0, "types": {}},
+      "net_pin_partitions_equal_to_v0_2_0": true,
+      "drills": [
+        {"diameter_mm": 0.9, "count": 32, "plated": true},
+        {"diameter_mm": 4.5, "count": 4, "plated": false}
+      ],
+      "fabricated": false
+    }
   }
 }

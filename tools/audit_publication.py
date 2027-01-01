@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args])
 files=git('ls-files','-z').decode().strip('\0').split('\0')
 allowed_top={'.gitattributes','.gitignore','.github','README.md','README.html','CONTRIBUTING.md','CONTRIBUTING.html','LICENSE','LICENSES','RELEASE_NOTES.md','RELEASE_NOTES.html','requirements-tools.txt','docs','firmware','hardware','third_party','tools'}
+allowed_top.update({'SECURITY.md','SECURITY.html'})
 forbidden={'.bin','.elf','.zip','.7z','.log','.map','.kicad_prl','.lck','.pem','.key','.3mf','.step','.stp'}
 patterns={
  'private_key':rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',

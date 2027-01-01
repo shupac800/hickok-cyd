@@ -23,6 +23,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li><a href="#results-so-far">Results so far</a></li>
 <li><a href="#known-problems">Known problems</a></li>
 <li><a href="#documentation">Documentation</a></li>
+<li><a href="#questions-and-support">Questions and support</a></li>
 <li><a href="#license">License</a></li>
 </ul>
 </div>
@@ -32,10 +33,13 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <p>The repository holds the KiCad schematics and board layouts, bills of materials, ESP32 firmware, and 3D-printable parts. It is a one-person project with no connection to the Hickok company. A prototype runs in the author's 539A. The main board published here is a redesign of it that <strong>nobody has built yet</strong>.</p>
 <blockquote>
 <p><strong>High voltage.</strong> The 539A puts line voltage and several hundred volts DC on exposed terminals, and capacitors stay charged after you unplug it. Connecting this project means soldering inside that chassis. Do not attempt it unless you already work safely on tube equipment. Nothing here has been safety certified.</p>
+<p><strong>Do not build from v0.1.x.</strong> The first two releases have inadequate clearance for metal mounting hardware. The Rev A files in all three releases differ from the working prototype. The <a href="https://github.com/shupac800/hickok-cyd/releases/tag/v0.2.1">current release</a> is experimental.</p>
 </blockquote>
 <h2 id="project-status">Project status</h2>
 <p><strong>This is a design for people willing to debug a new board.</strong> The prototype proved the idea, the connection points and the Gm measurement. It is a set of separate boards with hand-wired changes, so its files are not included.</p>
 <p>The main board here, called the <strong>Pod, Rev B</strong>, puts that circuitry on one board. It also adds automatic range switching and its own power supply, and uses a different plate-current resistor. It passes KiCad's checks, but expect to find mistakes. The SwitchSense board and its printed housing are built and working.</p>
+<p><strong>Planning a first build?</strong> Allow roughly USD 150–300 and 30–60 hours for one hand-assembled system. That assumes USD 20–40 for the display, 30–60 for boards and printing, and 100–200 for parts, wiring and covers. These are planning allowances. Nobody has priced and timed a complete Rev B build. Allow extra for shipping, tools, calibration equipment and debugging.</p>
+<p><strong>Before ordering</strong>, read <a href="docs/hardware.html#insulate-the-display">how to insulate the display</a>. The converter in the isolation barrier has no specified continuous working voltage. You must supply your own insulating enclosure and mounts.</p>
 <h2 id="how-it-works">How it works</h2>
 <p><img alt="Block diagram: the tester feeds the isolated Pod, which sends readings to the display" src="docs/architecture.svg" /></p>
 <ul>
@@ -185,5 +189,9 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tbody>
 </table></div>
 <p>Each guide also has an HTML copy for reading offline.</p>
+<h2 id="questions-and-support">Questions and support</h2>
+<p><strong>Can I buy a kit?</strong> This repository supplies design files. Builders arrange fabrication, assembly and enclosures.</p>
+<p><strong>Will it work on a 539B or 539C?</strong> Only the 539A is supported. See <a href="CONTRIBUTING.html#adapting-this-to-another-tester">adapting to another tester</a>.</p>
+<p><strong>Where can I ask questions?</strong> Use <a href="https://github.com/shupac800/hickok-cyd/discussions">Discussions</a> for questions and build photos, and <a href="https://github.com/shupac800/hickok-cyd/issues">Issues</a> for reproducible problems. One person maintains the project in spare time and cannot promise a response time or supervise live high-voltage work. For hazards or vulnerabilities, see <a href="SECURITY.html">safety and security reports</a>.</p>
 <h2 id="license">License</h2>
 <p>Hardware designs are under <a href="LICENSES/CERN-OHL-W-2.0.txt">CERN-OHL-W-2.0</a>, firmware under <a href="LICENSES/MIT.txt">MIT</a>, and documentation under <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a>. Some fonts and KiCad library parts have their own licenses; see <a href="docs/licensing.html">licensing</a>.</p></main></div></body></html>

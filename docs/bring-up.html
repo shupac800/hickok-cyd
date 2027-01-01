@@ -46,11 +46,11 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>[ ] Check every wire in the display cables, including the <a href="switchsense.html#4-cable">reversed SwitchSense cable</a>.</li>
 </ul>
 <h2 id="3-bench-test-away-from-the-tester">3. Bench test, away from the tester</h2>
-<p>Leave J1 and J2 unplugged. Set <em>both</em> <a href="hardware.html#4-power">power jumpers</a> to <code>CAL</code> with the power off, then power the display from a USB wall charger, not a PC.</p>
+<p><a href="firmware.html">Load the firmware</a> on the display alone, then disconnect PC USB. Leave J1 and J2 unplugged. With all power off, connect the display cables and set <em>both</em> <a href="hardware.html#4-power">power jumpers</a> to <code>CAL</code>. Power the display from a USB wall charger.</p>
 <ul>
 <li>[ ] Against display ground (TP2), check for 5 V at TP1 and 3.3 V at U10 pin 3.</li>
 <li>[ ] Against Pod ground (J1-5), check for about 5 V at PS1 pin 7, 3.3 V at U8 pin 3, and the 3.000 V reference at U9 pin 2.</li>
-<li>[ ] Load the <a href="firmware.html">firmware</a>. The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.</li>
+<li>[ ] The dashboard should appear, and the dashes in the boxes should change to readings or messages.</li>
 <li>[ ] Check SwitchSense with a piece of card, as described in the <a href="switchsense.html#5-install-and-test">SwitchSense guide</a>.</li>
 <li>[ ] Feed each input a safe, known voltage from an isolated supply, and check that the right box responds with about the right value.</li>
 <li>[ ] Turn power off and on several times. Check that the Pod always starts.</li>
@@ -62,6 +62,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>[ ] Every wire is labeled, continuity checked and fixed in place.</li>
 <li>[ ] Nothing at line or plate voltage can be touched, including both faces of the Pod, its connectors and the PLATE CURRENT posts.</li>
 <li>[ ] Both power jumpers are at <code>NORM</code>.</li>
+<li>[ ] The insulating bezel and back cover are secure. The USB and microSD openings, screws, board edges and cable contacts are inaccessible. PC USB is disconnected.</li>
 <li>[ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.</li>
 <li>[ ] All push buttons travel fully and spring back.</li>
 <li>[ ] The USB socket is empty and covered.</li>

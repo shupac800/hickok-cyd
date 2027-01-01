@@ -8,7 +8,7 @@ One person maintains this project in spare time. Replies may be slow, and not ev
 
 ## Reporting a safety problem
 
-If something gave a shock, overheated, smoked or damaged a tester, unplug it and stop using it. Then open an issue with "Safety" at the start of the title, even if you are not sure of the cause. Say what was connected, what you touched or saw, and which board and release you used. Do not power it up again to collect more evidence.
+Stop using the tester and disconnect power if safe. Do not power it up again to collect evidence. See [safety and security reports](SECURITY.md) for the public hazard report and the private software vulnerability channel.
 
 ## Reporting a problem
 
@@ -19,7 +19,7 @@ Open an issue and include:
 - Which inputs are calibrated
 - The tube, tester settings and button pressed
 - What you expected and what happened
-- For a board that does not work, the supply voltages from the [bench test](docs/bring-up.md#3-bench-test-away-from-the-tester)
+- J4 and J5 positions, USB connection and any supply readings already taken during the [bench test](docs/bring-up.md#3-bench-test-away-from-the-tester)
 - A photo or log, if you have one
 
 Before posting, remove Wi-Fi names, passwords and network addresses from logs. Do not upload scans of Hickok manuals.
@@ -34,7 +34,20 @@ Before posting, remove Wi-Fi names, passwords and network addresses from logs. D
 
 **Firmware:** run the [PC tests](docs/firmware.md#5-running-the-tests) and compile the firmware with and without Wi-Fi. Mention any change to saved calibration or to the Wi-Fi data format.
 
-**Documentation:** edit the `.md` files only. Then run `python tools/render_docs.py` to update the HTML copies. It needs the `Markdown` package.
+For Rev B, run `python hardware/rev-b/tools/check_power.py` and `python hardware/rev-b/tools/check_sch_junctions.py` from the repository root. The power check uses KiCad 10's `kicad-cli` on your PATH to export the saved schematic.
+
+## Checking a pull request
+
+Install the tools with `python -m pip install -r requirements-tools.txt`. Edit documentation in Markdown, then regenerate its HTML companions. Stage your intended changes before running the publication audit, which reads the Git index.
+
+```text
+python tools/render_docs.py
+git add <changed files and their HTML companions>
+python tools/audit_publication.py --write-inventory
+git add docs/publication-inventory.json
+```
+
+Review the staged changes before committing. CI runs the PC tests, audits the published files and checks that the inventory and HTML match the sources.
 
 ## Adapting this to another tester
 

@@ -63,8 +63,8 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <tr>
 <td>SwitchSense</td>
 <td><a href="../hardware/switch-sense/"><code>switch-sense/</code></a>, <a href="../hardware/switch-sense/SwitchSense-D-HandEtch.pdf">schematic PDF</a></td>
-<td>181 x 30 mm, 1 layer</td>
-<td>Built and working. See the <a href="switchsense.html">SwitchSense guide</a></td>
+<td>181 x 30 mm, 1 copper layer</td>
+<td>Original hand-etched board working. The <a href="switchsense.html#3-make-the-sensor-board">revised drill files</a> are unbuilt</td>
 </tr>
 </tbody>
 </table></div>
@@ -177,7 +177,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Changing the resistor value changes the scale. The firmware assumes 0.5 ohm.</li>
 </ul>
 <p><strong>Line voltage.</strong> A small current transformer (T1, a ZMPT101K) with four 15 kohm resistors in series with its primary senses the line voltage. J1 pins 1 and 2 carry line voltage to it. <strong>You need this signal for Gm.</strong> If the line reading is missing or bad, the firmware will not show a Gm value.</p>
-<p>T1 is all that separates line voltage from the Pod at this point, so buy it from an electronics distributor. Parts from unnamed sellers may not meet the datasheet.</p>
+<p>T1 is all that separates line voltage from the Pod at this point. <a href="https://www.lcsc.com/product-detail/Current-Transformers_ZHE-MING-LANG-XI-ZMPT101K_C3034722.html">LCSC C3034722</a> lists a ZMPT101K with a 2 mA primary and 2 mA secondary. Treat it as a sourcing lead. Verify winding pairs, the 10 x 12.7 mm pin pattern and insulation ratings against the actual manufacturer's drawing before ordering. A withstand test voltage alone cannot establish a working voltage.</p>
 <h2 id="4-power">4. Power</h2>
 <p>J2 feeds line voltage through a 500 mA fuse to an IRM-10-5, an isolated module on the board that makes 5 V for the Pod and the display. The <a href="hookup.html#5-line-power-for-the-pod">wiring guide</a> says where to connect J2. A small isolated converter (PS1) then makes the measurement side's own supply.</p>
 <p><strong>Line voltage is present around J2, F1, PS2 and T1, on both faces of the board.</strong> Cover both faces.</p>
@@ -248,6 +248,7 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 </tbody>
 </table></div>
 <p>The display pin numbers come from the <a href="https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf">display's schematic</a>. Confirm them with a meter before connecting anything. The plugs for P2, P3 and P4 are the same size and nothing stops you from swapping them, so label each one.</p>
+<p>The <a href="../hardware/rev-b/RevB-harness.csv">harness table</a> calls for a Molex 51021-0800 at J10 and two 51021-0400 housings at P2 and P3. P4 takes a separate <a href="switchsense.html#4-cable">reversed cable</a>.</p>
 <p>Leave the display's microSD slot empty. It shares the same SPI pins.</p>
 <h3 id="insulate-the-display">Insulate the display</h3>
 <p><strong>Mount the display so that nobody can touch its back, its sockets or the metal of its USB and microSD connectors while the tester is on.</strong> Only the glass should be exposed.</p>
@@ -257,6 +258,8 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 <li>Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.</li>
 <li>Treat a metal screw in H2 as connected to display ground, and keep it out of reach.</li>
 </ul>
+<p><strong>PS1 remains an open design issue.</strong> The enclosure is a precaution. The display glass and the complete assembly have no verified protective insulation rating. Keep the system off the tester until a qualified person has assessed the barrier and all accessible surfaces.</p>
+<p>For the next board revision, specify reinforced isolation at the actual worst-case working voltage. Start with a design target of at least 300 V RMS continuous and 8 mm creepage. Check fault and surge voltages, clearance, operating environment and applicable equipment requirements separately. Verify the 5 V supply under load, startup, temperature rise and pinout. Redraw the footprint and adjust the board rules to match the qualified part. No drop-in substitute has been verified. See <a href="https://www.ti.com/lit/an/sdaa268/sdaa268.pdf">TI's guide to isolation ratings and spacing</a>.</p>
 <h2 id="5-before-you-build-the-pod">5. Before you build the Pod</h2>
 <ul>
 <li><strong>J1 needs a modified header.</strong> Positions 3, 4, 13 and 14 must have no pins, to keep spacing between high-voltage circuits. The standard TE part comes with all 16.</li>
