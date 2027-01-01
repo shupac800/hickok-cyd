@@ -12,7 +12,7 @@
   {
     "path": ".github/workflows/ci.yml",
     "bytes": 985,
-    "sha256": "08f9b6d4e7e8b166db34ee35105300ae2fd2073189f3f8748785b3550c77d2c6"
+    "sha256": "acae086b2b4a53009d686c2196586905362d72096b4f82cdb602667a81316c45"
   },
   {
     "path": ".gitignore",
