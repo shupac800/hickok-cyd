@@ -4,4 +4,4 @@
   (constraint clearance (min 6.4mm)))
 (rule "any copper to mounting holes"
   (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
-  (constraint hole_clearance (min 6.4mm)))
+  (constraint hole_clearance (min 8.6mm)))

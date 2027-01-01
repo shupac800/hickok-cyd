@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware build and optional telemetry</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware</title><style>
 :root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
 .page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
@@ -15,39 +15,187 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#two-explicit-hardware-profiles-no-hardware-programming-in-this-release-process">Two explicit hardware profiles, no hardware programming in this release process</a></li>
-<li><a href="#executive-summary">Executive summary</a></li>
-<li><a href="#1-build-from-the-public-entry-point">1. Build from the public entry point</a></li>
-<li><a href="#2-host-tests-and-dependencies">2. Host tests and dependencies</a></li>
-<li><a href="#3-wi-fi-and-service-isolation">3. Wi-Fi and service isolation</a></li>
-<li><a href="#4-release-changes-and-behavior">4. Release changes and behavior</a></li>
+<li><a href="#compiling-loading-and-using-it">Compiling, loading and using it</a></li>
+<li><a href="#1-compile-it">1. Compile it</a></li>
+<li><a href="#2-load-it-onto-the-display">2. Load it onto the display</a></li>
+<li><a href="#3-using-the-display">3. Using the display</a><ul>
+<li><a href="#taking-a-gm-reading">Taking a Gm reading</a></li>
+<li><a href="#messages">Messages</a></li>
+<li><a href="#settings">Settings</a></li>
+</ul>
+</li>
+<li><a href="#4-logging-over-wi-fi-optional">4. Logging over Wi-Fi (optional)</a></li>
+<li><a href="#5-running-the-tests">5. Running the tests</a></li>
+<li><a href="#6-where-things-are-in-the-code">6. Where things are in the code</a></li>
 </ul>
 </div>
-</nav><main><h1 id="firmware-build-and-optional-telemetry">Firmware build and optional telemetry</h1>
-<h2 id="two-explicit-hardware-profiles-no-hardware-programming-in-this-release-process">Two explicit hardware profiles, no hardware programming in this release process</h2>
-<p><strong>Toolchain:</strong> ESP-IDF v6.0.2, target esp32, Xtensa GCC 15.2.0<br>
-<strong>Display:</strong> Hosyond E32R35T-family 480 by 320 SPI display; verify actual board and pinout.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>The public source supports modified Rev A and unbuilt Rev B. Display and touch code are included directly in the source tree. Wi-Fi is optional and disabled by default. The recorded build validation compiled images without connecting to a serial device, flashing a board or interrupting live telemetry.</p>
-<h2 id="1-build-from-the-public-entry-point">1. Build from the public entry point</h2>
-<p>Install the official <a href="https://github.com/espressif/esp-idf/tree/v6.0.2">ESP-IDF v6.0.2 toolchain</a> using its normal platform instructions, activate its environment, and run these commands from the repository's <code>firmware</code> directory. Windows users should use the ESP-IDF PowerShell environment. Use a short checkout/build path on Windows to avoid native compiler path-length limits. Use a separate build directory for each profile and explicitly select the target on a clean configuration. No PlatformIO or Arduino dependency is required.</p>
+</nav><main><h1 id="firmware">Firmware</h1>
+<h2 id="compiling-loading-and-using-it">Compiling, loading and using it</h2>
+<p>The firmware runs on the display's ESP32. It is written in C for ESP-IDF 6.0.2, with no Arduino or PlatformIO code. It was developed on a Hosyond 3.5-inch ESP32-32E display, model E32R35T. The 4.0-inch E32R40T uses the same pin assignments and should also work.</p>
+<h2 id="1-compile-it">1. Compile it</h2>
+<ol>
+<li>Install <a href="https://github.com/espressif/esp-idf/tree/v6.0.2">ESP-IDF v6.0.2</a> following Espressif's instructions.</li>
+<li>Open an ESP-IDF terminal and change to this repository's <code>firmware</code> folder. On Windows, keep the repository in a short path such as <code>C:\hickok-cyd</code>, because long paths can break the compiler.</li>
+<li>Run the command for your Pod.</li>
+</ol>
+<p>Rev A, with the plate-current board:</p>
 <pre><code class="language-text">idf.py -B build-rev-a -DIDF_TARGET=esp32 -DPOD_A_CURRENT=ON -DPOD_REV_B=OFF build
-idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
 </code></pre>
-<p>Selecting neither or both is a configuration error. Original voltage-only Rev A and superseded integrated prototypes are not public build options. Rev A requires the documented J4 restuff, the 2 ohm daughterboard and host-side power confirmation. Rev B requires its own unbuilt hardware design and has a different 0.5 ohm scaling and calibration store. Do not select a profile by guessing from a quiet ADC pedestal.</p>
-<p>For optional wireless builds, add <code>-DPOD_WIFI=ON</code> to the appropriate command and use a new build directory (for example <code>build-rev-a-wifi</code>). <code>sdkconfig.defaults</code> is supplied; local generated <code>sdkconfig</code> is not versioned. The expected display/sampling settings include 240 MHz CPU, 1000 Hz RTOS tick, 4 MB flash and UART 115200. Verify flash/partition requirements against the actual board before programming.</p>
-<p>The compiled application is <code>hickok_pod_cyd.bin</code> under its build directory. This release intentionally distributes source and no flashable image: the public assets, revision identifiers and Line Adj label differ from the tested Rev A prototype firmware, and these exact public images have not been hardware tested. Building successfully does not verify safe programming or connection to a tester.</p>
-<h2 id="2-host-tests-and-dependencies">2. Host tests and dependencies</h2>
-<p>From <code>firmware</code>, run:</p>
+<p>Rev B:</p>
+<pre><code class="language-text">idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
+</code></pre>
+<p>You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append <code>-DPOD_WIFI=ON</code> and use a new folder name such as <code>build-rev-a-wifi</code>.</p>
+<p>An unmodified Rev A board is not supported. It needs the <a href="hardware.html#3-rev-a-changes-needed-for-plate-current">J4 changes</a>.</p>
+<h2 id="2-load-it-onto-the-display">2. Load it onto the display</h2>
+<p><strong>Disconnect the display from the Pod and the tester first.</strong> Then connect USB and run this, using your own port and build folder:</p>
+<pre><code class="language-text">idf.py -B build-rev-a -p COM3 flash monitor
+</code></pre>
+<p>The display uses a CH340 USB chip, which may need a driver. Press <code>Ctrl+]</code> to leave the monitor. Updating the firmware keeps saved calibration. Erasing the flash deletes it.</p>
+<p>With nothing connected, the display should light up and show dashes (<code>---</code>) in most boxes.</p>
+<h2 id="3-using-the-display">3. Using the display</h2>
+<p>The dashboard has eight boxes: bias, filament, grid signal, plate voltage, screen voltage, Line Adj, plate current and Gm. An asterisk beside a name means that input has been calibrated. The row at the bottom shows the push buttons, and a button lights when pressed.</p>
+<h3 id="taking-a-gm-reading">Taking a Gm reading</h3>
+<ol>
+<li>Set up the tube on the 539A as usual.</li>
+<li>Press and hold P4. Adjust LINE ADJUST, then bias, then check the line again.</li>
+<li>Wait two or three seconds after the last adjustment before reading.</li>
+<li>Release P4. The Gm and plate-current boxes keep the last good reading.</li>
+</ol>
+<p>The Gm figure is the average of up to five readings, covering about three seconds. It starts over with each press of P4. The touchscreen shows Gm in microsiemens, which are the same as Hickok's micromhos.</p>
+<p>The gas test also works. Press P5, wait for <code>Now add P6</code>, then add P6 while still holding P5. The touchscreen shows the change in bias and plate current. It needs the bias inputs calibrated. For P1, P2, P3 and P7, use the 539A's own analog meter.</p>
+<h3 id="messages">Messages</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Press P4</code></td>
+<td>Ready</td>
+</tr>
+<tr>
+<td><code>Measuring...</code></td>
+<td>Waiting for the reading to settle</td>
+</tr>
+<tr>
+<td><code>Live reading</code> / <code>Reading held</code></td>
+<td>P4 is down / showing the last reading after release</td>
+</tr>
+<tr>
+<td><code>No reading yet</code></td>
+<td>P4 was released too soon, or contact was lost</td>
+</tr>
+<tr>
+<td><code>Not calibrated</code></td>
+<td>Gm needs both the grid and plate-current inputs calibrated</td>
+</tr>
+<tr>
+<td><code>See other boxes</code></td>
+<td>One of the other inputs is missing or bad. Gm needs all of them, including Line Adj</td>
+</tr>
+<tr>
+<td><code>Line AC mode off</code></td>
+<td>In Settings, change Line Adj mode to Line AC</td>
+</tr>
+<tr>
+<td><code>Grid distortion</code></td>
+<td>Usually appears while you are adjusting line or bias. Wait for it to settle</td>
+</tr>
+<tr>
+<td><code>No signal</code></td>
+<td>No plate-current waveform. Check the plate-current board, and see the plate-cap note in the <a href="hookup.html#3-plate-current-board">wiring guide</a></td>
+</tr>
+<tr>
+<td><code>No grid signal</code></td>
+<td>The selected Gm range is not supplying a grid signal</td>
+</tr>
+<tr>
+<td><code>OVERLOAD</code></td>
+<td>The input is outside its range</td>
+</tr>
+<tr>
+<td><code>---</code> in every box</td>
+<td>No data from the Pod. Check its power and SPI wiring</td>
+</tr>
+<tr>
+<td><code>Button cable?</code></td>
+<td>No data from SwitchSense</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="settings">Settings</h3>
+<p>Settings has the light or dark theme, 180-degree rotation, screen saver delay, Line Adj mode and touch alignment. On Rev A, leave Line Adj mode on <strong>Line AC</strong> for normal use. <strong>Bench DC</strong> is only for testing the J8 input with a DC supply. The firmware version is at the lower right.</p>
+<h2 id="4-logging-over-wi-fi-optional">4. Logging over Wi-Fi (optional)</h2>
+<p>This sends readings and raw waveforms to one PC, so you can record data without a USB cable. The PC cannot send commands to the display.</p>
+<p>Install the Python packages from the repository's top folder. The tool needs <code>pyserial</code> and <code>numpy</code>:</p>
+<pre><code class="language-text">python -m pip install pyserial==3.5 numpy
+</code></pre>
+<p>Then, from the <code>firmware</code> folder:</p>
+<ol>
+<li>Disconnect the display from the Pod and tester, and connect USB. Run <code>python tools/cyd_link.py wifi</code> and type your network name and password. The network must be 2.4 GHz.</li>
+<li>Unplug USB and reconnect the display to the tester.</li>
+<li>Run <code>python tools/cyd_link.py listen</code>. If it cannot find the display, add <code>--host</code> and the display's IP address.</li>
+</ol>
+<p>Recordings go in <code>firmware/build/sessions</code>. Each has a text log, a CSV of readings and the raw waveforms.</p>
+<p>Anyone on the same network can read this data, and the Wi-Fi password is stored unencrypted in the display. Use a network you trust. The link uses UDP port 5391 and TCP port 5390.</p>
+<h2 id="5-running-the-tests">5. Running the tests</h2>
+<p>The measurement code can be tested on a PC with no hardware. You need Python, <code>numpy</code> and a C compiler such as GCC. From the <code>firmware</code> folder:</p>
 <pre><code class="language-text">python tests/run_tests.py --cc gcc
 python tests/cyd_link_test.py
 </code></pre>
-<p>Select an installed native C compiler with <code>--cc</code> if necessary. The suites use C11 and warnings as errors. They exercise waveform integration, grid extraction, filament RMS, range selection, effective Gm, button epochs, stale/invalid captures, calibration persistence, physical crest limits and calibration UI validation. They do not simulate leakage, creepage, sensor phase, EMC or electrical fault energy.</p>
-<p>Python 3.13 and ESP-IDF's supported Python environment were used locally; consult <a href="validation.html">validation</a> for exact results. Firmware dependencies come from ESP-IDF v6.0.2; no vendored network stack or third-party component manager downloads are needed. Optional host telemetry uses pyserial 3.5. Documentation/font tools use Markdown 3.10.2 and Pillow 11.2.1, pinned in <code>requirements-tools.txt</code>. Generated font data is checked in so those two packages are not needed to compile firmware. <code>third_party/</code> contains the licensed DejaVu Sans Mono Bold input and its notices.</p>
-<h2 id="3-wi-fi-and-service-isolation">3. Wi-Fi and service isolation</h2>
-<p>The network code sends read-only logs and timestamped sample windows to one client, using discovery and a TCP stream. It accepts no remote control commands. Discovery and stream ports are 5391/UDP and 5390/TCP. The stream is unauthenticated and unencrypted; use only a trusted local network. Credentials are provisioned locally and stored unencrypted in the device's NVS. No credential, NVS backup, session recording or device address belongs in this repository or an issue report.</p>
-<p>Provisioning requires a separately qualified <strong>USB-only</strong> service state: tester, Pod and peripheral harnesses physically disconnected and hazardous sources absent. Then <code>python tools/cyd_link.py wifi</code> asks interactively for network name and password without echoing the password. A Wi-Fi-enabled build is required. Do not put credentials into source, command-line arguments, build definitions or logs. After disconnecting PC USB and establishing a qualified tester installation, <code>python tools/cyd_link.py listen</code> discovers the display; <code>--host DEVICE_ADDRESS</code> is an optional manual address supplied locally. The tool writes private session files; keep them outside this repository.</p>
-<p><strong>Never attach PC USB while the CYD is wired to the tester.</strong> No serial device was opened during publication. Wi-Fi is an observation aid, not an isolation component or a protection mechanism. The prototype's running wireless session is independent of the new source tree.</p>
-<h2 id="4-release-changes-and-behavior">4. Release changes and behavior</h2>
-<p>The public display says “Line Adj”; <code>LINE_AUX</code> channel, calibration and telemetry identifiers remain stable. The original logo screensaver is replaced with an original moving geometric block, and the privately rasterized Consolas font is replaced by licensed DejaVu Sans Mono Bold in the same fixed cell sizes. Those visual changes require a hardware screen check. The earliest application action requests backlight on; ROM/bootloader behavior before the application is outside that claim.</p>
-<p>Current and grid windows retain their own timestamps. A valid P4 epoch must remain settled and unchanged during acquisition; stale, overloaded, short, interrupted, uncalibrated or missing data suppress the computed result. HOLD keeps its original capture conditions. Optical failure invalidates capture. P4 locking is observed only; firmware cannot release the mechanism or cut power. The current source includes averaging and capture policy from the working prototype, with the physical limitations in the calibration note.</p></main></div></body></html>
+<p>These check the calculations, button handling and calibration storage. They cannot check your wiring or your boards.</p>
+<h2 id="6-where-things-are-in-the-code">6. Where things are in the code</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File in <code>firmware/main</code></th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.c</code></td>
+<td>Startup, sampling, dashboard</td>
+</tr>
+<tr>
+<td><code>board.h</code></td>
+<td>Display pin assignments</td>
+</tr>
+<tr>
+<td><code>pod_profile.h</code></td>
+<td>Rev A and Rev B current scaling</td>
+</tr>
+<tr>
+<td><code>pod_line.c</code></td>
+<td>AC and DC measurement</td>
+</tr>
+<tr>
+<td><code>pod_gm.c</code></td>
+<td>Gm calculation</td>
+</tr>
+<tr>
+<td><code>pod_test.c</code>, <code>pod_switches.c</code></td>
+<td>Button handling</td>
+</tr>
+<tr>
+<td><code>pod_range.c</code></td>
+<td>Rev B range switching</td>
+</tr>
+<tr>
+<td><code>pod_calibration.c</code>, <code>pod_cal_ui.c</code></td>
+<td>Calibration storage and screens</td>
+</tr>
+<tr>
+<td><code>pod_message.c</code></td>
+<td>Text of the screen messages</td>
+</tr>
+<tr>
+<td><code>pod_net.c</code></td>
+<td>Wi-Fi logging</td>
+</tr>
+</tbody>
+</table></div>
+<p>The line input is named <code>LINE_AUX</code> in the code and logs, and "Line Adj" on the screen.</p></main></div></body></html>

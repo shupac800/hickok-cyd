@@ -1,8 +1,8 @@
 #pragma once
 
-/* Hosyond 4.0 inch ESP32-32E display board (LCDWiki E32R40T / E32N40T).
- * Pin numbers are from the LCDWiki specification V1.0 and schematic; they
- * have not been checked on the prototype hardware. */
+/* Hosyond 3.5 inch ESP32-32E display board (LCDWiki E32R35T). The 4.0 inch
+ * E32R40T / E32N40T uses the same GPIO numbers, and the pin numbers here were
+ * first taken from its LCDWiki specification V1.0 and schematic. */
 
 /* ST7796S panel, 320 x 480. Reset is tied to EN. The display test on
  * December 3, 2026 confirmed these pins and the defaults below. */
@@ -15,8 +15,8 @@
 #define LCD_PIN_BL    27   /* high = backlight on */
 #define LCD_SPI_HZ    40000000
 
-/* XPT2046 resistive touch controller on the same bus. Not yet checked on
- * the prototype hardware. Its interrupt pin (IO36) is not used. */
+/* XPT2046 resistive touch controller on the same bus. Its interrupt
+ * pin (IO36) is not used. */
 #define TOUCH_PIN_CS  33
 #define TOUCH_SPI_HZ  2000000
 #define TOUCH_Z_MIN   350  /* pressure figure above which the panel is touched */

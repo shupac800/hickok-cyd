@@ -1,66 +1,95 @@
-# Hickok CYD digital companion
+# Hickok 539A digital display
 
-## Experimental open hardware for the Hickok 539A
+## A touchscreen readout for the Hickok 539A tube tester
 
-**Scope:** Modified Rev A prototype and experimental Rev B design<br>
-**Release:** v0.1.0-experimental · December 31, 2026<br>
-**Purpose:** Document a working Rev A prototype and editable next-revision design. No affiliation with Hickok.
+This project adds a 3.5-inch touchscreen to a Hickok 539A. The screen shows bias, filament, grid signal, plate, screen and line voltages, plate current, and transconductance (Gm) as numbers, all at once. The tester's own meters, switches and calibration stay in place and keep working.
 
-## Executive summary
+The repository holds the KiCad schematics and board layouts, bills of materials, ESP32 firmware, and 3D-printable parts. It is a one-person project with no connection to the Hickok company. One unit has been built and runs in a 539A.
 
-This project adds a touchscreen companion to a Hickok 539A while keeping the original analog meters and controls active. It displays bias, filament voltage, grid signal, plate and screen voltages, Line Adj voltage, plate current and computed effective transconductance. Optical sensing observes all eight button actuators, including both P4 buttons. Each measurement channel is calibrated separately against an independent reference meter. The recorded prototype procedure uses a Fluke reference meter.
+> **High voltage.** The 539A puts line voltage and several hundred volts DC on exposed terminals, and capacitors stay charged after you unplug it. Connecting this project means soldering inside that chassis. Do not attempt it unless you already work safely on tube equipment. Nothing here has been safety certified.
 
-The modified Rev A prototype is running, including optional Wi-Fi telemetry. Rev B is an **unbuilt, unvalidated engineering design**. This release provides editable KiCad schematics and layouts, schematic PDFs, firmware, BOMs with uncertainties, and qualification notes. It provides no Gerbers, placement package or flashable firmware binary. A qualified first article and electrical safety review are required before relying on a new build.
+## What you can build
 
-## 1. Start here
+There are two versions of the main measurement board, called the **Pod**.
 
-| Read | Purpose |
-| --- | --- |
-| [Hookup and wafer takeoff guide](docs/hookup.md) | Candidate wafer landing points, modified Rev A terminal table, Rev B map; Line Adj primary terminals await photo/verification |
-| [Hardware and Rev A modifications](docs/hardware.md) | Historical design versus reported as-built state, annotated wiring, pin/channel map, power and isolation boundaries |
-| [Firmware build and telemetry](docs/firmware.md) | Exact two-profile builds, dependencies, tests, optional Wi-Fi and service isolation |
-| [Calibration and measurement](docs/calibration.md) | Per-channel references, current calibration, conditional effective Gm and comparison procedure |
-| [First article qualification](docs/qualification.md) | Required electrical gates, fault checks, known issues and unverified behavior |
-| [Release validation](docs/validation.md) | Checks actually performed for this source release and their limits |
-| [Licensing and dependencies](docs/licensing.md) | Hardware, firmware, documentation and retained third-party notices |
-| [Contributing](CONTRIBUTING.md) | Useful reports and adaptation requirements |
-
-Standalone HTML companions accompany the Markdown documents for local reading.
-
-## 2. Architecture
-
-![Architecture and isolation boundaries](docs/architecture.svg)
-
-The isolated Pod measures tester-side signals and sends ADC data through an isolated SPI interface to the CYD display. The AMC3301 plate-current daughterboard supplies an additional isolation boundary between the shunt and Pod. SwitchSense reports optical actuator positions over the host-side I2C link. Line Adj means the true-RMS transformer-primary voltage **downstream of the LINE ADJUST rheostat**, rather than incoming wall voltage. P7 observes the original incoming-line test context; it does not change the quantity sensed by this channel.
-
-## 3. Compatibility and release contents
-
-| Hardware | Firmware selection | Evidence and limitations |
+| Version | Status | Choose it if |
 | --- | --- | --- |
-| Original unmodified Rev A | None | Historical schematic/layout reference only; does not include host 3.3 V bodge or current input conversion |
-| Rev A as modified | `POD_A_CURRENT=ON` | J4/AIN3 DC-coupled for 2 ohm AMC3301 daughterboard; grid AIN4, filament AIN2; prototype operated on the tester |
-| Rev B | `POD_REV_B=ON` | Integrated 0.5 ohm current path on AIN7; switched bias/filament ranges and pedestal self-test; compiled and structurally checked, never physically built |
-| SwitchSense Rev D hand-etch | Both profiles | Installed optical board; as-installed bit mapping differs from CAD button names; see hardware note |
-| Passive Line Adj board | Compatible isolated secondary path only after qualification | Historical fallback design; not established as the installed sensor; donor transformer alone is not proof of insulation suitability |
+| **Rev A** | Built and working in a 539A, with the part changes listed in the [hardware guide](docs/hardware.md#3-rev-a-changes-needed-for-plate-current) | You want the version that has been shown to work |
+| **Rev B** | Design only. It puts nearly everything on one board, and the layout passes KiCad's checks, but nobody has built one | You are willing to debug a new board |
 
-The [system BOM index](hardware/system-bom.csv) identifies the bought display, assemblies, optional sensor, harness and unresolved installed items. BOMs: [Rev A as modified](hardware/rev-a-original/BOM-as-modified.csv), [current daughterboard](hardware/plate-current/BOM-source.csv), [Rev B engineering inventory](hardware/rev-b/RevB-parts.csv), and [SwitchSense](hardware/switch-sense/BOM-source.csv). Rev A unknown hand-installed parts are explicitly marked. Rev B values and supplier candidates are design evidence, not a checked shopping list.
+Start with Rev A unless you want a development project. The two versions use different firmware builds, wiring and calibration.
 
-Editable native files are under `hardware/`; the through-hole current-board PCB is withheld because its source has unresolved clearance, connectivity and parity findings (schematic and BOM remain); PDF drawings are beside the corresponding schematic. KiCad can generate fabrication outputs from those sources, but their presence does not authorize manufacture or establish a safe design. Original local libraries are included where provenance is supported; vendor 3D models and generated manufacturing packages are withheld.
+## How it works
 
-## 4. What has been demonstrated
+![Block diagram: the tester feeds the isolated Pod, which sends readings to the display](docs/architecture.svg)
 
-Reported Rev A prototype observations include plate-current and effective Gm readings on one 6L6GC and one 12AU7 section, working low filament readings, optical detection of all eight actuators, and wireless waveform capture. These are prototype observations, not accuracy certification or general validation. A 6L6GC range B observation was approximately 6120 uS, 55.0 mA and 0.221 V grid RMS, alongside a stock pointer reading near 5550 micromhos. A 12AU7 observation on C was approximately 2645 uS, 9.5 mA and 0.510 V grid RMS, with a stock reading near 2640. Loaded grid amplitude and the bridge's nominal excitation explain some comparison differences; the proposed physical mechanism has not been independently established.
+- **Pod.** Scales eight tester signals down to 0-3 V, digitizes them with a 12-bit MCP3208, and sends them across an isolation barrier over SPI.
+- **Plate-current board.** Measures the drop across a 2 ohm resistor in the plate circuit with an AMC3301 isolated amplifier. Rev B has this circuit on the main board.
+- **Line-voltage board.** A small transformer board that lets the Pod read the line voltage after the tester's LINE ADJUST control. Rev B has this on the main board too.
+- **SwitchSense.** Eight infrared beams in a 3D-printed housing detect which of the tester's push buttons is down, so the display knows when to take a Gm reading.
+- **Display.** An ESP32 board with a built-in touchscreen, of the type hobbyists call a CYD ("cheap yellow display"). It does all the calculation. Wi-Fi logging to a PC is optional.
 
-Effective Gm comes from synchronized plate-current and grid waveforms, not a copy of the analog meter and not mean current divided by grid RMS. It remains dependent on operating conditions, waveform weighting, rectifier balance and analog phase. It is not a universal datasheet Gm. See [calibration and interpretation](docs/calibration.md).
+## What you need for a Rev A build
 
-## 5. Known limits and adaptation
+| Item | Files | Notes |
+| --- | --- | --- |
+| Pod board | [`hardware/rev-a-original/`](hardware/rev-a-original/) | 100 x 112 mm, two layers. Use the [modified BOM](hardware/rev-a-original/BOM-as-modified.csv) |
+| Plate-current board | [`hardware/plate-current/`](hardware/plate-current/) | 80 x 69 mm, one copper layer, can be etched at home. All parts except the AMC3301 are through-hole |
+| Line-voltage board | [`hardware/line-aux/`](hardware/line-aux/) | 82 x 40 mm, two layers. The firmware needs this signal to show Gm |
+| SwitchSense board | [`hardware/switch-sense/`](hardware/switch-sense/) | 181 x 30 mm, one copper layer, can be etched at home |
+| Printed parts | [`hardware/switch-sense/housing/`](hardware/switch-sense/housing/) | STL files plus OpenSCAD source |
+| Display | Hosyond 3.5-inch ESP32-32E, model E32R35T | 480 x 320, resistive touch |
+| Firmware | [`firmware/`](firmware/) | ESP-IDF 6.0.2. You compile it; no ready-made binary is supplied |
 
-Rev B has no first article. Rev A's exact host regulator, installed capacitors and final bodge routing are not fully recorded. The SwitchSense J1 connection was reported intermittent. Optical position does not prove contact closure. The function selector is unsensed; plate-cap routing may bypass the shunt. Peaks between samples, analog phase errors and unequal rectifier backgrounds remain limitations. No automatic pass/fail, tube database, remote control or protective shutdown is provided.
+The [system BOM](hardware/system-bom.csv) lists the same assemblies in spreadsheet form.
 
-Other Hickok models and other testers require their own traced schematic, switch-state map, measurement spans, stimulus frequency, current path and isolation design. Similar controls or socket numbers are insufficient evidence of compatibility. Preserve the original meter behavior and calibration, and prove the add-on's burden and unpowered behavior before adopting the measurement method.
+## Suggested order of work
 
-## 6. Terms and project scope
+1. Read the [hardware guide](docs/hardware.md) and decide between Rev A and Rev B.
+2. Order boards. Open each `.kicad_pcb` file in KiCad 10 and plot Gerbers; [instructions are here](docs/hardware.md#7-ordering-boards-and-parts). No Gerbers are included.
+3. Print the housing and assemble SwitchSense, following the [SwitchSense guide](docs/switchsense.md).
+4. [Compile and load the firmware](docs/firmware.md) with only the display connected to your PC.
+5. Test the boards on the bench, away from the tester, using the [first power-up checklist](docs/bring-up.md).
+6. [Calibrate](docs/calibration.md) each input against a multimeter you trust.
+7. With the tester unplugged and discharged, find the connection points and wire the harness. See the [wiring guide](docs/hookup.md).
 
-Original hardware contributions are licensed under [CERN-OHL-W-2.0](https://cern-ohl.web.cern.ch/), firmware under [MIT](https://opensource.org/license/mit), and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material keeps its own terms; see [licensing](docs/licensing.md) and `LICENSES/`. No trademark rights or rights to third-party manuals are granted.
+Hickok made many testers, and this design is specific to the 539A. Other models differ in voltages, signal levels and switching even when the front panel looks similar. You would need to trace that model's schematic and check every input range.
 
-This is an unsupported experimental project shared for study and contribution, with no guarantee, kit or installation service. Tube testers contain hazardous voltage and stored energy. The [qualification gates](docs/qualification.md) are engineering requirements; a disclaimer does not make the assembly safe or certified.
+## Results so far
+
+These readings were taken with Rev A. The tester's own meter is shown for comparison.
+
+| Tube | 539A range | Touchscreen Gm | Plate current | Grid signal | 539A's own meter |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 6L6GC | B | 6120 micromhos | 55.0 mA | 0.221 V RMS | about 5550 |
+| 12AU7, one section | C | 2645 micromhos | 9.5 mA | 0.510 V RMS | about 2640 |
+
+**The two meters disagree on the 6L6GC, and that is expected.** The scale on the 539A's own meter assumes a fixed grid signal, nominally 0.25 V on range B. With the 6L6GC conducting, the actual signal dropped to 0.221 V. The touchscreen divides by the signal it measures, so it reads higher than the 539A's meter. The drop is probably caused by the tube's screen current; the [calibration guide](docs/calibration.md#5-comparing-with-the-testers-meter) explains how. Only these two tubes have been compared, so treat the accuracy as unproven. Use the tester's own meter when you compare against the roll chart.
+
+## Known problems
+
+- **Two board layouts were changed for this release, and the new versions have not been made.** The Rev A Pod and plate-current boards are larger, so that metal mounting screws stay clear of high voltage. Spare copper was also removed from the plate-current board's isolation gap. The circuit traces are the same as on the boards that were tested.
+- **Connection points must be found on your own chassis.** The wiring guide names each point by circuit location. It has no photos of the actual solder lugs.
+- **Tubes with a plate cap may show no plate current.** On the 539A the plate-cap lead appears to bypass the point where current is measured.
+- **This firmware release has not been run on a display.** It compiles and passes its tests on a PC, and an earlier build works in a 539A.
+- **No pass/fail judgment.** The touchscreen shows measurements. It has no tube database, cannot control the tester, and will not shut anything off.
+
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Hardware](docs/hardware.md) | What each board does, input ranges, Rev A modifications, power, Rev B, ordering |
+| [SwitchSense and printed parts](docs/switchsense.md) | Printing the housing, building the sensor board, cable |
+| [Wiring to the tester](docs/hookup.md) | Where each lead connects, and how to confirm it |
+| [Firmware](docs/firmware.md) | Compiling, loading, using the screens, Wi-Fi logging |
+| [First power-up](docs/bring-up.md) | Bench checks to make before connecting to the tester |
+| [Calibration](docs/calibration.md) | Calibrating each input, and how Gm is calculated |
+| [What has been tested](docs/validation.md) | Which parts have been checked, and how |
+| [Licenses](docs/licensing.md) | License for each kind of file |
+| [Contributing](CONTRIBUTING.md) | Reporting problems and proposing changes |
+
+Each guide also has an HTML copy for reading offline.
+
+## License
+
+Hardware designs are under [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt), firmware under [MIT](LICENSES/MIT.txt), and documentation under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Some fonts and KiCad library parts have their own licenses; see [licensing](docs/licensing.md).

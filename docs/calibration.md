@@ -1,58 +1,143 @@
-# Calibration and interpretation
+# Calibration
 
-## Independent per-channel references and conditional effective transconductance
+## Calibrating the inputs, and how Gm is calculated
 
-**Scope:** Modified Rev A prototype and Rev B engineering firmware.<br>
-**Prerequisite:** Complete the applicable electrical qualification before applying any stimulus.
+Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. **Line Adj and Gm, and plate current on Rev A, show `Not calibrated` until you calibrate them.** Gm needs both the grid signal and plate current calibrated.
 
-## Executive summary
+Use a true-RMS meter that you trust. Do not calibrate against the tester's own meters.
 
-Calibrate against the voltage or current measured by an independent reference instrument at the same terminals, not against a sticking analog pointer or a nominal dial value. The recorded prototype procedure uses a Fluke reference meter and calibrates channels separately. Calibration establishes scale and offset under its test conditions; it cannot establish isolation, current routing, peak coverage or universal agreement with the Hickok bridge.
+## 1. Before you start
 
-## 1. Safe calibration arrangement
+- Do all calibration except Line Adj on the bench, with the tester disconnected.
+- Use an isolated, current-limited supply. Apply it across one input at a time, and measure at the Pod's own terminals.
+- Let everything warm up for about 10 minutes.
+- An asterisk beside a name means that input has a saved calibration.
+- Calibration belongs to one particular Pod. Redo it if you change the Pod or any input part.
 
-Disconnect the tester and all hazardous sources, verify discharge, and identify every return and isolation boundary before attaching a floating, current-limited reference source. Use the actual board/profile/harness drawing. Do not carry over Rev B current coefficients to Rev A. A qualified isolated low-voltage fixture can establish electrical scaling; it cannot validate high-voltage/common-mode behavior. Do not attach PC USB to a tester-connected system, and do not assume a Variac provides isolation.
+## 2. Saving a point
 
-Record board identity, fitted shunt, input component values, meter model/calibration status, stimulus, reference uncertainty, date, temperature and independent check points. Store those records privately without network credentials. The screen's asterisk indicates a saved fit, not an accuracy or safety certificate.
+1. Tap **Calibration** and choose the input.
+2. Apply a steady voltage and read it with your meter.
+3. Type the reading and tap **SAVE POINT**. Hold the voltage steady until the screen confirms.
+4. Repeat at the other points in the table below.
+5. Apply a different voltage, not one of your calibration points, and check that the display agrees with your meter.
 
-## 2. Capture and verify coefficients
+Each input keeps its latest 16 points. To erase them, tap **CLEAR CAL** twice. If a point is refused, the screen gives the reason, which is usually an unsteady source, or a voltage too low or too close to an earlier one.
 
-1. On the isolated bench, connect the reference across the selected input's proper differential terminals. Bias uses its specified Pod return; other channels need their own correct pair. Keep host ground separate from Pod and shunt high-side grounds.
-2. Open Calibration, select the channel and enter the actual reference reading. Keep the source stable through SAVE POINT; three complete steady acquisitions are required. Diagnostic rejection reasons, raw-code limits and sample counts remain visible when saving fails.
-3. DC channels need separated references for gain and offset. AC channels require a steady sine and sufficient amplitude to establish gain. The fitter requires at least 16 ADC codes of usable span, with rail headroom. Do not force a fit from nearly identical points.
-4. Verify independent intermediate and near-endpoint points, both polarities where applicable, and realistic waveform/common-mode conditions. Repeat after changing hardware, shunt, Pod or calibration source. Record residuals rather than adjusting the pointer to agree.
+## 3. Rev A calibration points
 
-| Channel | Bench reference approach | Additional verification |
+| Input on screen | Pod terminals | Suggested points |
 | --- | --- | --- |
-| Bias high and low | Independent DC points, each gain calibrated separately | Signed grid-to-cathode behavior, AC superimposed, transitions and loading |
-| Filament high (Rev A) / both ranges (Rev B) | Floating isolated 50/60 Hz sine, practical level around 5–6.3 V RMS where within range | Low taps, distortion, range switching, disconnected/unpowered loading |
-| Grid | Clean line-frequency sine near 1 V RMS, within actual channel span | Pulsating bias, loaded amplitude, fundamental phase and gain |
-| Plate / screen | Independent DC points within safe fixture span | Real pulsating high-voltage transfer and common-mode limits |
-| Plate current | True zero and a second current point, plus independent checks and reversed polarity | Mean and instantaneous crest, shunt burden, output polarity, high-side routing |
-| Line Adj | Two stable qualified AC setpoints measured at the same adjusted-primary pair | Sensor ratio, burden, clipping, loaded operating point and independent mid-point |
+| Bias_Hi | J1-1 to J9 | 0 V and +8 V DC or higher |
+| Bias_Lo | J2-1 to J9 | 0 V and +8 V DC |
+| Fil_Hi | J3 | 5 to 6.3 V RMS, 50 or 60 Hz sine. One point is enough |
+| Grid_Sig | J5 | 1 V RMS, 50 or 60 Hz sine. One point is enough |
+| Plate, Screen | J6, J7 | +8 V and +25 V DC, or higher if you can do it safely |
+| Plate mA | Plate-current board J1 | 0 mA and one point up to 110 mA, such as 50 mA |
+| Line Adj | Line-voltage board J1 | 115 V, then 125 V RMS. See below |
 
-Rev A current calibration uses a semantic 2 ohm source record, independent of old FIL_LO voltage data. The input accepts references within +/-110 mA, with a nominal instantaneous linear span of +/-125 mA. Rev B's 0.5 ohm current profile accepts references within +/-410 mA and has a nominal instantaneous span of +/-500 mA. These are firmware/design limits, not permission to generate those currents in an unqualified assembly. Calibration cannot legalize clipped crests or peaks missed between samples.
+Enter bias as a positive number, even though the dashboard shows it as negative.
 
-For Line Adj in LINE AC mode, use actual primary RMS voltage, not transformer-secondary volts; the interface accepts the existing profile's guarded reference range. Existing Rev A guidance uses 115 and 125 VAC and an independent check near 120 VAC. These are example references, not an established loaded operating setpoint for every tester. Guard and qualify the entire line-voltage fixture before use. Bench DC mode is a separate calibration path for low-voltage input checks. Internal `LINE_AUX` storage identifiers stay unchanged.
+**Low points and high voltages.** Calibrating the plate input at 25 V assumes that the input is equally accurate at 250 V. That should hold for this circuit, but it has not been checked. Compare it against a meter at normal plate voltage once the unit is installed.
 
-## 3. Effective Gm and synchronized acquisition
+**Plate current.** Pass the current through the 2 ohm resistor with your meter in series. At zero, leave the board connected and powered. Then reverse the current and check that the `Nominal` value on the calibration screen goes negative by about the same amount. The Rev A dashboard will not show a steady bench current, because it expects the pulsating current of a tube under test. Corrections of more than 5% are refused, because they point to a wrong part or a wiring mistake.
 
-The current and grid waveforms are sampled in the same nominal 200 ms window, 400 timestamped samples each at about 2 kSPS per input. Their conversion slots are staggered; the estimator fits at each signal's actual sample times over common complete line cycles. Environmental bias/plate/screen observations follow in a separate group and are not simultaneous with that waveform window.
+**Line Adj.** This step uses line voltage. Use an isolation transformer with a Variac and a fuse, with everything enclosed. Measure at the line-voltage board's J1 terminals, not at its low-voltage output. Save the 115 V point first. The firmware will not accept a calibration until it has points on both sides of 120 V, at least 5 V apart. Then check it at 120 V.
 
-The estimator fits the fundamental and selected harmonics to separate alternating response from DC and rectifier ripple. If the calibrated grid fundamental coefficients are $g_s,g_c$ in volts and current coefficients are $i_s,i_c$ in mA, then:
+These steps suit 120 V mains. The Rev A firmware accepts only 110 to 130 V for this input.
+
+### Rev B differences
+
+- Fil_Lo appears as an extra input, and each bias and filament range is calibrated separately.
+- Plate current accepts up to 410 mA.
+- Line Adj accepts 80 to 130 V.
+- Rev B calibration is stored separately from Rev A's.
+
+## 4. How Gm is calculated
+
+The 539A puts a small line-frequency signal on the grid. The Pod samples that signal and the plate current together for 200 ms, taking 400 samples of each. The firmware extracts the line-frequency part of both waveforms and divides one by the other. This removes the steady plate current and most of the rectifier ripple.
+
+If the grid signal has sine and cosine parts $g_s,g_c$ in volts, and the plate current has $i_s,i_c$ in mA, then:
 
 $$
-G_{\mathrm{eff}}=1000\frac{i_s g_s+i_c g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}],
-\qquad
-G_{\mathrm{quad}}=1000\frac{i_c g_s-i_s g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}].
+G_m=1000\,\frac{i_s g_s+i_c g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}]
 $$
 
-The factor 1000 converts mA/V to microsiemens (numerically micromhos). It is not a fitted stock-meter factor. Mean current is a separate calibrated cycle-mean quantity. Average current divided by grid RMS cannot recover the alternating response and is not this estimator.
+The factor of 1000 converts mA/V to microsiemens, which equal micromhos.
 
-P4 must be active and settled, current and grid calibrated and valid, excitation adequate, sample timing complete and optical epoch uninterrupted. Function F has no intended Gm excitation, but absence of drive does not identify the selector. Suppression, OVERLOAD and UNSTABLE are meaningful states. A held result is explicitly distinct from a live measurement. The function selector and electrical contact closure are not sensed.
+This is Gm under the 539A's test conditions, where the plate supply is pulsating DC. It will not exactly match a datasheet value measured on steady DC. Dividing the *average* plate current by the grid voltage does not give Gm.
 
-## 4. Compare without forcing agreement
+The log also records an out-of-phase part, `quadrature_us`. It should be small. A large value suggests a wiring fault or a phase shift between the two inputs:
 
-Use the same warmed tube/section, loaded line setting, bias, filament, plate/screen conditions and independently noted function range. Record the stock pointer, measured grid amplitude, mean current, G_eff, quadrature, residuals and capture state. Repeat identical P4 captures, then alternate tube order or repeat on another day to expose drift. Preserve disagreement before investigating rectifier balance, shunt routing, loaded excitation and analog phase.
+$$
+G_{\mathrm{quad}}=1000\,\frac{i_c g_s-i_s g_c}{g_s^2+g_c^2}\quad[\mu\mathrm{S}]
+$$
 
-The prototype observations in the README involve only one 6L6GC and one 12AU7 section. A loaded grid amplitude below the bridge's nominal assumed excitation can produce different numeric results without either instrument being arbitrarily rescaled. An unequal rectifier background can also contain a fundamental indistinguishable from tube response. Harmonic fitting cannot solve that ambiguity. Analog filter phase, calibration error, aliasing, tube nonlinearity and screen-current interaction require physical characterization. No automatic bridge correction, datasheet equivalence or universal accuracy claim is established.
+Two things can cause errors that the firmware cannot detect: a difference in phase shift between the two inputs, and unequal halves of the tester's plate rectifier.
+
+## 5. Comparing with the tester's meter
+
+**The touchscreen and the 539A's own analog meter can disagree on Gm, even when both are working properly.** On the 6L6GC below, the touchscreen read about 10% to 14% higher. On a 12AU7 triode the two agreed. The difference comes from how each one treats the grid signal.
+
+### What each instrument assumes
+
+Gm is the change in plate current divided by the change in grid voltage.
+
+- **The analog meter** responds only to the change in plate current. Its scale is marked on the assumption that the grid signal is at its nominal value: 0.25 V RMS on ranges A and B, and 0.50 V RMS on range C. The meter cannot tell if the real signal is smaller.
+- **The touchscreen** measures the grid signal at the same moment as the plate current, and divides by what it finds.
+
+If the grid signal drops during the test, plate current changes less. The analog meter then reads low, and the touchscreen corrects for the drop.
+
+### Measured results
+
+| Tube and range | Touchscreen Gm | Plate current | Grid signal during test | Signal lost when the tube conducts | Touchscreen Gm rescaled to nominal signal | Analog meter |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 6L6GC, B | 6120 | 55.0 mA | 0.221 V | 14% | 5410 | 5550 |
+| 6L6GC, C | 6260 | 52.3 mA | 0.422 V | 16% | 5280 | 5500 |
+| 12AU7 one section, C | 2645 | 9.5 mA | 0.510 V | under 0.1% | 2700 | 2640 |
+
+Gm is in micromhos. The rescaled column predicts what the analog meter should show:
+
+$$
+G_{\mathrm{meter}}\approx G_{\mathrm{touchscreen}}\times\frac{V_{\mathrm{measured}}}{V_{\mathrm{nominal}}}
+$$
+
+For the 6L6GC on range B, that is 6120 x 0.221 / 0.25 = 5410. The predictions land within about 4% of the analog meter for all three rows, so the grid signal accounts for most of the difference.
+
+### Why the 6L6GC loses grid signal
+
+The likely cause is **screen current**. It does not flow through the control grid, which is biased negative and draws almost no current. The screen current shares part of its *return path* with the grid circuit.
+
+On Hickok's drawing 760W, the screen supply and the bias supply are the same 5Y3 rectifier circuit. Screen current goes from that supply to the screen, through the tube to the cathode, and then back to the 5Y3 winding's center tap. On the way back it passes through two things:
+
+1. The tap on the resistor string (R9 to R12) that supplies the grid signal
+2. Part of the BIAS control, R16
+
+Both are also in series between cathode and grid. When the grid signal swings positive, screen current rises, and so does the voltage dropped across those resistances. That drop makes the grid more negative relative to the cathode, which cancels part of the signal. It is the same negative feedback that an unbypassed cathode resistor causes, except that here only the screen current produces it.
+
+Plate current comes from a separate rectifier, the type 83, and returns through the Gm bridge without passing through the bias control. A triode has no screen, so the 12AU7 loses nothing.
+
+A rough calculation gives a figure of the right size. The fraction of signal lost is:
+
+$$
+\frac{g_{s}R}{1+g_{s}R}
+$$
+
+Here $g_s$ is the change in screen current per volt of grid signal, and $R$ is the shared resistance. If the 6L6GC's screen current is about 7% of its plate current, $g_s$ is about 430 micromhos. At the 3 V bias used in this test, $R$ works out at roughly 200 to 400 ohms, depending on the setting of R18. The predicted loss is therefore about 8% to 15%, compared with 14% and 16% measured.
+
+**This explanation has not been proven.** It is worked out from the schematic and these readings. The screen current was not measured, and only one 6L6GC and one 12AU7 were tested. If it is right, other tubes that draw screen current should also lose signal, and the loss should grow as the BIAS control is turned up.
+
+### Which reading to use
+
+- **Checking a tube against the roll chart:** use the analog meter. The chart's figures were written for that meter, on this kind of circuit.
+- **Estimating actual Gm under the test conditions, or comparing tubes:** use the touchscreen, because it allows for differences in grid signal.
+- **Do not adjust the touchscreen's calibration to match the analog meter.** A correction that suits a 6L6GC would make a 12AU7 read wrong.
+
+### If the two still disagree
+
+Work out the rescaled figure first. If it is still more than about 5% from the analog meter, check these:
+
+1. Set the analog meter's zero before the test.
+2. Set LINE ADJUST with P4 held down, so that the tube is loading the tester. Then set the bias, and check the line again.
+3. Wait two or three seconds after the last adjustment. Let the tube and tester warm up for about 10 minutes.
+4. Check the calibration of the grid signal and plate-current inputs.

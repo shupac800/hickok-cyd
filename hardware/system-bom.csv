@@ -1,11 +1,13 @@
-Assembly / item,Quantity per prototype,Evidence / source inventory,Status / unknowns
-Modified Rev A Pod,1,rev-a-original/BOM-as-modified.csv,Original board plus explicit current-cell restuff and unidentified host regulator/caps
-Current daughterboard,1,plate-current/BOM-source.csv,2 ohm AMC3301 through-hole design; source PCB withheld pending findings resolution
-CYD display,1,Hosyond E32R35T-family 3.5 inch 480x320 SPI display,Exact manufacturer/order MPN and hardware revision unconfirmed; verify board pinout
-SwitchSense board,1,switch-sense/BOM-source.csv,Installed Rev D header-equipped hand-etch design; verify as-installed optical bit map and connector repair
-Housing and snap spacers,As required,switch-sense/housing/,Original prototype CAD/STLs; actual printed polymer and installed spacer inventory unconfirmed
-Harnesses and strain relief,UNCONFIRMED,docs/hardware.md and applicable board drawing,Final Rev A point-to-point schedule and connector population require as-built tracing
-Power supply / enclosure / guards,UNCONFIRMED,Qualified as-built design required,No generic supply or enclosure inferred; preserve isolation and check backfeed/fault behavior
-Passive Line Adj board,"Optional fallback, not confirmed installed",line-aux/Hickok-LineSense.kicad_sch,"Separate from powered LM358 IO39 implementation; qualify burden, ratio and insulation"
-Line Adj donor transformer,1 if passive board adopted,https://www.amazon.com/dp/B0G1S9V4D8,ZMPT101B harvested from EC Buying module; availability/authenticity/insulation unverified
-Rev B integrated alternative,1,rev-b/RevB-parts.csv,"UNBUILT / UNVALIDATED alternative to modified Rev A arrangement, not an additional required Pod"
+Assembly,Quantity,Needed for,Files or part,Notes
+Pod Rev A,1,Rev A,rev-a-original/BOM-as-modified.csv,"Main measurement board, with the plate-current changes included"
+Plate-current board,1,Rev A,plate-current/BOM-source.csv,Single-sided board that can be etched at home
+Line-voltage board,1,Rev A,line-aux/Hickok-LineSense.kicad_sch,Needed for Gm readings. Parts are listed on the schematic
+Line transformer,1,Rev A,ZMPT101B or ZMPT101K,Can be removed from a sensor module such as https://www.amazon.com/dp/B0G1S9V4D8
+Pod Rev B,1,Rev B,rev-b/RevB-parts.csv,Never built. Replaces the four items above
+Display,1,Both,Hosyond 3.5 inch ESP32-32E (model E32R35T),480 x 320 with resistive touch
+SwitchSense board,1,Both,switch-sense/BOM-source.csv,Push-button sensor. BOM includes its cable and screws
+Sensor housing,1,Both,switch-sense/housing/housing.stl,3D printed
+Screw spacers,1,Both,switch-sense/housing/screw_spacers_snap4.stl,"3D printed, one set of four"
+Isolated 5 V supply,1,Rev A,Mean Well IRM-10-5,Powers the display and Pod inside the tester. Line-voltage input: needs a fuse and enclosure. Rev B has one on the board
+Tester wiring and connectors,as needed,Both,,See docs/hookup.md. Wire rated 600 V
+Covers and mounts,as needed,Both,,Must cover all line-voltage and plate-voltage parts. No design supplied

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source release validation</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What has been tested</title><style>
 :root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
 .page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
@@ -15,116 +15,162 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#checks-performed-and-limits-of-the-evidence">Checks performed and limits of the evidence</a></li>
-<li><a href="#executive-summary">Executive summary</a></li>
-<li><a href="#1-firmware-checks">1. Firmware checks</a></li>
-<li><a href="#2-native-design-checks">2. Native design checks</a></li>
-<li><a href="#3-publication-audit">3. Publication audit</a></li>
-<li><a href="#4-what-could-not-be-verified">4. What could not be verified</a></li>
+<li><a href="#test-results-for-release-v010-and-what-they-do-not-cover">Test results for release v0.1.0, and what they do not cover</a></li>
+<li><a href="#1-on-real-hardware">1. On real hardware</a></li>
+<li><a href="#2-firmware">2. Firmware</a></li>
+<li><a href="#3-schematics-and-board-layouts">3. Schematics and board layouts</a></li>
+<li><a href="#4-not-tested">4. Not tested</a></li>
 </ul>
 </div>
-</nav><main><h1 id="source-release-validation">Source release validation</h1>
-<h2 id="checks-performed-and-limits-of-the-evidence">Checks performed and limits of the evidence</h2>
-<p><strong>Release:</strong> v0.1.0-experimental · December 31, 2026<br>
-<strong>Hardware access:</strong> None; no serial device opened, no flashing, no live telemetry interrupted.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>Both supported ESP32 profiles compile with ESP-IDF v6.0.2, with Wi-Fi enabled and disabled. Host tests pass. Native circuit connectivity is preserved after revision/Line Adj naming and schematic presentation edits. Rev B remains unbuilt and electrically unqualified. The unresolved through-hole current-board PCB is withheld.</p>
-<h2 id="1-firmware-checks">1. Firmware checks</h2>
+</nav><main><h1 id="what-has-been-tested">What has been tested</h1>
+<h2 id="test-results-for-release-v010-and-what-they-do-not-cover">Test results for release v0.1.0, and what they do not cover</h2>
+<p><strong>In short:</strong> Rev A works in one tester. Rev B exists only on paper. The published firmware compiles and passes its PC tests, but this exact version has not been run on a display.</p>
+<h2 id="1-on-real-hardware">1. On real hardware</h2>
+<p>These results come from a Rev A build running an earlier build of this firmware.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Build</th>
+<th>Item</th>
 <th>Result</th>
-<th style="text-align: right;">Application bytes</th>
-<th>Hardware tested / distributed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>rev-a</td>
-<td>PASS</td>
-<td style="text-align: right;">296176</td>
-<td>No / no</td>
+<td>Dashboard readings in a 539A</td>
+<td>Working</td>
 </tr>
 <tr>
-<td>rev-a-wifi</td>
-<td>PASS</td>
-<td style="text-align: right;">913248</td>
-<td>No / no</td>
+<td>Plate current and Gm</td>
+<td>Working. Compared with the tester's meter on one 6L6GC and one section of a 12AU7; see the <a href="../README.html#results-so-far">README</a></td>
 </tr>
 <tr>
-<td>rev-b</td>
-<td>PASS</td>
-<td style="text-align: right;">298832</td>
-<td>No / no</td>
+<td>Filament readings on low settings</td>
+<td>Working down to the 0.6 V setting. Accuracy there was not measured</td>
 </tr>
 <tr>
-<td>rev-b-wifi</td>
-<td>PASS</td>
-<td style="text-align: right;">916064</td>
-<td>No / no</td>
+<td>SwitchSense</td>
+<td>Detects all eight button positions</td>
+</tr>
+<tr>
+<td>Wi-Fi logging</td>
+<td>Working</td>
+</tr>
+<tr>
+<td>Rev B</td>
+<td>Never built</td>
 </tr>
 </tbody>
 </table></div>
-<p>Image hashes and sizes are recorded in <a href="validation-builds.json">the build manifest</a> for local evidence; the binaries themselves are not included. Public revision identifiers, Line Adj UI text, font and saver differ from the running prototype. These exact public images have not been device tested.</p>
-<p>The 12 host-suite entry point passed, covering waveform integration, grid/filament processing, range decisions, button epochs/captures, effective Gm and calibration persistence/diagnostics. The integrated Gm suite also passed with explicit <code>POD_REV_B=1</code> and <code>POD_INTEGRATED=1</code>; the final Line Adj calibration UI/message cases were rerun and passed. The standalone <code>tests/cyd_link_test.py</code> parser/protocol fixture passed without opening a network or serial connection. Hardware-profile selection is explicit; no supported voltage-only Rev A or superseded integrated build exists.</p>
-<p>Host compiler: GCC with C11, <code>-Wall -Wextra -Werror</code>. Embedded compiler: Xtensa GCC 15.2.0. ESP-IDF: v6.0.2. Python: 3.13. Native tools: KiCad CLI 10.0.8. Windows compiler execution required an unsandboxed process because the sandbox caused a system-DLL relocation error; short temporary build paths avoided a native Windows path-length limit. These were tool-environment issues, not hardware tests.</p>
-<h2 id="2-native-design-checks">2. Native design checks</h2>
+<h2 id="2-firmware">2. Firmware</h2>
+<p>All four builds compile with ESP-IDF 6.0.2: Rev A and Rev B, each with and without Wi-Fi. The PC tests pass. They cover the measurement calculations, Gm, button handling, range switching, calibration and the Wi-Fi link.</p>
+<p>The hardware results above came from an earlier build. The font, screen saver, version label and the "Line Adj" name have changed since then, so check the screens when you first load this version. File sizes and checksums for the test builds are in <a href="validation-builds.json"><code>validation-builds.json</code></a>.</p>
+<h2 id="3-schematics-and-board-layouts">3. Schematics and board layouts</h2>
+<p>These are results from KiCad 10.0.8's own checks. ERC checks the schematic. DRC checks the layout.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Design</th>
-<th style="text-align: right;">Final ERC</th>
-<th style="text-align: right;">DRC findings</th>
+<th style="text-align: right;">ERC messages</th>
+<th style="text-align: right;">DRC messages</th>
 <th style="text-align: right;">Unconnected</th>
-<th style="text-align: right;">Schematic/PCB parity</th>
+<th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Original Rev A historical source</td>
+<td>Rev A Pod</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+<td>The three are warnings about how power labels are named</td>
 </tr>
 <tr>
-<td>Rev B</td>
+<td>Rev B Pod</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+<td></td>
 </tr>
 <tr>
-<td>Passive Line Adj fallback</td>
+<td>Line-voltage board</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+<td></td>
 </tr>
 <tr>
-<td>SwitchSense installed-layout source</td>
+<td>SwitchSense</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">26</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+<td>All 26 are unused copper areas that help toner stick</td>
 </tr>
 <tr>
-<td>Current-board baseline; PCB WITHHELD</td>
+<td>Plate-current board</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td>20 say that a part outline differs from KiCad's library copy. One is a harmless stub of trace. KiCad also notes that two unused AMC3301 pins have no net name</td>
 </tr>
 </tbody>
 </table></div>
-<p>The original Rev A retains three existing local/global power-label warnings. SwitchSense retains 26 isolated-copper notices for the hand-etch adhesion fills; no new connectivity/parity finding was introduced. The through-hole current-board source baseline has 23 DRC findings (hole/edge clearance, a dangling track and footprint-library differences), 20 unconnected items and two net conflicts. Its PCB is withheld; the schematic/BOM do not prove the source layout matches the installed assembly.</p>
-<p>Exported netlists preserve every pin-net partition, component value and footprint after normalizing the named Line Adj/revision aliases. All four published PCB files preserve the complete parsed nontext structure, including pads/drills, placement, copper, tracks, vias, zones, board outlines and settings, after excluding text/title/model attachments and normalizing aliases. See <a href="validation-hardware.json">hardware results</a> and <a href="validation-geometry.json">geometry comparison</a>. Native PDF schematics were regenerated from the public files with property popups/metadata omitted.</p>
-<p>Rev B presentation review moved two notes and separated U15 power-pin names from its input +/- names using an attributed local native symbol variant and two short native wires. This is a schematic drawing change; netlist comparison proves the electrical connections are unchanged. Rev B junction audit passes with 857 native wires and 182 junctions. The idealized CAL/NORM static power-connectivity audit passes, with mixed-shunt states explicitly forbidden. Neither audit predicts leakage, dynamic switching, insulation or USB fault behavior.</p>
-<p>Rev B remains on the source A2 landscape sheet, the smallest standard sheet containing the complete drawing at its present readable scale. Its title-block GPT-6 publication credit and revised notes were inspected in rendered previews. The original Rev A and SwitchSense drawings are historical source references, not newly redrafted drawings; inherited annotation crowding remains in those references. They are not a complete as-built installation recipe.</p>
-<h2 id="3-publication-audit">3. Publication audit</h2>
-<p>The new release uses a file allowlist and independent initial Git history. Every staged file was scanned before commit, including binary bytes, decompressed PDF streams, PDF metadata and attachment tables. The audit checks known credential formats, private keys, credential literals, personal paths, private network addresses and forbidden caches/manufacturing/firmware artifacts. It prints filenames/categories only, never matching secret text. A file hash/size inventory accompanies the release. Human review also checked dependency/source provenance, board hidden project files and BOM/harness content. Pattern scanning cannot prove the absence of every conceivable confidential or unlicensed string.</p>
-<p>The licensed DejaVu font replaces the previous Consolas-derived glyph atlas; original geometric saver code replaces acquired logo art. Font source/notices and fixed-cell renderer are included. Markdown and HTML content/headings are generated together; formal Gm notation uses MathJax 4 with raw TeX available offline. The initial README layout was inspected in Chrome. Strict UTF-8 checks now pass for all paired documents and the renderer rejects common mojibake/control/replacement artifacts. Final on-screen text and MathJax typesetting verification remained incomplete; source/HTML content, balanced math delimiters, native PDF previews and relative links were checked separately.</p>
-<p>No private history, credentials/NVS, session logs, device identities, unchecked photos, third-party manuals/logos, vendor STEP models, Gerbers, fabrication archives, placement/order files or flashable images are included. Private provenance is retained outside the public repository.</p>
-<h2 id="4-what-could-not-be-verified">4. What could not be verified</h2>
-<p>No first article, high-voltage connection, sensor phase/accuracy, creepage/clearance qualification, backfeed/fault test, mechanical fit, real display inspection, current-path coverage or multi-tube validation was performed. Rev A regulator identity/decoupling and final line-sensor wiring require confirmation. A successful build or DRC result does not close the <a href="qualification.html">electrical qualification gates</a>.</p></main></div></body></html>
+<p>Passing these checks means that the layout matches the schematic and keeps the set clearances. It does not show that the circuit works or is safe.</p>
+<p>The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with two exceptions:</p>
+<ul>
+<li><strong>Mounting holes.</strong> The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. All traces, pads and parts stayed where they were.</li>
+<li><strong>Plate-current board.</strong> Spare copper was removed from the isolation gap, from around one mounting hole and from the board edge. Every circuit connection is intact, with 7.85 mm between the two sides.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Size before</th>
+<th>Size now</th>
+<th style="text-align: right;">Closest tester-side copper to a 7 mm washer, before</th>
+<th style="text-align: right;">Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rev A Pod</td>
+<td>100 x 100 mm</td>
+<td>100 x 112 mm</td>
+<td style="text-align: right;">3.0 mm</td>
+<td style="text-align: right;">8.9 mm</td>
+</tr>
+<tr>
+<td>Plate-current board</td>
+<td>80 x 56 mm</td>
+<td>80 x 69 mm</td>
+<td style="text-align: right;">none (washer overlapped copper)</td>
+<td style="text-align: right;">7.4 mm</td>
+</tr>
+<tr>
+<td>Rev B Pod</td>
+<td>109 x 150 mm</td>
+<td>109 x 156 mm</td>
+<td style="text-align: right;">6.1 mm</td>
+<td style="text-align: right;">8.2 mm</td>
+</tr>
+<tr>
+<td>Line-voltage board</td>
+<td>82 x 40 mm</td>
+<td>unchanged</td>
+<td style="text-align: right;">7.2 mm</td>
+<td style="text-align: right;">7.2 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p>These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. Spacing was measured in the layout only; no board has been tested at high voltage.</p>
+<p>Details are in <a href="validation-hardware.json"><code>validation-hardware.json</code></a> and <a href="validation-geometry.json"><code>validation-geometry.json</code></a>. The geometry file records the comparison made before the outlines and holes were changed.</p>
+<h2 id="4-not-tested">4. Not tested</h2>
+<ul>
+<li>Isolation at high voltage, and behavior when a part fails</li>
+<li>Accuracy across a range of tubes, or against a laboratory Gm measurement</li>
+<li>Accuracy at full plate and screen voltage</li>
+<li>Phase shift between the grid and plate-current inputs</li>
+<li>The line-voltage board's accuracy and temperature drift</li>
+<li>Any tester other than one 539A</li>
+<li>The fit of the printed housing on another 539A</li>
+</ul>
+<p>The <a href="bring-up.html">first power-up checklist</a> covers the checks you should make on your own unit.</p></main></div></body></html>

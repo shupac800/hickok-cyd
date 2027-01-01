@@ -32,7 +32,24 @@
       }
     },
     "erc_before": 3,
-    "erc_after": 3
+    "erc_after": 3,
+    "published_layout": {
+      "note": "Board enlarged and mounting holes moved; copper areas refilled. Traces, other pads and parts unchanged.",
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": 0,
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      },
+      "board_size_mm": [
+        100,
+        112
+      ],
+      "minimum_hole_center_to_tester_copper_mm": 12.64
+    }
   },
   "rev-b": {
     "component_values_and_footprints_equal": true,
@@ -67,7 +84,24 @@
       }
     },
     "erc_before": 0,
-    "erc_after": 0
+    "erc_after": 0,
+    "published_layout": {
+      "note": "Board enlarged, H3 and H4 moved, HGND copper area cut back near H3; copper areas refilled. Traces, other pads and parts unchanged.",
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": 0,
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      },
+      "board_size_mm": [
+        109,
+        156
+      ],
+      "minimum_hole_center_to_tester_copper_mm": 11.9
+    }
   },
   "plate-current": {
     "component_values_and_footprints_equal": true,
@@ -120,7 +154,30 @@
       }
     },
     "erc_before": 0,
-    "erc_after": 0
+    "erc_after": 0,
+    "published_layout": {
+      "note": "Spare copper removed from the isolation gap, mounting hole H3 and board edge; net names removed from remaining spare copper; board enlarged and mounting holes moved. Traces, pads and parts unchanged.",
+      "violations": {
+        "count": 21,
+        "types": {
+          "track_dangling": 1,
+          "lib_footprint_mismatch": 20
+        }
+      },
+      "unconnected_items": 0,
+      "schematic_parity": {
+        "count": 2,
+        "types": {
+          "net_conflict": 2
+        }
+      },
+      "minimum_copper_gap_across_isolation_mm": 7.85,
+      "board_size_mm": [
+        80,
+        69
+      ],
+      "minimum_hole_center_to_tester_copper_mm": 11.09
+    }
   },
   "line-aux": {
     "component_values_and_footprints_equal": true,
@@ -155,7 +212,24 @@
       }
     },
     "erc_before": 0,
-    "erc_after": 0
+    "erc_after": 0,
+    "published_layout": {
+      "note": "Layout unchanged; mounting-hole rule tightened.",
+      "violations": {
+        "count": 0,
+        "types": {}
+      },
+      "unconnected_items": 0,
+      "schematic_parity": {
+        "count": 0,
+        "types": {}
+      },
+      "board_size_mm": [
+        82,
+        40
+      ],
+      "minimum_hole_center_to_tester_copper_mm": 10.87
+    }
   },
   "switch-sense": {
     "component_values_and_footprints_equal": true,

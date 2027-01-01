@@ -256,7 +256,6 @@
 			(uuid "0a5e212c-50dd-4b3d-85dd-91fd461e89bf")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -422,7 +421,6 @@
 			(uuid "0df3e879-2c82-415a-b604-1eba686d35d3")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -588,7 +586,6 @@
 			(uuid "4a15b3a7-f7a4-4d74-9b73-3601b0661dcf")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -962,7 +959,6 @@
 			(uuid "4f874b4b-d04d-441d-ab6e-56d82927f152")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -1128,7 +1124,6 @@
 			(uuid "07aa5fa3-67e6-483c-9f3a-20a60ef58cfa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -1294,7 +1289,6 @@
 			(uuid "3fab1fea-bc2a-43d7-ba09-87707ca0a77b")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -1460,7 +1454,6 @@
 			(uuid "167ad922-1ea7-44ed-9371-f05963d37d9a")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -1626,7 +1619,6 @@
 			(uuid "f2b79302-64de-4272-b38a-5416cd41dc6f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -1792,7 +1784,6 @@
 			(uuid "8094be0f-2ddc-4087-b281-59760bb9f706")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -1958,7 +1949,6 @@
 			(uuid "25e0ee01-8734-42ad-81a1-df0bfd60a8be")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -2124,7 +2114,6 @@
 			(uuid "09a6074e-68ed-4915-890f-bd511561cabd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -2498,7 +2487,6 @@
 			(uuid "db09e51e-03f1-4d77-8543-299833886fb8")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -2888,7 +2876,6 @@
 			(uuid "575565f9-a902-4610-9d24-65b7971ce946")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Converter_DCDC:Converter_DCDC_TRACO_TEA1-xxxxHI_THT"
 		(layer "F.Cu")
@@ -3124,7 +3111,6 @@
 			(uuid "47193907-d102-42b6-9469-cf9fa04be17d")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -3290,7 +3276,6 @@
 			(uuid "9cf41978-27bd-4189-9dca-269c9bd35508")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -3456,7 +3441,6 @@
 			(uuid "22fa6a74-656a-46ac-8c5e-44e4efb59fcd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -3622,7 +3606,6 @@
 			(uuid "1a6ea76a-a5fd-4e2e-9e7e-8c74ca70b68c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -4012,7 +3995,6 @@
 			(uuid "164c9a5d-ad32-4a9e-b0ff-0ef372bc3a7b")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -4178,7 +4160,6 @@
 			(uuid "84831c44-72ce-476c-9edf-cb15ff7de204")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -4344,7 +4325,6 @@
 			(uuid "61e000fa-9383-4077-a990-e5a66d3bbffc")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23-5"
 		(layer "F.Cu")
@@ -4751,7 +4731,6 @@
 			(uuid "bb99e21f-2878-4717-a26d-998d039b8c35")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -4917,7 +4896,6 @@
 			(uuid "d2d0dc57-ef46-47ef-9701-79a22d916b42")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -5083,7 +5061,6 @@
 			(uuid "03799d31-e3c8-43bf-a718-022d9e2fb7bd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -5249,7 +5226,6 @@
 			(uuid "040e58c1-8cb3-43a1-85f4-41b2f810d694")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -5639,7 +5615,6 @@
 			(uuid "c9702bfd-2713-4b01-8b85-d4a189928050")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -5805,7 +5780,6 @@
 			(uuid "eb1a52e0-73ed-4c56-8b1a-7196c32b975f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -5971,7 +5945,6 @@
 			(uuid "dbf77f2e-5ede-4bd2-86df-7ab21f3cdbd3")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -6441,7 +6414,6 @@
 			(uuid "27fd2188-16fe-4eac-b6d6-11d65a46046e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -6831,7 +6803,6 @@
 			(uuid "35a9e56e-3031-4386-88c9-5908c330e53f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -6997,7 +6968,6 @@
 			(uuid "e66dcec9-1e6a-4fbc-bcef-d8f3358a134f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7163,7 +7133,6 @@
 			(uuid "755868b9-ef77-4292-a320-eaf67a18a81c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7329,7 +7298,6 @@
 			(uuid "d0c4f87c-6aaf-40f1-a355-1ed91c627afa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7495,7 +7463,6 @@
 			(uuid "781cd240-7ef7-495d-b018-349faa780dfa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7661,7 +7628,6 @@
 			(uuid "16b0f40c-276e-4bae-8839-ab0c7b6e2468")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -7827,7 +7793,6 @@
 			(uuid "55fc216e-7b82-4437-a6af-b85c49f1b7cf")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -7993,7 +7958,6 @@
 			(uuid "c6477402-728e-4255-8ff7-dd83041bb3fa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -8159,7 +8123,6 @@
 			(uuid "a0b15815-584b-4d16-a36d-b446765c3afa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -8325,7 +8288,6 @@
 			(uuid "b7b3c679-ea56-4bfa-be78-d9286136c2a9")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -8491,7 +8453,6 @@
 			(uuid "70444db5-46bb-4bcd-8ad5-34db9da6fe41")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -8657,12 +8618,11 @@
 			(uuid "099bfc3f-301c-4fb8-9d2b-ddad5dcab887")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "2d553292-6954-4301-b190-a532aa0d7df9")
-		(at 96 4)
+		(at 96 -2)
 		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H2"
@@ -8958,7 +8918,6 @@
 			(uuid "9eb64f20-5524-4d46-9b96-6ad3f03fd13a")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -9124,7 +9083,6 @@
 			(uuid "f0594b82-e8ec-4627-ad1c-7d6c536b70e9")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -9290,7 +9248,6 @@
 			(uuid "910c8f66-3be7-4e44-9e83-efaccc6bd2f8")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -9456,7 +9413,6 @@
 			(uuid "a30f2c71-7d5e-4137-b4ba-0781cf99ba0f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -9622,7 +9578,6 @@
 			(uuid "162f03d8-c001-47dd-a61d-d8bad9c6a234")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -9788,7 +9743,6 @@
 			(uuid "6f635e93-0de9-4fa4-9bf9-b6f49ef88d0d")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -9954,7 +9908,6 @@
 			(uuid "018c8ab2-a885-4a82-99ac-e026576a553f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -10120,7 +10073,6 @@
 			(uuid "52e8e567-01b5-4814-8a3e-71ad084ed94e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -10286,7 +10238,6 @@
 			(uuid "59758f1d-87d9-4c92-8c16-5c4f2879a23b")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -10660,7 +10611,6 @@
 			(uuid "b8224338-c9bd-4866-8c32-aae5aab25e78")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -10826,7 +10776,6 @@
 			(uuid "9908a7ea-73bd-48ec-aa88-8848116e77ad")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -10992,12 +10941,11 @@
 			(uuid "2870e70a-97e2-4fdf-9bc0-c6c4bfb4e2de")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "3f5ead87-9008-41af-a4f0-7c06bceb8004")
-		(at 4 4)
+		(at 4 -2)
 		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H1"
@@ -11293,7 +11241,6 @@
 			(uuid "42df2385-c5f2-4041-ac8f-bcdf2ceb508d")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -11459,7 +11406,6 @@
 			(uuid "566ecc19-513f-4d32-b900-a85567aab3d3")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -11625,7 +11571,6 @@
 			(uuid "4c78476e-93db-43f7-b9ee-d2aeee3220ba")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -12015,7 +11960,6 @@
 			(uuid "a2516525-2b17-472b-8eea-926876af59d6")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -12405,7 +12349,6 @@
 			(uuid "ad27e4e4-5cec-4ba6-87fe-c3188cd58915")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -12571,7 +12514,6 @@
 			(uuid "db330967-55bd-4295-a46e-a1fbf2e22fc0")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -12737,7 +12679,6 @@
 			(uuid "b817947f-868c-4dc2-9ba0-7386ecf2c8b5")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -12903,7 +12844,6 @@
 			(uuid "818d9a7c-e8bc-4299-80dd-560d281488d6")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 		(layer "F.Cu")
@@ -13183,7 +13123,6 @@
 			(uuid "c6b338b3-3101-46c5-85bd-657bb11aa4c2")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Inductor_SMD:L_0805_2012Metric"
 		(layer "F.Cu")
@@ -13349,7 +13288,6 @@
 			(uuid "6f1e9e63-dd8b-4f97-ab0d-b2223557b4e2")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -13515,7 +13453,6 @@
 			(uuid "60c1e046-1c16-4994-a975-e00f2afcee00")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -13889,7 +13826,6 @@
 			(uuid "ded5d70b-cc61-4da8-a331-70882f6ac7b0")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -14055,7 +13991,6 @@
 			(uuid "e063fcbb-f838-487e-ae70-d95a12e917eb")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -14221,7 +14156,6 @@
 			(uuid "488b0fb7-c6a4-450e-b340-d4107b881979")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -14387,7 +14321,6 @@
 			(uuid "27a0a64f-3406-4606-a215-f631ee31a656")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -14553,7 +14486,6 @@
 			(uuid "00265e75-963f-4396-8fc5-53cb9fdca472")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -14719,7 +14651,6 @@
 			(uuid "1d6d07eb-180f-4221-81fb-307bf03f2258")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -14885,7 +14816,6 @@
 			(uuid "9a3c0220-f3f5-44e1-9392-92d29bd3edff")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -15051,7 +14981,6 @@
 			(uuid "a58aca65-8537-46c7-b70d-b22933adc1e4")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -15441,7 +15370,6 @@
 			(uuid "62f1c5ae-e537-4081-8d93-93edce7d4cdd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -15607,7 +15535,6 @@
 			(uuid "9c8a362c-a0f6-4ab4-b6ea-9102bfe0322b")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -15995,7 +15922,6 @@
 			(uuid "30ef63c3-dda6-43df-a360-2fff4b7554bf")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -16161,7 +16087,6 @@
 			(uuid "5cdd1b3b-7b8f-4a80-9da6-385948eb4e3b")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -16551,7 +16476,6 @@
 			(uuid "25a11930-a4f7-4f24-a559-69916d3f358e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -16717,7 +16641,6 @@
 			(uuid "ce7d8c0f-fce0-4426-87da-f73a894f17e2")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -16883,7 +16806,6 @@
 			(uuid "56f67f5f-b816-4948-b967-837fdebc49e1")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -17049,7 +16971,6 @@
 			(uuid "329ea8ac-0139-496d-a315-e1efbd322e36")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -17215,7 +17136,6 @@
 			(uuid "445ad2b1-098f-4f6c-97d1-6751ffaf7ebf")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -17381,7 +17301,6 @@
 			(uuid "72580209-f984-41c3-8758-108e30b0195f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -17547,7 +17466,6 @@
 			(uuid "471b2d70-050d-4a14-8530-dafe3601a086")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -17713,7 +17631,6 @@
 			(uuid "a7383ca6-e586-4d4e-a8ff-889abe9ce8ed")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -17879,7 +17796,6 @@
 			(uuid "ddd094bf-a1c8-4b43-b26b-d643dcba1b5e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -18253,7 +18169,6 @@
 			(uuid "01b19199-7eb2-4181-8bba-6b2f2195fce8")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -18419,7 +18334,6 @@
 			(uuid "18cced88-06bc-4e1d-b12e-2d8823688143")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -18585,7 +18499,6 @@
 			(uuid "afb50809-a71a-4e07-be9e-bbb5f545efcd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -18751,7 +18664,6 @@
 			(uuid "0c2d1239-3926-40af-954e-a359a07f1760")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -19125,7 +19037,6 @@
 			(uuid "c2f20264-f2fe-45a1-8373-9ae2a94783dc")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -19291,7 +19202,6 @@
 			(uuid "44e9cc42-8946-410a-9a26-c27a4771563c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -19681,7 +19591,6 @@
 			(uuid "7dec1605-50ee-4b5a-b63b-bd2df5d66d65")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -19847,7 +19756,6 @@
 			(uuid "6e80e125-7ac1-4951-8323-ec8d246b1a12")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -20237,7 +20145,6 @@
 			(uuid "403786d3-d2f8-404d-bcb7-c6375190cf34")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -20403,7 +20310,6 @@
 			(uuid "569d1a3b-c322-4dc0-bd52-96e7aaf67888")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -20569,7 +20475,6 @@
 			(uuid "4247a48c-3a1b-4672-91ca-786854e40a76")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -20735,7 +20640,6 @@
 			(uuid "0057f75d-57c0-4b17-a72b-cb3feee4209c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -20901,7 +20805,6 @@
 			(uuid "e390a71e-7e1e-48ca-9840-70781b4a52a2")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -21067,7 +20970,6 @@
 			(uuid "f0a99f88-c3e3-42d5-b391-f164fd4def94")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "LED_SMD:LED_0805_2012Metric"
 		(layer "F.Cu")
@@ -21284,7 +21186,6 @@
 			(uuid "04dc93e0-3cc0-4cab-bea6-913043d1eeac")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -21450,7 +21351,6 @@
 			(uuid "72088824-4a2a-4b1d-8332-80831dd59278")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -21616,7 +21516,6 @@
 			(uuid "8fd69f0f-4d87-444a-81d9-bc6021dd6bc3")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -21782,7 +21681,6 @@
 			(uuid "eec84f0d-f0d2-4cae-8430-3f9807d83acc")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -21948,7 +21846,6 @@
 			(uuid "ec127043-7299-4f69-bcb3-b3d43ed9c68d")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -22114,7 +22011,6 @@
 			(uuid "df6b92ef-728a-425f-8f60-61718bd9d348")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -22280,7 +22176,6 @@
 			(uuid "d8d1d40a-0429-4571-b410-8b40b15fc286")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -22446,7 +22341,6 @@
 			(uuid "22c878ab-574c-4cc2-8023-64d59cae1176")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -22612,7 +22506,6 @@
 			(uuid "9543110e-6d62-4655-8db6-4482d4af8e84")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -22778,7 +22671,6 @@
 			(uuid "60559352-cc6a-4632-aadf-cb4752bb3baa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -22944,7 +22836,6 @@
 			(uuid "c1a314ea-b4cd-4d1d-bdb8-6bf15604f7f0")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -23110,7 +23001,6 @@
 			(uuid "d07c8984-b9b6-446f-8e07-8c2c6101c2a1")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -23500,7 +23390,6 @@
 			(uuid "d72e9ced-d839-4f1e-ba14-20332c14e4ef")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -23890,7 +23779,6 @@
 			(uuid "13e94cc2-5de9-4441-83fe-9a89e9caf1e4")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -24056,7 +23944,6 @@
 			(uuid "ee5cbb18-d1b3-45c5-9188-e60280025a4e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -24222,12 +24109,11 @@
 			(uuid "c6c7deb1-71f5-4948-9fcd-c332818f3da0")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "a5838456-58f4-4927-ae6a-d396b3cc906a")
-		(at 4 96)
+		(at 4 102)
 		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H4"
@@ -24523,7 +24409,6 @@
 			(uuid "276f062e-9295-465a-8afe-7512efba1cab")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -24689,7 +24574,6 @@
 			(uuid "9bccbc69-dda8-49ba-a68a-23f08ea1ed98")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -24855,7 +24739,6 @@
 			(uuid "9841e8ec-9fe2-4666-9da6-43cb38d74b4d")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -25021,7 +24904,6 @@
 			(uuid "d6f32bde-e663-4758-a8d4-c2a5aee80709")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -25187,7 +25069,6 @@
 			(uuid "51917a7a-d338-481c-97ff-f2869ade694f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -25353,7 +25234,6 @@
 			(uuid "9172ee40-3a35-4917-949a-7faa893c15ae")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
 		(layer "F.Cu")
@@ -25657,7 +25537,6 @@
 			(uuid "ba4b18e4-66d7-484b-b678-1a1fdcc059ed")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -25823,7 +25702,6 @@
 			(uuid "a502cd62-3d70-43df-adc0-a9ed986734aa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -25989,7 +25867,6 @@
 			(uuid "161dad5a-9565-43ec-9694-f166f49d26b3")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -26377,7 +26254,6 @@
 			(uuid "f30e8d83-ecf7-4f46-a7a6-75fc4c6606a5")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -26543,7 +26419,6 @@
 			(uuid "8f9c1919-f8bd-4544-8386-09c1c188007c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -26933,7 +26808,6 @@
 			(uuid "f1585313-a971-4adb-9b03-922be7b19041")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -27307,7 +27181,6 @@
 			(uuid "79e01db5-541a-4c36-8762-ba9ba11a2e05")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -27473,7 +27346,6 @@
 			(uuid "8b50c8c4-146d-4d09-bd3a-fe33f2105623")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -27639,7 +27511,6 @@
 			(uuid "bbeb8f76-4fcb-42e0-b2be-1e05a996013c")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -27805,12 +27676,11 @@
 			(uuid "e7faf741-5706-40ee-aa56-582a77969b3a")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
 		(uuid "c3f769a4-e228-4a05-a8d3-4bb38b3df030")
-		(at 96 96)
+		(at 96 102)
 		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
 		(tags "mountinghole M3")
 		(property "Reference" "H3"
@@ -28106,7 +27976,6 @@
 			(uuid "5c0302d7-fa09-46a9-a855-e10527e63c7a")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -28496,7 +28365,6 @@
 			(uuid "c13c4972-b190-4eda-9006-cf1e63913f38")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -28662,7 +28530,6 @@
 			(uuid "910bc5a5-1047-4128-b5c0-43354b9cf190")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -28828,7 +28695,6 @@
 			(uuid "c2a32850-f292-4920-8be4-1b00a499cdc7")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -28994,7 +28860,6 @@
 			(uuid "2f8a714f-e865-44cf-a75e-e3ccf6898359")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -29160,7 +29025,6 @@
 			(uuid "e13cac57-f08b-4ed2-92ed-26b29e87fd7a")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -29534,7 +29398,6 @@
 			(uuid "ad2585bc-f431-4164-85ef-e66a9e0cd788")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -29924,7 +29787,6 @@
 			(uuid "4ddb4801-870f-4a59-ade4-2dba0f101e10")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -30312,7 +30174,6 @@
 			(uuid "1ed67ca3-c9b1-4890-a03a-3d6a8650c2d5")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -30478,7 +30339,6 @@
 			(uuid "4f20b306-d5ef-4be9-8689-691a758a809f")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -30644,7 +30504,6 @@
 			(uuid "f6d9a059-c448-4cba-be7a-8bd47502581e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -30810,7 +30669,6 @@
 			(uuid "0a43a67f-6956-41f8-8c97-2020b2f77858")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -30976,7 +30834,6 @@
 			(uuid "f4878543-a280-433e-8be7-c27896dccfae")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -31142,7 +30999,6 @@
 			(uuid "af00006d-4322-4565-becd-4e3e8cc4edcd")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -31308,7 +31164,6 @@
 			(uuid "4228f8c3-a207-4c69-99a4-bb20f157e833")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -31698,7 +31553,6 @@
 			(uuid "d8b0a3e0-3053-48b0-81e6-826be92254e2")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -31864,7 +31718,6 @@
 			(uuid "3479d0bf-48f8-4dfc-8029-96fd06549220")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -32030,7 +31883,6 @@
 			(uuid "5afde1a7-46d6-4b6e-9683-7f93775b82ee")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
@@ -32418,7 +32270,6 @@
 			(uuid "6cffdda0-b34d-460b-9a15-e4b362c4017e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -32584,7 +32435,6 @@
 			(uuid "46ac19fa-b2a1-46d6-a677-0416e1bfbdf8")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
@@ -32750,7 +32600,6 @@
 			(uuid "394aec50-b040-4ca7-82d8-d9b30f5936ca")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm"
 		(layer "F.Cu")
@@ -33220,7 +33069,6 @@
 			(uuid "a143ec9c-9e38-4031-85e5-9ca5f3a4f5de")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -33386,7 +33234,6 @@
 			(uuid "4718bd9a-bdf8-4512-bfe3-d90f03958ef1")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 		(layer "F.Cu")
@@ -33760,7 +33607,6 @@
 			(uuid "c59e5f07-cfec-4e6d-8740-554b57dd57b4")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -33926,7 +33772,6 @@
 			(uuid "1696784d-0500-433b-b364-201246b74588")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -34092,7 +33937,6 @@
 			(uuid "a7657564-52ac-4410-a480-1b10c33130c9")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
@@ -34482,7 +34326,6 @@
 			(uuid "c62e0172-da64-46a0-8216-d4b9c324affa")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -34648,7 +34491,6 @@
 			(uuid "2899997e-635d-4eb3-882f-c2e6aba6202e")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -34814,7 +34656,6 @@
 			(uuid "bdf32069-351f-404a-a28f-3e14aa940419")
 		)
 		(embedded_fonts no)
-
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -34980,7 +34821,6 @@
 			(uuid "d3efbf88-987e-46e2-94fe-fe7d849a2c93")
 		)
 		(embedded_fonts no)
-
 	)
 	(gr_line
 		(start 80 8)
@@ -34993,8 +34833,8 @@
 		(uuid "973d3bea-435f-49cf-87a0-b160f5bbbf50")
 	)
 	(gr_rect
-		(start 0 0)
-		(end 100 100)
+		(start 0 -6)
+		(end 100 106)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -41312,35 +41152,18 @@
 			(pts
 				(xy 99.343039 0.619685) (xy 99.388794 0.672489) (xy 99.4 0.724) (xy 99.4 99.276) (xy 99.380315 99.343039)
 				(xy 99.327511 99.388794) (xy 99.276 99.4) (xy 90.224 99.4) (xy 90.156961 99.380315) (xy 90.111206 99.327511)
-				(xy 90.1 99.276) (xy 90.1 95.878711) (xy 94.1495 95.878711) (xy 94.1495 96.121288) (xy 94.181161 96.361785)
-				(xy 94.243947 96.596104) (xy 94.336773 96.820205) (xy 94.336776 96.820212) (xy 94.458064 97.030289)
-				(xy 94.458066 97.030292) (xy 94.458067 97.030293) (xy 94.605733 97.222736) (xy 94.605739 97.222743)
-				(xy 94.777256 97.39426) (xy 94.777262 97.394265) (xy 94.969711 97.541936) (xy 95.179788 97.663224)
-				(xy 95.4039 97.756054) (xy 95.638211 97.818838) (xy 95.818586 97.842584) (xy 95.878711 97.8505)
-				(xy 95.878712 97.8505) (xy 96.121289 97.8505) (xy 96.169388 97.844167) (xy 96.361789 97.818838)
-				(xy 96.5961 97.756054) (xy 96.820212 97.663224) (xy 97.030289 97.541936) (xy 97.222738 97.394265)
-				(xy 97.394265 97.222738) (xy 97.541936 97.030289) (xy 97.663224 96.820212) (xy 97.756054 96.5961)
-				(xy 97.818838 96.361789) (xy 97.8505 96.121288) (xy 97.8505 95.878712) (xy 97.818838 95.638211)
-				(xy 97.756054 95.4039) (xy 97.663224 95.179788) (xy 97.541936 94.969711) (xy 97.394265 94.777262)
-				(xy 97.39426 94.777256) (xy 97.222743 94.605739) (xy 97.222736 94.605733) (xy 97.030293 94.458067)
-				(xy 97.030292 94.458066) (xy 97.030289 94.458064) (xy 96.820212 94.336776) (xy 96.820205 94.336773)
-				(xy 96.596104 94.243947) (xy 96.361785 94.181161) (xy 96.121289 94.1495) (xy 96.121288 94.1495)
-				(xy 95.878712 94.1495) (xy 95.878711 94.1495) (xy 95.638214 94.181161) (xy 95.403895 94.243947)
-				(xy 95.179794 94.336773) (xy 95.179785 94.336777) (xy 94.969706 94.458067) (xy 94.777263 94.605733)
-				(xy 94.777256 94.605739) (xy 94.605739 94.777256) (xy 94.605733 94.777263) (xy 94.458067 94.969706)
-				(xy 94.336777 95.179785) (xy 94.336773 95.179794) (xy 94.243947 95.403895) (xy 94.181161 95.638214)
-				(xy 94.1495 95.878711) (xy 90.1 95.878711) (xy 90.1 88.808772) (xy 90.1 88.577158) (xy 90.49198 88.185177)
-				(xy 90.494075 88.192993) (xy 90.559901 88.307007) (xy 90.652993 88.400099) (xy 90.767007 88.465925)
-				(xy 90.774822 88.468019) (xy 90.372542 88.870298) (xy 90.46264 88.930499) (xy 90.653725 89.009649)
-				(xy 90.653733 89.009651) (xy 90.856579 89.049999) (xy 90.856583 89.05) (xy 91.063417 89.05) (xy 91.06342 89.049999)
-				(xy 91.266266 89.009651) (xy 91.266274 89.009649) (xy 91.457359 88.930499) (xy 91.547456 88.870298)
-				(xy 91.145177 88.468019) (xy 91.152993 88.465925) (xy 91.267007 88.400099) (xy 91.360099 88.307007)
-				(xy 91.425925 88.192993) (xy 91.428019 88.185177) (xy 91.830298 88.587456) (xy 91.890499 88.497359)
-				(xy 91.969649 88.306274) (xy 91.969651 88.306266) (xy 92.009999 88.10342) (xy 92.01 88.103417) (xy 92.01 87.896583)
-				(xy 92.009999 87.896579) (xy 91.969651 87.693733) (xy 91.969649 87.693725) (xy 91.890499 87.50264)
-				(xy 91.830298 87.412542) (xy 91.428018 87.814821) (xy 91.425925 87.807007) (xy 91.360099 87.692993)
-				(xy 91.267007 87.599901) (xy 91.152993 87.534075) (xy 91.145177 87.53198) (xy 91.547455 87.129701)
-				(xy 91.547455 87.1297) (xy 91.457367 87.069505) (xy 91.457358 87.0695) (xy 91.266274 86.99035) (xy 91.266266 86.990348)
+				(xy 90.1 99.276) (xy 90.1 88.808772) (xy 90.1 88.577158) (xy 90.49198 88.185177) (xy 90.494075 88.192993)
+				(xy 90.559901 88.307007) (xy 90.652993 88.400099) (xy 90.767007 88.465925) (xy 90.774822 88.468019)
+				(xy 90.372542 88.870298) (xy 90.46264 88.930499) (xy 90.653725 89.009649) (xy 90.653733 89.009651)
+				(xy 90.856579 89.049999) (xy 90.856583 89.05) (xy 91.063417 89.05) (xy 91.06342 89.049999) (xy 91.266266 89.009651)
+				(xy 91.266274 89.009649) (xy 91.457359 88.930499) (xy 91.547456 88.870298) (xy 91.145177 88.468019)
+				(xy 91.152993 88.465925) (xy 91.267007 88.400099) (xy 91.360099 88.307007) (xy 91.425925 88.192993)
+				(xy 91.428019 88.185177) (xy 91.830298 88.587456) (xy 91.890499 88.497359) (xy 91.969649 88.306274)
+				(xy 91.969651 88.306266) (xy 92.009999 88.10342) (xy 92.01 88.103417) (xy 92.01 87.896583) (xy 92.009999 87.896579)
+				(xy 91.969651 87.693733) (xy 91.969649 87.693725) (xy 91.890499 87.50264) (xy 91.830298 87.412542)
+				(xy 91.428018 87.814821) (xy 91.425925 87.807007) (xy 91.360099 87.692993) (xy 91.267007 87.599901)
+				(xy 91.152993 87.534075) (xy 91.145177 87.53198) (xy 91.547455 87.129701) (xy 91.547455 87.1297)
+				(xy 91.457367 87.069505) (xy 91.457358 87.0695) (xy 91.266274 86.99035) (xy 91.266266 86.990348)
 				(xy 91.06342 86.95) (xy 90.856579 86.95) (xy 90.653733 86.990348) (xy 90.653725 86.99035) (xy 90.462639 87.0695)
 				(xy 90.372543 87.1297) (xy 90.372543 87.129701) (xy 90.774822 87.53198) (xy 90.767007 87.534075)
 				(xy 90.652993 87.599901) (xy 90.559901 87.692993) (xy 90.494075 87.807007) (xy 90.49198 87.814822)
@@ -41510,23 +41333,8 @@
 				(xy 85.89948 44.457218) (xy 85.8995 44.459432) (xy 85.8995 46.153998) (xy 85.879815 46.221037) (xy 85.827011 46.266792)
 				(xy 85.757853 46.276736) (xy 85.734545 46.271039) (xy 85.609701 46.227354) (xy 85.609699 46.227353)
 				(xy 85.57927 46.2245) (xy 85.579266 46.2245) (xy 83.924 46.2245) (xy 83.856961 46.204815) (xy 83.811206 46.152011)
-				(xy 83.8 46.1005) (xy 83.8 3.878711) (xy 94.1495 3.878711) (xy 94.1495 4.121288) (xy 94.181161 4.361785)
-				(xy 94.243947 4.596104) (xy 94.336773 4.820205) (xy 94.336776 4.820212) (xy 94.458064 5.030289)
-				(xy 94.458066 5.030292) (xy 94.458067 5.030293) (xy 94.605733 5.222736) (xy 94.605739 5.222743)
-				(xy 94.777256 5.39426) (xy 94.777262 5.394265) (xy 94.969711 5.541936) (xy 95.179788 5.663224) (xy 95.4039 5.756054)
-				(xy 95.638211 5.818838) (xy 95.818586 5.842584) (xy 95.878711 5.8505) (xy 95.878712 5.8505) (xy 96.121289 5.8505)
-				(xy 96.169388 5.844167) (xy 96.361789 5.818838) (xy 96.5961 5.756054) (xy 96.820212 5.663224) (xy 97.030289 5.541936)
-				(xy 97.222738 5.394265) (xy 97.394265 5.222738) (xy 97.541936 5.030289) (xy 97.663224 4.820212)
-				(xy 97.756054 4.5961) (xy 97.818838 4.361789) (xy 97.8505 4.121288) (xy 97.8505 3.878712) (xy 97.818838 3.638211)
-				(xy 97.756054 3.4039) (xy 97.663224 3.179788) (xy 97.541936 2.969711) (xy 97.394265 2.777262) (xy 97.39426 2.777256)
-				(xy 97.222743 2.605739) (xy 97.222736 2.605733) (xy 97.030293 2.458067) (xy 97.030292 2.458066)
-				(xy 97.030289 2.458064) (xy 96.820212 2.336776) (xy 96.820205 2.336773) (xy 96.596104 2.243947)
-				(xy 96.361785 2.181161) (xy 96.121289 2.1495) (xy 96.121288 2.1495) (xy 95.878712 2.1495) (xy 95.878711 2.1495)
-				(xy 95.638214 2.181161) (xy 95.403895 2.243947) (xy 95.179794 2.336773) (xy 95.179785 2.336777)
-				(xy 94.969706 2.458067) (xy 94.777263 2.605733) (xy 94.777256 2.605739) (xy 94.605739 2.777256)
-				(xy 94.605733 2.777263) (xy 94.458067 2.969706) (xy 94.336777 3.179785) (xy 94.336773 3.179794)
-				(xy 94.243947 3.403895) (xy 94.181161 3.638214) (xy 94.1495 3.878711) (xy 83.8 3.878711) (xy 83.8 0.724)
-				(xy 83.819685 0.656961) (xy 83.872489 0.611206) (xy 83.924 0.6) (xy 99.276 0.6)
+				(xy 83.8 46.1005) (xy 83.8 0.724) (xy 83.819685 0.656961) (xy 83.872489 0.611206) (xy 83.924 0.6)
+				(xy 99.276 0.6)
 			)
 		)
 		(filled_polygon
@@ -41951,44 +41759,27 @@
 			(pts
 				(xy 99.343039 0.619685) (xy 99.388794 0.672489) (xy 99.4 0.724) (xy 99.4 99.276) (xy 99.380315 99.343039)
 				(xy 99.327511 99.388794) (xy 99.276 99.4) (xy 90.224 99.4) (xy 90.156961 99.380315) (xy 90.111206 99.327511)
-				(xy 90.1 99.276) (xy 90.1 95.878711) (xy 94.1495 95.878711) (xy 94.1495 96.121288) (xy 94.181161 96.361785)
-				(xy 94.243947 96.596104) (xy 94.336773 96.820205) (xy 94.336776 96.820212) (xy 94.458064 97.030289)
-				(xy 94.458066 97.030292) (xy 94.458067 97.030293) (xy 94.605733 97.222736) (xy 94.605739 97.222743)
-				(xy 94.777256 97.39426) (xy 94.777262 97.394265) (xy 94.969711 97.541936) (xy 95.179788 97.663224)
-				(xy 95.4039 97.756054) (xy 95.638211 97.818838) (xy 95.818586 97.842584) (xy 95.878711 97.8505)
-				(xy 95.878712 97.8505) (xy 96.121289 97.8505) (xy 96.169388 97.844167) (xy 96.361789 97.818838)
-				(xy 96.5961 97.756054) (xy 96.820212 97.663224) (xy 97.030289 97.541936) (xy 97.222738 97.394265)
-				(xy 97.394265 97.222738) (xy 97.541936 97.030289) (xy 97.663224 96.820212) (xy 97.756054 96.5961)
-				(xy 97.818838 96.361789) (xy 97.8505 96.121288) (xy 97.8505 95.878712) (xy 97.818838 95.638211)
-				(xy 97.756054 95.4039) (xy 97.663224 95.179788) (xy 97.541936 94.969711) (xy 97.394265 94.777262)
-				(xy 97.39426 94.777256) (xy 97.222743 94.605739) (xy 97.222736 94.605733) (xy 97.030293 94.458067)
-				(xy 97.030292 94.458066) (xy 97.030289 94.458064) (xy 96.820212 94.336776) (xy 96.820205 94.336773)
-				(xy 96.596104 94.243947) (xy 96.361785 94.181161) (xy 96.121289 94.1495) (xy 96.121288 94.1495)
-				(xy 95.878712 94.1495) (xy 95.878711 94.1495) (xy 95.638214 94.181161) (xy 95.403895 94.243947)
-				(xy 95.179794 94.336773) (xy 95.179785 94.336777) (xy 94.969706 94.458067) (xy 94.777263 94.605733)
-				(xy 94.777256 94.605739) (xy 94.605739 94.777256) (xy 94.605733 94.777263) (xy 94.458067 94.969706)
-				(xy 94.336777 95.179785) (xy 94.336773 95.179794) (xy 94.243947 95.403895) (xy 94.181161 95.638214)
-				(xy 94.1495 95.878711) (xy 90.1 95.878711) (xy 90.1 88.808772) (xy 90.1 88.577158) (xy 90.49198 88.185177)
-				(xy 90.494075 88.192993) (xy 90.559901 88.307007) (xy 90.652993 88.400099) (xy 90.767007 88.465925)
-				(xy 90.774822 88.468019) (xy 90.372542 88.870298) (xy 90.46264 88.930499) (xy 90.653725 89.009649)
-				(xy 90.653733 89.009651) (xy 90.856579 89.049999) (xy 90.856583 89.05) (xy 91.063417 89.05) (xy 91.06342 89.049999)
-				(xy 91.266266 89.009651) (xy 91.266274 89.009649) (xy 91.457359 88.930499) (xy 91.547456 88.870298)
-				(xy 91.145177 88.468019) (xy 91.152993 88.465925) (xy 91.267007 88.400099) (xy 91.360099 88.307007)
-				(xy 91.425925 88.192993) (xy 91.428019 88.185177) (xy 91.830298 88.587456) (xy 91.890499 88.497359)
-				(xy 91.969649 88.306274) (xy 91.969651 88.306266) (xy 92.009999 88.10342) (xy 92.01 88.103417) (xy 92.01 87.896583)
-				(xy 92.009999 87.896579) (xy 91.969651 87.693733) (xy 91.969649 87.693725) (xy 91.890499 87.50264)
-				(xy 91.859937 87.4569) (xy 92.4495 87.4569) (xy 92.4495 88.543091) (xy 92.460123 88.631562) (xy 92.515639 88.772342)
-				(xy 92.51564 88.772344) (xy 92.607077 88.892922) (xy 92.657213 88.930941) (xy 92.727658 88.984361)
-				(xy 92.868436 89.039876) (xy 92.956901 89.0505) (xy 94.043098 89.050499) (xy 94.131564 89.039876)
-				(xy 94.272342 88.984361) (xy 94.392922 88.892922) (xy 94.484361 88.772342) (xy 94.539876 88.631564)
-				(xy 94.5505 88.543099) (xy 94.550499 87.456902) (xy 94.539876 87.368436) (xy 94.484361 87.227658)
-				(xy 94.484359 87.227655) (xy 94.392922 87.107077) (xy 94.272344 87.01564) (xy 94.272342 87.015639)
-				(xy 94.131564 86.960124) (xy 94.131561 86.960123) (xy 94.043099 86.9495) (xy 92.956908 86.9495)
-				(xy 92.868437 86.960123) (xy 92.727657 87.015639) (xy 92.727655 87.01564) (xy 92.607077 87.107077)
-				(xy 92.51564 87.227655) (xy 92.460124 87.368437) (xy 92.460123 87.368438) (xy 92.4495 87.4569) (xy 91.859937 87.4569)
-				(xy 91.830298 87.412542) (xy 91.428018 87.814821) (xy 91.425925 87.807007) (xy 91.360099 87.692993)
-				(xy 91.267007 87.599901) (xy 91.152993 87.534075) (xy 91.145177 87.53198) (xy 91.547455 87.129701)
-				(xy 91.547455 87.1297) (xy 91.457367 87.069505) (xy 91.457358 87.0695) (xy 91.266274 86.99035) (xy 91.266266 86.990348)
+				(xy 90.1 99.276) (xy 90.1 88.808772) (xy 90.1 88.577158) (xy 90.49198 88.185177) (xy 90.494075 88.192993)
+				(xy 90.559901 88.307007) (xy 90.652993 88.400099) (xy 90.767007 88.465925) (xy 90.774822 88.468019)
+				(xy 90.372542 88.870298) (xy 90.46264 88.930499) (xy 90.653725 89.009649) (xy 90.653733 89.009651)
+				(xy 90.856579 89.049999) (xy 90.856583 89.05) (xy 91.063417 89.05) (xy 91.06342 89.049999) (xy 91.266266 89.009651)
+				(xy 91.266274 89.009649) (xy 91.457359 88.930499) (xy 91.547456 88.870298) (xy 91.145177 88.468019)
+				(xy 91.152993 88.465925) (xy 91.267007 88.400099) (xy 91.360099 88.307007) (xy 91.425925 88.192993)
+				(xy 91.428019 88.185177) (xy 91.830298 88.587456) (xy 91.890499 88.497359) (xy 91.969649 88.306274)
+				(xy 91.969651 88.306266) (xy 92.009999 88.10342) (xy 92.01 88.103417) (xy 92.01 87.896583) (xy 92.009999 87.896579)
+				(xy 91.969651 87.693733) (xy 91.969649 87.693725) (xy 91.890499 87.50264) (xy 91.859937 87.4569)
+				(xy 92.4495 87.4569) (xy 92.4495 88.543091) (xy 92.460123 88.631562) (xy 92.515639 88.772342) (xy 92.51564 88.772344)
+				(xy 92.607077 88.892922) (xy 92.657213 88.930941) (xy 92.727658 88.984361) (xy 92.868436 89.039876)
+				(xy 92.956901 89.0505) (xy 94.043098 89.050499) (xy 94.131564 89.039876) (xy 94.272342 88.984361)
+				(xy 94.392922 88.892922) (xy 94.484361 88.772342) (xy 94.539876 88.631564) (xy 94.5505 88.543099)
+				(xy 94.550499 87.456902) (xy 94.539876 87.368436) (xy 94.484361 87.227658) (xy 94.484359 87.227655)
+				(xy 94.392922 87.107077) (xy 94.272344 87.01564) (xy 94.272342 87.015639) (xy 94.131564 86.960124)
+				(xy 94.131561 86.960123) (xy 94.043099 86.9495) (xy 92.956908 86.9495) (xy 92.868437 86.960123)
+				(xy 92.727657 87.015639) (xy 92.727655 87.01564) (xy 92.607077 87.107077) (xy 92.51564 87.227655)
+				(xy 92.460124 87.368437) (xy 92.460123 87.368438) (xy 92.4495 87.4569) (xy 91.859937 87.4569) (xy 91.830298 87.412542)
+				(xy 91.428018 87.814821) (xy 91.425925 87.807007) (xy 91.360099 87.692993) (xy 91.267007 87.599901)
+				(xy 91.152993 87.534075) (xy 91.145177 87.53198) (xy 91.547455 87.129701) (xy 91.547455 87.1297)
+				(xy 91.457367 87.069505) (xy 91.457358 87.0695) (xy 91.266274 86.99035) (xy 91.266266 86.990348)
 				(xy 91.06342 86.95) (xy 90.856579 86.95) (xy 90.653733 86.990348) (xy 90.653725 86.99035) (xy 90.462639 87.0695)
 				(xy 90.372543 87.1297) (xy 90.372543 87.129701) (xy 90.774822 87.53198) (xy 90.767007 87.534075)
 				(xy 90.652993 87.599901) (xy 90.559901 87.692993) (xy 90.494075 87.807007) (xy 90.49198 87.814822)
@@ -42185,23 +41976,8 @@
 				(xy 88.054375 40.923533) (xy 88.054366 40.923538) (xy 87.947831 40.994723) (xy 87.947827 40.994726)
 				(xy 87.857226 41.085327) (xy 87.857223 41.085331) (xy 87.786038 41.191866) (xy 87.786033 41.191875)
 				(xy 87.736999 41.310255) (xy 87.736997 41.310261) (xy 87.712 41.435928) (xy 87.712 41.435931) (xy 87.712 41.564069)
-				(xy 87.712 41.564071) (xy 87.711999 41.564071) (xy 83.8 41.564071) (xy 83.8 3.878711) (xy 94.1495 3.878711)
-				(xy 94.1495 4.121288) (xy 94.181161 4.361785) (xy 94.243947 4.596104) (xy 94.336773 4.820205) (xy 94.336776 4.820212)
-				(xy 94.458064 5.030289) (xy 94.458066 5.030292) (xy 94.458067 5.030293) (xy 94.605733 5.222736)
-				(xy 94.605739 5.222743) (xy 94.777256 5.39426) (xy 94.777262 5.394265) (xy 94.969711 5.541936) (xy 95.179788 5.663224)
-				(xy 95.4039 5.756054) (xy 95.638211 5.818838) (xy 95.818586 5.842584) (xy 95.878711 5.8505) (xy 95.878712 5.8505)
-				(xy 96.121289 5.8505) (xy 96.169388 5.844167) (xy 96.361789 5.818838) (xy 96.5961 5.756054) (xy 96.820212 5.663224)
-				(xy 97.030289 5.541936) (xy 97.222738 5.394265) (xy 97.394265 5.222738) (xy 97.541936 5.030289)
-				(xy 97.663224 4.820212) (xy 97.756054 4.5961) (xy 97.818838 4.361789) (xy 97.8505 4.121288) (xy 97.8505 3.878712)
-				(xy 97.818838 3.638211) (xy 97.756054 3.4039) (xy 97.663224 3.179788) (xy 97.541936 2.969711) (xy 97.394265 2.777262)
-				(xy 97.39426 2.777256) (xy 97.222743 2.605739) (xy 97.222736 2.605733) (xy 97.030293 2.458067) (xy 97.030292 2.458066)
-				(xy 97.030289 2.458064) (xy 96.820212 2.336776) (xy 96.820205 2.336773) (xy 96.596104 2.243947)
-				(xy 96.361785 2.181161) (xy 96.121289 2.1495) (xy 96.121288 2.1495) (xy 95.878712 2.1495) (xy 95.878711 2.1495)
-				(xy 95.638214 2.181161) (xy 95.403895 2.243947) (xy 95.179794 2.336773) (xy 95.179785 2.336777)
-				(xy 94.969706 2.458067) (xy 94.777263 2.605733) (xy 94.777256 2.605739) (xy 94.605739 2.777256)
-				(xy 94.605733 2.777263) (xy 94.458067 2.969706) (xy 94.336777 3.179785) (xy 94.336773 3.179794)
-				(xy 94.243947 3.403895) (xy 94.181161 3.638214) (xy 94.1495 3.878711) (xy 83.8 3.878711) (xy 83.8 0.724)
-				(xy 83.819685 0.656961) (xy 83.872489 0.611206) (xy 83.924 0.6) (xy 99.276 0.6)
+				(xy 87.712 41.564071) (xy 87.711999 41.564071) (xy 83.8 41.564071) (xy 83.8 0.724) (xy 83.819685 0.656961)
+				(xy 83.872489 0.611206) (xy 83.924 0.6) (xy 99.276 0.6)
 			)
 		)
 	)

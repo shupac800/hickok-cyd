@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardware and the modified Rev A prototype</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hardware guide</title><style>
 :root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
 .page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
@@ -15,162 +15,414 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#design-evidence-as-built-annotations-and-rev-b-review">Design evidence, as-built annotations and Rev B review</a></li>
-<li><a href="#executive-summary">Executive summary</a></li>
-<li><a href="#1-annotated-as-built-wiring">1. Annotated as-built wiring</a></li>
-<li><a href="#2-rev-a-channels-and-current-path">2. Rev A channels and current path</a></li>
-<li><a href="#3-line-adj-sensor-and-transformer-source">3. Line Adj sensor and transformer source</a></li>
-<li><a href="#4-rev-b-integrated-design">4. Rev B integrated design</a></li>
-<li><a href="#5-switchsense-and-housing">5. SwitchSense and housing</a></li>
+<li><a href="#boards-input-ranges-power-and-ordering">Boards, input ranges, power and ordering</a></li>
+<li><a href="#1-the-boards">1. The boards</a><ul>
+<li><a href="#mounting">Mounting</a></li>
+</ul>
+</li>
+<li><a href="#2-rev-a-inputs">2. Rev A inputs</a></li>
+<li><a href="#3-rev-a-changes-needed-for-plate-current">3. Rev A changes needed for plate current</a><ul>
+<li><a href="#plate-current-board">Plate-current board</a></li>
+</ul>
+</li>
+<li><a href="#4-powering-the-rev-a-pod">4. Powering the Rev A Pod</a></li>
+<li><a href="#5-line-voltage-board">5. Line-voltage board</a></li>
+<li><a href="#6-rev-b">6. Rev B</a></li>
+<li><a href="#7-ordering-boards-and-parts">7. Ordering boards and parts</a><ul>
+<li><a href="#bills-of-materials">Bills of materials</a></li>
+<li><a href="#soldering-order-for-the-rev-a-pod">Soldering order for the Rev A Pod</a></li>
+</ul>
+</li>
 </ul>
 </div>
-</nav><main><h1 id="hardware-and-the-modified-rev-a-prototype">Hardware and the modified Rev A prototype</h1>
-<h2 id="design-evidence-as-built-annotations-and-rev-b-review">Design evidence, as-built annotations and Rev B review</h2>
-<p><strong>Release:</strong> v0.1.0-experimental<br>
-<strong>Status:</strong> Original Rev A drawing retained as history; reported modifications distinguished from verified native design.</p>
-<h2 id="executive-summary">Executive summary</h2>
-<p>The original Rev A schematic is not the complete wiring of the running modified Rev A prototype. Two important changes are the host-side 3.3 V dead-bug regulator powered from host 5 V, and conversion of the former FIL_LO J4/AIN3 cell to a DC-coupled current input. The annotated drawing below records those changes without inventing the unidentified regulator's pinout or installed capacitors.</p>
-<p>Read the <a href="hookup.html">hookup and wafer takeoff guide</a> alongside this hardware record. It retains the selector landing-point and de-energized continuity schedule, corrects J4 for the daughterboard, and marks the Line Adj primary terminal pair incomplete pending photo/verification.</p>
-<h2 id="1-annotated-as-built-wiring">1. Annotated as-built wiring</h2>
-<p><img alt="Reported Rev A modifications; uncertain details marked" src="rev_a_as_built.svg" /></p>
-<p>The host regulator sits on the <strong>CYD side</strong> of the Pod isolation barrier. It is distinct from original Pod regulator U8 on the isolated measurement side. Prototype modification reports describe a 3.3 V supply derived from host 5 V. The exact regulator MPN, physical pins, host-rail connection points, output-load connections, startup sequence and installed capacitor values are unconfirmed. Its datasheet reportedly calls for 1 uF on input and output; that is a requirement to check against the identified device, not evidence that capacitors are fitted. Verify the host return and USB/backfeed behavior before using this as a wiring recipe. Never join HOST_GND and POD_GND across the barrier.</p>
+</nav><main><h1 id="hardware-guide">Hardware guide</h1>
+<h2 id="boards-input-ranges-power-and-ordering">Boards, input ranges, power and ordering</h2>
+<p>This guide explains what each board does and what you need to know to build it. Schematic PDFs sit beside the KiCad files, so you can read along without installing KiCad.</p>
+<p>Two terms appear throughout:</p>
+<ul>
+<li><strong>Pod</strong>: the main measurement board.</li>
+<li><strong>Pod ground</strong> (<code>POD_GND</code>): the Pod's measurement reference. It connects to the tester's bias supply and is <em>not</em> chassis ground or display ground.</li>
+</ul>
+<h2 id="1-the-boards">1. The boards</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Original Rev A</th>
-<th>Reported modification</th>
-<th>Remaining confirmation</th>
+<th>Board</th>
+<th>KiCad files</th>
+<th>Size</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Host isolator supply expected from CYD 3.3 V</td>
-<td>Added dead-bug 3.3 V regulator from host 5 V</td>
-<td>MPN, pinout, mounting, actual input/output connections, decoupling, startup and backfeed</td>
+<td>Pod, Rev A</td>
+<td><a href="../hardware/rev-a-original/"><code>rev-a-original/</code></a>, <a href="../hardware/rev-a-original/Hickok-Pod.pdf">schematic PDF</a></td>
+<td>100 x 112 mm, 2 layers</td>
+<td>Built and working as a 100 x 100 mm board, with the changes in section 3. This larger outline has not been made</td>
 </tr>
 <tr>
-<td>J4 FIL_LO / AIN3 AC voltage cell</td>
-<td>2 ohm AMC3301 differential current output, DC coupled</td>
-<td>Installed output polarity, continuity, current-path coverage and final population</td>
+<td>Plate-current board</td>
+<td><a href="../hardware/plate-current/"><code>plate-current/</code></a>, <a href="../hardware/plate-current/Hickok-PlateCurrent-TH.pdf">schematic PDF</a></td>
+<td>80 x 69 mm, 1 layer</td>
+<td>Circuit built and working. The layout here has a larger outline and no spare copper in the isolation gap, and has not been etched since</td>
 </tr>
 <tr>
-<td>FIL_LO A0/A1/B0/B1: 1 Mohm</td>
-<td>Four 75 kohm 0.1% Susumu RG3216P-7502-B-T5</td>
-<td>Corresponding refs R401/R402/R404/R405; verify on physical board</td>
+<td>Line-voltage board</td>
+<td><a href="../hardware/line-aux/"><code>line-aux/</code></a>, <a href="../hardware/line-aux/Hickok-LineSense.pdf">schematic PDF</a></td>
+<td>82 x 40 mm, 2 layers</td>
+<td>Layout passes KiCad's checks. Accuracy has not been measured</td>
 </tr>
 <tr>
-<td>FIL_LO A2/B2: coupling capacitors</td>
-<td>Two 0 ohm links, candidate RC1206JR-070RL</td>
-<td>Former capacitor refs C404/C405; verify installed links</td>
+<td>SwitchSense</td>
+<td><a href="../hardware/switch-sense/"><code>switch-sense/</code></a>, <a href="../hardware/switch-sense/SwitchSense-D-HandEtch.pdf">schematic PDF</a></td>
+<td>181 x 30 mm, 1 layer</td>
+<td>Built and working. See the <a href="switchsense.html">SwitchSense guide</a></td>
 </tr>
 <tr>
-<td>FIL_LO local 0603 feedback/pedestal/filter parts</td>
-<td>Retained: RL/RP 200 kohm, RF 100 kohm, CP/CF 100 pF</td>
-<td>Verify no additional undocumented changes</td>
+<td>Pod, Rev B</td>
+<td><a href="../hardware/rev-b/"><code>rev-b/</code></a>, <a href="../hardware/rev-b/Hickok-Pod-RevB.pdf">schematic PDF</a></td>
+<td>109 x 156 mm, 2 layers</td>
+<td>Never built</td>
 </tr>
 </tbody>
 </table></div>
-<p>The <a href="../hardware/rev-a-original/BOM-as-modified.csv">as-modified BOM</a> is the original design inventory plus those explicit changes and unknown host-side additions. The <a href="../hardware/plate-current/BOM-source.csv">through-hole current-board BOM</a> is separate. Parts in a design BOM are not proof of their installed identity. The optional shunt candidates in older notes are not interchangeable without fresh calibration and qualification.</p>
-<h2 id="2-rev-a-channels-and-current-path">2. Rev A channels and current path</h2>
+<p>The Rev A KiCad files show the circuit as first designed. They do not include the section 3 changes.</p>
+<h3 id="mounting">Mounting</h3>
+<p>The Pod, plate-current and line-voltage boards have four 3.2 mm holes for M3 screws. You can use metal screws, washers and standoffs up to 7 mm across. With a 7 mm washer in place, at least 6.4 mm remains between the metal and any copper connected to the tester's circuits. The KiCad design rules enforce this spacing.</p>
+<ul>
+<li><strong>Do not use larger hardware.</strong> A wide washer or bracket uses up the spacing.</li>
+<li><strong>The two holes on the Pod's display side</strong> have display ground copper under the washer. Solder mask covers it, but assume that metal hardware there may connect to display ground.</li>
+<li><strong>Allow for the board edges and the underside.</strong> The hole spacing does not cover them: some high-voltage copper is less than 6.4 mm from an edge. Keep a metal enclosure at least 6.4 mm from the board edges and from every solder joint and trimmed lead. Standoffs 10 mm tall leave room for this if you trim leads to 3 mm or less.</li>
+</ul>
+<p>SwitchSense carries 3.3 V only and mounts differently. See its <a href="switchsense.html">guide</a>.</p>
+<h2 id="2-rev-a-inputs">2. Rev A inputs</h2>
+<p>Each Pod input uses the same circuit: a resistor string, clamp diodes and an op amp that places the signal within the ADC's 0-3 V range. Terminal 1 of each connector is the positive input and terminal 2 is the negative input. The two bias inputs are single-ended and measure terminal 1 against Pod ground.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Input</th>
-<th>ADC</th>
-<th>Use</th>
+<th>Connector</th>
+<th>ADC input</th>
+<th>Measures</th>
+<th>Usable range</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>J1 BIAS_HI</td>
+<td>J1 <code>BIAS_HI</code></td>
 <td>AIN0</td>
-<td>Bias high range</td>
+<td>Bias, high range</td>
+<td>-0.8 to +73 V DC</td>
 </tr>
 <tr>
-<td>J2 BIAS_LO</td>
+<td>J2 <code>BIAS_LO</code></td>
 <td>AIN1</td>
-<td>Bias low range</td>
+<td>Bias, low range</td>
+<td>-0.8 to +13.9 V DC</td>
 </tr>
 <tr>
-<td>J3 FIL_HI</td>
+<td>J3 <code>FIL_HI</code></td>
 <td>AIN2</td>
-<td>Every filament measurement</td>
+<td>Filament</td>
+<td>141 V RMS</td>
 </tr>
 <tr>
-<td>Modified J4, formerly FIL_LO</td>
+<td>J4 <code>FIL_LO</code></td>
 <td>AIN3</td>
-<td>DC-coupled plate current from 2 ohm AMC3301 board</td>
+<td>Plate current, after the section 3 changes</td>
+<td>+/-125 mA instantaneous</td>
 </tr>
 <tr>
-<td>J5 GRID_SIG</td>
+<td>J5 <code>GRID_SIG</code></td>
 <td>AIN4</td>
-<td>Grid excitation fundamental and waveform</td>
+<td>Grid test signal</td>
+<td>5.9 V peak, 4.2 V RMS</td>
 </tr>
 <tr>
-<td>J6 PLATE</td>
+<td>J6 <code>PLATE</code></td>
 <td>AIN5</td>
-<td>Plate voltage</td>
+<td>Plate to cathode</td>
+<td>+/-300 V</td>
 </tr>
 <tr>
-<td>J7 SCREEN</td>
+<td>J7 <code>SCREEN</code></td>
 <td>AIN6</td>
-<td>Screen voltage</td>
+<td>Screen to cathode</td>
+<td>+/-300 V</td>
 </tr>
 <tr>
-<td>J8 Line Adj (<code>LINE_AUX</code> in firmware)</td>
+<td>J8 <code>Line Adj</code></td>
 <td>AIN7</td>
-<td>Isolated Line Adj sensing path; verify actual fitted sensor</td>
+<td>Output of the line-voltage board</td>
+<td>3.0 V peak, 2.1 V RMS</td>
+</tr>
+<tr>
+<td>J9</td>
+<td>none</td>
+<td>Pod ground, both terminals</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p>The daughterboard shunt is in the verified plate-current series path; its high side can sit at hazardous plate potential. The AMC3301 isolated low side is powered from the Pod isolated rail and returns to POD_GND. OUTP/OUTN feed the positive/negative J4 differential inputs; final connector pin/polarity must be checked on the actual assembly. The nominal 2 ohm shunt, 8.2 amplifier gain and 2/3 Pod gain give 10.9333 mV/mA at the ADC around 1.500 V. The +/-125 mA limit applies to instantaneous current, not just the displayed mean. The plate-cap path may bypass the front-post shunt. Verify every relevant tube routing with the tester unplugged and discharged.</p>
-<p>The through-hole current-board PCB layout is withheld: the source baseline has 23 DRC findings, 20 unconnected items and two schematic/PCB net conflicts. Its schematic and BOM are provided for review; those findings must be resolved against the actual assembly before reproducing the board. This publication does not infer that the source layout is the exact installed artwork.</p>
-<h2 id="3-line-adj-sensor-and-transformer-source">3. Line Adj sensor and transformer source</h2>
-<p>“Line Adj” means transformer-primary true-RMS voltage after the line-adjust rheostat. It is distinct from incoming mains, and from the original meter's P7-selected incoming-line context. Public schematic/PCB electrical labels use <code>LINE_ADJ</code>; legacy firmware channel/telemetry/calibration identifiers retain <code>LINE_AUX</code> for compatibility. The dashboard label is “Line Adj.”</p>
-<p>The documented preferred transformer donor source is the <a href="https://www.amazon.com/dp/B0G1S9V4D8">EC Buying 5Pcs ZMPT101B active-output voltage-transformer module, ASIN B0G1S9V4D8</a>. Prototype sourcing notes identify it as the ZMPT101B/LM358 donor module. This recommendation concerns <strong>harvesting the transformer</strong> for the passive Line Adj board, not assuming the complete inexpensive powered module is mains-safe. Current availability, price, authenticity and insulation qualification are unverified. Verify the donor's actual transformer and pinout before use.</p>
-<p>The passive source design uses ZMPT101K-compatible pads and a ZMPT101B candidate; earlier notes give a 12.7 by 10 mm pin grid. Confirm the actual donor, body clearance, winding isolation, ratio, burden, working/transient voltage and thermal limits against manufacturer information. The original design's 200 ohm burden differs from cited manufacturer characterization conditions and requires empirical calibration. A powered LM358 module used on a direct CYD IO39 test path is a separate implementation: it must not be confused with the passive transformer's secondary feeding Pod J8. Available records do not establish the final installed line-sensor wiring; that is an as-built confirmation item.</p>
-<h2 id="4-rev-b-integrated-design">4. Rev B integrated design</h2>
-<p>Rev B integrates line sensing, isolated power, a 0.5 ohm AMC3301 current input, SPI-controlled range selection, pedestal self-test and status indication. It has <strong>never been built or bench validated</strong>. <a href="../hardware/rev-b/Hickok-Pod-RevB.kicad_pro">Editable source</a>, <a href="../hardware/rev-b/RevB-parts.csv">engineering BOM</a>, <a href="../hardware/rev-b/RevB-channels.csv">channel map</a>, <a href="../hardware/rev-b/RevB-harness.csv">harness review</a> and <a href="../hardware/rev-b/RevB-review.csv">open review items</a> describe the design evidence. Its MPNs and footprints are candidates pending qualification; this is not an assembly-order release.</p>
+<p>Do not exceed 300 V peak between any two input terminals, or between any terminal and Pod ground. Bias is wired as a positive voltage; the touchscreen shows it as negative grid bias. Bias uses both J1 and J2, and the firmware switches between them.</p>
+<p>"Line Adj" is the voltage across the power transformer primary, <em>after</em> the LINE ADJUST control. It is not the wall voltage. The firmware and its logs call this input <code>LINE_AUX</code>.</p>
+<h2 id="3-rev-a-changes-needed-for-plate-current">3. Rev A changes needed for plate current</h2>
+<p>Rev A was designed with a second filament input at J4. J4 now carries plate current instead, and the firmware expects that. Fit the parts in the last column during assembly.</p>
+<p><img alt="Rev A plate-current connections and 3.3 V supply" src="rev_a_as_built.svg" /></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Rev B ADC</th>
+<th>Parts on the Pod</th>
+<th>Rev A schematic</th>
+<th>Fit instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R401, R402, R404, R405 (1206)</td>
+<td>1 Mohm</td>
+<td>75 kohm, 0.1% (Susumu RG3216P-7502-B-T5)</td>
+</tr>
+<tr>
+<td>C404, C405 (1206)</td>
+<td>100 nF</td>
+<td>0 ohm link (Yageo RC1206JR-070RL)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave the other J4 parts (R407 to R409, C401 to C403) at their original values. Never connect the filament supply to J4 after making this change.</p>
+<h3 id="plate-current-board">Plate-current board</h3>
+<p>A 2 ohm resistor goes in series with the tube's plate supply at the tester's PLATE CURRENT posts. The AMC3301 amplifies the voltage across it by 8.2 and passes it over its own isolation barrier. With the Pod's gain of 2/3, the ADC sees 1.500 V at zero current plus 10.93 mV per mA.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Plate-current board</th>
+<th>Connects to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1-1</td>
+<td>PLATE CURRENT post on the supply side</td>
+</tr>
+<tr>
+<td>J1-2</td>
+<td>PLATE CURRENT post on the tube side</td>
+</tr>
+<tr>
+<td>J2-1 <code>OUTN</code></td>
+<td>Pod J4-2</td>
+</tr>
+<tr>
+<td>J2-2 <code>OUTP</code></td>
+<td>Pod J4-1</td>
+</tr>
+<tr>
+<td>J2-3 <code>+3V3_ISO</code></td>
+<td>Pod isolated 3.3 V, at the tab of U8</td>
+</tr>
+<tr>
+<td>J2-4 <code>POD_GND</code></td>
+<td>Pod J9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The J1 side of this board sits at plate voltage, roughly 150 to 260 V peak.</strong> Enclose it.</p>
+<p><strong>Making the board.</strong> The layout is 80 x 69 mm with copper on the bottom only (<code>B.Cu</code>), so you can etch it at home or order it.</p>
+<ul>
+<li>Solder the AMC3301 to the copper side. All other parts go in from the bare side.</li>
+<li>R4 and R5 are required links that carry traces over one another. Use 0 ohm resistors or bare wire.</li>
+<li>To etch it by toner transfer, print <code>B.Cu</code> the way KiCad shows it from the component side, <em>not</em> mirrored. Placing the toner face down does the mirroring.</li>
+<li>Leave the isolation gap empty. It is the strip about 8 mm wide under the AMC3301, from the top edge of the board to the bottom. Do not add copper there to save etchant or help the toner stick, and clean off any flux.</li>
+</ul>
+<p>The small hatched patches of copper on each side of the gap are unused and not connected to anything. You can delete them.</p>
+<p>If you draw your own layout, follow the AMC3301 datasheet for capacitor placement, keep the 1 nF capacitors closest to the pins, and take the amplifier's sense connections directly from the ends of the 2 ohm resistor.</p>
+<p>Changing the 2 ohm value changes the scale. The Rev A firmware assumes 2 ohms.</p>
+<h2 id="4-powering-the-rev-a-pod">4. Powering the Rev A Pod</h2>
+<p>The display side of the Pod needs both 5 V and 3.3 V. An isolated converter (PS1) uses the 5 V to make the measurement side's own supply.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pod J10 pin</th>
 <th>Signal</th>
+<th>Display connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.3 V</td>
+<td>P4 pin 1. See below</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SCLK</td>
+<td>P3 pin 3 (IO18)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MISO</td>
+<td>P3 pin 2 (IO19)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MOSI</td>
+<td>P3 pin 1 (IO23)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>CS</td>
+<td>P3 pin 4 (IO21)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Display ground</td>
+<td>P2 pin 2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5 V</td>
+<td>P2 pin 1, or the supply that powers the display</td>
+</tr>
+</tbody>
+</table></div>
+<p>These pin numbers come from the <a href="https://www.lcdwiki.com/res/E32R35T/3.5inch_ESP32-32E_E32R35T_Schematic.pdf">display's schematic</a>. Confirm them with a meter before connecting anything.</p>
+<p><strong>The 3.3 V supply.</strong> Take it from the display's own 3.3 V rail, which is on P4 pin 1, shared with the SwitchSense cable. The board was designed this way so that the Pod's logic is powered exactly when the ESP32 is driving it.</p>
+<p>A separate 3.3 V regulator fed from the 5 V line also works, and is the arrangement that has been tested in a tester. That build uses an AMS1117-3.3, the same part as U8 on the Pod (LCSC C6186). Fit the input and output capacitors its datasheet requires. Feed the display and the regulator from the same 5 V supply, so that the ESP32 never drives an unpowered Pod.</p>
+<p>Leave the display's microSD slot empty. It shares the same SPI pins.</p>
+<p>Inside the tester, power the display from a Mean Well IRM-10-5, an isolated module that converts line voltage to 5 V at up to 2 A. Rev B uses the same part. Its input pins are at line voltage, so put a 500 mA slow-blow fuse in the hot lead and enclose the module and its wiring.</p>
+<h2 id="5-line-voltage-board">5. Line-voltage board</h2>
+<p>This board has a small current transformer (ZMPT101B or ZMPT101K) with four 15 kohm resistors in series with its primary and a 200 ohm resistor across its secondary. It gives about 0.40 V RMS at 120 V in.</p>
+<ul>
+<li><strong>J1 is at line voltage</strong>, as is the solder side of that half of the board. Mount it on standoffs at least 10 mm tall and cover both faces.</li>
+<li>J2-2 (<code>SENSE_P</code>) goes to Pod J8-1, and J2-1 (<code>SENSE_N</code>) goes to Pod J8-2. Do not connect either one to Pod ground or chassis.</li>
+<li>Leave R6 empty. It is a spare position for adjusting the 200 ohm load.</li>
+<li>Use 1% or better metal-film resistors for R1 to R4, rated 0.25 W and 250 V or more.</li>
+<li>The board has no fuse. The four resistors limit the current to about 2 mA.</li>
+</ul>
+<p>You can buy the bare transformer or remove one from a common ZMPT101B sensor module such as <a href="https://www.amazon.com/dp/B0G1S9V4D8">this five-pack</a>. Use only the transformer, not the module's amplifier. Its insulation rating depends on who made it, and parts from unnamed sellers may not meet the datasheet. Confirm that the pins match before soldering.</p>
+<p><strong>You need this signal for Gm.</strong> If the line reading on J8 is missing or bad, the firmware will not show a Gm value.</p>
+<h2 id="6-rev-b">6. Rev B</h2>
+<p>Rev B combines the Pod, plate-current circuit, line sensor and a line-powered 5 V supply on one board. The files are complete and pass KiCad's electrical and layout checks, but <strong>no Rev B board has ever been made</strong>. Expect to find mistakes. Main differences from Rev A:</p>
+<ul>
+<li><strong>One 16-position tester connector</strong> (J1) replaces the nine terminal blocks. The <a href="../hardware/rev-b/RevB-harness.csv">harness table</a> lists every pin.</li>
+<li><strong>Plate current uses 0.5 ohm</strong> (two 1 ohm resistors in parallel) and covers +/-500 mA instantaneous.</li>
+<li><strong>Bias and filament ranges switch electronically</strong> under firmware control, so each has one input.</li>
+<li><strong>Self-test.</strong> At startup the firmware shifts the reference level and checks that each input follows. It can miss some faults, such as a stuck filament range switch.</li>
+<li><strong>Line voltage is on the board.</strong> J2 feeds an IRM-10-5 supply through a 500 mA fuse.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ADC input</th>
+<th>Measures</th>
+<th>Usable range</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>AIN0</td>
 <td>Line Adj</td>
+<td>About 165 V RMS on the primary</td>
 </tr>
 <tr>
 <td>AIN1</td>
-<td>Bias, two switched ranges</td>
+<td>Bias, high / low range</td>
+<td>-1.8 to 61 V / -1.8 to 10.8 V DC</td>
 </tr>
 <tr>
 <td>AIN2</td>
-<td>Pedestal monitor/self-test</td>
+<td>Internal reference check</td>
+<td></td>
 </tr>
 <tr>
 <td>AIN3</td>
-<td>Filament, two switched ranges</td>
+<td>Filament, high / low range</td>
+<td>141 V / 21 V RMS</td>
 </tr>
 <tr>
 <td>AIN4</td>
-<td>Grid</td>
+<td>Grid signal</td>
+<td>4.8 V peak, 3.4 V RMS</td>
 </tr>
 <tr>
-<td>AIN5 / AIN6</td>
-<td>Plate / screen voltage</td>
+<td>AIN5, AIN6</td>
+<td>Plate, screen</td>
+<td>-75 to +300 V</td>
 </tr>
 <tr>
 <td>AIN7</td>
-<td>Plate current, 0.5 ohm shunt</td>
+<td>Plate current</td>
+<td>+/-500 mA</td>
 </tr>
 </tbody>
 </table></div>
-<p>Rev B's current sensitivity is 2.73333 mV/mA; nominal instantaneous span is +/-500 mA. Its calibration namespace is <code>pod_cal_revb_l0</code>, intentionally independent of Rev A. A three-byte SPI transaction latches SELFTEST at bit 0, filament RANGE_SEL at bit 1, BIAS_SEL at bit 2 and status LED at bit 7. Matched power-source shunts and the CAL/NORM harness require physical review, including incorrect shunt states, cable swaps, USB backfeed, startup and fault behavior. Static connectivity checks cannot qualify those conditions.</p>
-<h2 id="5-switchsense-and-housing">5. SwitchSense and housing</h2>
-<p>The published native board is the Rev D <strong>header-equipped hand-etch</strong> variant reported built and installed. Superseded alternatives and unbuilt layouts are omitted. The eight optical pairs feed a PCF8574 at 0x20. The installed order P1, P2, P3, P4NL, P4L, P5, P6, P7 maps to bits <strong>3, 4, 2, 5, 1, 6, 0, 7</strong>. Beam clear reads zero; a blocked beam reads one. CAD names run in the opposite physical direction; use the installed map when interpreting firmware.</p>
-<p>J1 uses a reversing four-wire cable; the board has no reverse-cable protection. Verify connector numbering against the actual CYD and board with power off. The CYD I2C interface uses GPIO32 SDA and GPIO25 SCL, 3.3 V and host ground. The reported hand-etch build omits R31/R32 and uses CYD pull-ups. A later intermittent J1 connection remains a known issue; validate all optical clear/blocked states, bright-light response and bus rise times after repair. Optical state alone does not prove the tester's electrical contacts closed.</p>
-<p>OpenSCAD housing, bar-reference dimensions, snap spacer source and corresponding housing/spacer STLs are included under <code>hardware/switch-sense/housing/</code>. They are prototype mechanical artifacts, not validated insulation, flame or fit specifications. The bar source is a fit reference, not an instruction to replace the original bar. Recheck travel, adhesion, clearance, cable strain relief and full return of every button after installation.</p></main></div></body></html>
+<p>These ranges are calculated from the schematic values.</p>
+<p><strong>Power jumpers J4 and J5.</strong> Move both together, with all power off. Mixed positions are not allowed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Both jumpers at</th>
+<th>Power source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-2, <code>NORM</code></td>
+<td>The board's own supply runs the Pod and display. For use in the tester. Do not connect USB</td>
+</tr>
+<tr>
+<td>2-3, <code>CAL</code></td>
+<td>A USB wall charger on the display runs everything. For bench work, with tester connectors J1 and J2 unplugged</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other points to know before building:</p>
+<ul>
+<li>J1 needs a modified header. Positions 3, 4, 13 and 14 must have no pins, to keep spacing between high-voltage circuits. The standard TE part comes with all 16.</li>
+<li>J1 pins 15 and 16 carry plate voltage. Never plug or unplug J1 with power on.</li>
+<li>The <a href="../hardware/rev-b/RevB-review.csv">open items list</a> covers what still needs checking.</li>
+</ul>
+<h2 id="7-ordering-boards-and-parts">7. Ordering boards and parts</h2>
+<p>No Gerbers are included. To make them:</p>
+<ol>
+<li>Install KiCad 10 and open the board's <code>.kicad_pro</code> file.</li>
+<li>Open the PCB editor and run <strong>Inspect &gt; Design Rules Checker</strong>. The Rev A Pod, Rev B and line-voltage boards should report no errors. SwitchSense reports 26 "isolated copper" notices, which are expected.</li>
+<li>Choose <strong>File &gt; Fabrication Outputs &gt; Gerbers</strong>, plot all copper, mask, silkscreen and edge layers, then generate the drill files from the same dialog.</li>
+<li>Zip the output and upload it to your board house. Use 1.6 mm thickness.</li>
+</ol>
+<p>SwitchSense is drawn for home etching and needs different handling. See the <a href="switchsense.html#3-make-the-sensor-board">SwitchSense guide</a>.</p>
+<h3 id="bills-of-materials">Bills of materials</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../hardware/system-bom.csv">System BOM</a></td>
+<td>Every assembly in the project</td>
+</tr>
+<tr>
+<td><a href="../hardware/rev-a-original/BOM-as-modified.csv">Rev A Pod</a></td>
+<td>Includes the section 3 changes</td>
+</tr>
+<tr>
+<td><a href="../hardware/plate-current/BOM-source.csv">Plate-current board</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../hardware/switch-sense/BOM-source.csv">SwitchSense</a></td>
+<td>Includes the cable and screws</td>
+</tr>
+<tr>
+<td><a href="../hardware/rev-b/RevB-parts.csv">Rev B Pod</a></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The line-voltage board has no separate BOM. Its parts are in section 5 and on the schematic, plus two 2-way, 5.08 mm screw terminals.</p>
+<p>BOM part numbers were not checked against current stock. Where a line has an LCSC number, confirm that it matches the manufacturer's part number before ordering. Do not swap the 0.1% resistors for 1% parts; the plate, screen and filament inputs rely on close matching to reject voltage common to both leads.</p>
+<h3 id="soldering-order-for-the-rev-a-pod">Soldering order for the Rev A Pod</h3>
+<p>Fit the surface-mount parts first, starting with the ICs. The 0.1% resistors carry no value marking, so keep them in their labeled strips until each is placed. Fit the terminal blocks, header and PS1 last. Then go to the <a href="bring-up.html">first power-up checklist</a>.</p></main></div></body></html>

@@ -15,18 +15,36 @@ img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{mar
 @media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
 </style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
 <ul>
-<li><a href="#evidence-that-helps-improve-an-experimental-instrument">Evidence that helps improve an experimental instrument</a></li>
-<li><a href="#executive-summary">Executive summary</a></li>
-<li><a href="#1-reports-and-proposed-changes">1. Reports and proposed changes</a></li>
-<li><a href="#2-adapting-another-tester">2. Adapting another tester</a></li>
+<li><a href="#reporting-problems-and-proposing-changes">Reporting problems and proposing changes</a></li>
+<li><a href="#reporting-a-problem">Reporting a problem</a></li>
+<li><a href="#proposing-a-change">Proposing a change</a></li>
+<li><a href="#adapting-this-to-another-tester">Adapting this to another tester</a></li>
 </ul>
 </div>
 </nav><main><h1 id="contributing">Contributing</h1>
-<h2 id="evidence-that-helps-improve-an-experimental-instrument">Evidence that helps improve an experimental instrument</h2>
-<h2 id="executive-summary">Executive summary</h2>
-<p>Reports should identify hardware, firmware profile, test conditions and reproducible behavior. Redact credentials, network addresses, serial-device identifiers, private logs and personal information before sharing.</p>
-<h2 id="1-reports-and-proposed-changes">1. Reports and proposed changes</h2>
-<p>Use the issue template for a defect or proposed adaptation. Include the public commit/tag, modified Rev A or Rev B, actual sensor/shunt, calibration state, selected tester function, button context, expected and observed result, and a minimal sanitized reproduction. Attach waveform excerpts only after checking every byte and metadata. Do not upload third-party manuals or images without rights.</p>
-<p>For electrical changes, include the traced connection and voltage/isolation/burden evidence, a readable native schematic, netlist comparison and qualification scope. For firmware changes, run host tests and both supported profiles; explain any stored-data or telemetry change. No issue or merge constitutes approval to energize a new design.</p>
-<h2 id="2-adapting-another-tester">2. Adapting another tester</h2>
-<p>Trace that instrument's actual circuitry and switching. Establish stimulus frequency/waveform, return topology, current path, full range, common-mode/fault voltages, insulation, sensor burden and a qualified calibration arrangement. A similar model number, socket pinout or front panel does not establish compatibility. Keep factory meters/controls active and record independent reference measurements before proposing a supported profile.</p></main></div></body></html>
+<h2 id="reporting-problems-and-proposing-changes">Reporting problems and proposing changes</h2>
+<p>Build reports are especially useful, whether or not your build worked. Only one unit exists so far.</p>
+<h2 id="reporting-a-problem">Reporting a problem</h2>
+<p>Open an issue and include:</p>
+<ul>
+<li>Which Pod you have (Rev A or Rev B) and any parts you changed</li>
+<li>The firmware version shown at the lower right of the Settings screen</li>
+<li>Which inputs are calibrated</li>
+<li>The tube, tester settings and button pressed</li>
+<li>What you expected and what happened</li>
+<li>A photo or log, if you have one</li>
+</ul>
+<p>Before posting, remove Wi-Fi names, passwords and network addresses from logs. Do not upload scans of Hickok manuals.</p>
+<h2 id="proposing-a-change">Proposing a change</h2>
+<p><strong>Hardware:</strong> include the edited KiCad files and a note on why the change is needed. For anything connected to the tester, state the highest voltage it will see and the ratings of the parts you chose.</p>
+<p><strong>Firmware:</strong> run the <a href="docs/firmware.html#5-running-the-tests">PC tests</a> and compile both the Rev A and Rev B versions. Mention any change to saved calibration or to the Wi-Fi data format.</p>
+<p><strong>Documentation:</strong> edit the <code>.md</code> files only. Then run <code>python tools/render_docs.py</code> to update the HTML copies. It needs the <code>Markdown</code> package.</p>
+<h2 id="adapting-this-to-another-tester">Adapting this to another tester</h2>
+<p>Other Hickok models may look alike but use different circuits. Before changing the design, work out the following from the schematic and from measurements:</p>
+<ul>
+<li>The highest voltage at each connection point, including peaks</li>
+<li>The size and frequency of the grid test signal</li>
+<li>Where plate current can be measured, and whether all tubes use that path</li>
+<li>Which point can serve as Pod ground</li>
+</ul>
+<p>A pull request for another model should include that information.</p></main></div></body></html>

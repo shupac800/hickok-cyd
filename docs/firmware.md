@@ -1,52 +1,124 @@
-# Firmware build and optional telemetry
+# Firmware
 
-## Two explicit hardware profiles, no hardware programming in this release process
+## Compiling, loading and using it
 
-**Toolchain:** ESP-IDF v6.0.2, target esp32, Xtensa GCC 15.2.0<br>
-**Display:** Hosyond E32R35T-family 480 by 320 SPI display; verify actual board and pinout.
+The firmware runs on the display's ESP32. It is written in C for ESP-IDF 6.0.2, with no Arduino or PlatformIO code. It was developed on a Hosyond 3.5-inch ESP32-32E display, model E32R35T. The 4.0-inch E32R40T uses the same pin assignments and should also work.
 
-## Executive summary
+## 1. Compile it
 
-The public source supports modified Rev A and unbuilt Rev B. Display and touch code are included directly in the source tree. Wi-Fi is optional and disabled by default. The recorded build validation compiled images without connecting to a serial device, flashing a board or interrupting live telemetry.
+1. Install [ESP-IDF v6.0.2](https://github.com/espressif/esp-idf/tree/v6.0.2) following Espressif's instructions.
+2. Open an ESP-IDF terminal and change to this repository's `firmware` folder. On Windows, keep the repository in a short path such as `C:\hickok-cyd`, because long paths can break the compiler.
+3. Run the command for your Pod.
 
-## 1. Build from the public entry point
-
-Install the official [ESP-IDF v6.0.2 toolchain](https://github.com/espressif/esp-idf/tree/v6.0.2) using its normal platform instructions, activate its environment, and run these commands from the repository's `firmware` directory. Windows users should use the ESP-IDF PowerShell environment. Use a short checkout/build path on Windows to avoid native compiler path-length limits. Use a separate build directory for each profile and explicitly select the target on a clean configuration. No PlatformIO or Arduino dependency is required.
+Rev A, with the plate-current board:
 
 ```text
 idf.py -B build-rev-a -DIDF_TARGET=esp32 -DPOD_A_CURRENT=ON -DPOD_REV_B=OFF build
+```
+
+Rev B:
+
+```text
 idf.py -B build-rev-b -DIDF_TARGET=esp32 -DPOD_REV_B=ON -DPOD_A_CURRENT=OFF build
 ```
 
-Selecting neither or both is a configuration error. Original voltage-only Rev A and superseded integrated prototypes are not public build options. Rev A requires the documented J4 restuff, the 2 ohm daughterboard and host-side power confirmation. Rev B requires its own unbuilt hardware design and has a different 0.5 ohm scaling and calibration store. Do not select a profile by guessing from a quiet ADC pedestal.
+You must choose exactly one. The two versions read different ADC inputs and use different current scales, so the wrong one gives wrong readings. To add Wi-Fi logging, append `-DPOD_WIFI=ON` and use a new folder name such as `build-rev-a-wifi`.
 
-For optional wireless builds, add `-DPOD_WIFI=ON` to the appropriate command and use a new build directory (for example `build-rev-a-wifi`). `sdkconfig.defaults` is supplied; local generated `sdkconfig` is not versioned. The expected display/sampling settings include 240 MHz CPU, 1000 Hz RTOS tick, 4 MB flash and UART 115200. Verify flash/partition requirements against the actual board before programming.
+An unmodified Rev A board is not supported. It needs the [J4 changes](hardware.md#3-rev-a-changes-needed-for-plate-current).
 
-The compiled application is `hickok_pod_cyd.bin` under its build directory. This release intentionally distributes source and no flashable image: the public assets, revision identifiers and Line Adj label differ from the tested Rev A prototype firmware, and these exact public images have not been hardware tested. Building successfully does not verify safe programming or connection to a tester.
+## 2. Load it onto the display
 
-## 2. Host tests and dependencies
+**Disconnect the display from the Pod and the tester first.** Then connect USB and run this, using your own port and build folder:
 
-From `firmware`, run:
+```text
+idf.py -B build-rev-a -p COM3 flash monitor
+```
+
+The display uses a CH340 USB chip, which may need a driver. Press `Ctrl+]` to leave the monitor. Updating the firmware keeps saved calibration. Erasing the flash deletes it.
+
+With nothing connected, the display should light up and show dashes (`---`) in most boxes.
+
+## 3. Using the display
+
+The dashboard has eight boxes: bias, filament, grid signal, plate voltage, screen voltage, Line Adj, plate current and Gm. An asterisk beside a name means that input has been calibrated. The row at the bottom shows the push buttons, and a button lights when pressed.
+
+### Taking a Gm reading
+
+1. Set up the tube on the 539A as usual.
+2. Press and hold P4. Adjust LINE ADJUST, then bias, then check the line again.
+3. Wait two or three seconds after the last adjustment before reading.
+4. Release P4. The Gm and plate-current boxes keep the last good reading.
+
+The Gm figure is the average of up to five readings, covering about three seconds. It starts over with each press of P4. The touchscreen shows Gm in microsiemens, which are the same as Hickok's micromhos.
+
+The gas test also works. Press P5, wait for `Now add P6`, then add P6 while still holding P5. The touchscreen shows the change in bias and plate current. It needs the bias inputs calibrated. For P1, P2, P3 and P7, use the 539A's own analog meter.
+
+### Messages
+
+| Message | Meaning |
+| --- | --- |
+| `Press P4` | Ready |
+| `Measuring...` | Waiting for the reading to settle |
+| `Live reading` / `Reading held` | P4 is down / showing the last reading after release |
+| `No reading yet` | P4 was released too soon, or contact was lost |
+| `Not calibrated` | Gm needs both the grid and plate-current inputs calibrated |
+| `See other boxes` | One of the other inputs is missing or bad. Gm needs all of them, including Line Adj |
+| `Line AC mode off` | In Settings, change Line Adj mode to Line AC |
+| `Grid distortion` | Usually appears while you are adjusting line or bias. Wait for it to settle |
+| `No signal` | No plate-current waveform. Check the plate-current board, and see the plate-cap note in the [wiring guide](hookup.md#3-plate-current-board) |
+| `No grid signal` | The selected Gm range is not supplying a grid signal |
+| `OVERLOAD` | The input is outside its range |
+| `---` in every box | No data from the Pod. Check its power and SPI wiring |
+| `Button cable?` | No data from SwitchSense |
+
+### Settings
+
+Settings has the light or dark theme, 180-degree rotation, screen saver delay, Line Adj mode and touch alignment. On Rev A, leave Line Adj mode on **Line AC** for normal use. **Bench DC** is only for testing the J8 input with a DC supply. The firmware version is at the lower right.
+
+## 4. Logging over Wi-Fi (optional)
+
+This sends readings and raw waveforms to one PC, so you can record data without a USB cable. The PC cannot send commands to the display.
+
+Install the Python packages from the repository's top folder. The tool needs `pyserial` and `numpy`:
+
+```text
+python -m pip install pyserial==3.5 numpy
+```
+
+Then, from the `firmware` folder:
+
+1. Disconnect the display from the Pod and tester, and connect USB. Run `python tools/cyd_link.py wifi` and type your network name and password. The network must be 2.4 GHz.
+2. Unplug USB and reconnect the display to the tester.
+3. Run `python tools/cyd_link.py listen`. If it cannot find the display, add `--host` and the display's IP address.
+
+Recordings go in `firmware/build/sessions`. Each has a text log, a CSV of readings and the raw waveforms.
+
+Anyone on the same network can read this data, and the Wi-Fi password is stored unencrypted in the display. Use a network you trust. The link uses UDP port 5391 and TCP port 5390.
+
+## 5. Running the tests
+
+The measurement code can be tested on a PC with no hardware. You need Python, `numpy` and a C compiler such as GCC. From the `firmware` folder:
 
 ```text
 python tests/run_tests.py --cc gcc
 python tests/cyd_link_test.py
 ```
 
-Select an installed native C compiler with `--cc` if necessary. The suites use C11 and warnings as errors. They exercise waveform integration, grid extraction, filament RMS, range selection, effective Gm, button epochs, stale/invalid captures, calibration persistence, physical crest limits and calibration UI validation. They do not simulate leakage, creepage, sensor phase, EMC or electrical fault energy.
+These check the calculations, button handling and calibration storage. They cannot check your wiring or your boards.
 
-Python 3.13 and ESP-IDF's supported Python environment were used locally; consult [validation](validation.md) for exact results. Firmware dependencies come from ESP-IDF v6.0.2; no vendored network stack or third-party component manager downloads are needed. Optional host telemetry uses pyserial 3.5. Documentation/font tools use Markdown 3.10.2 and Pillow 11.2.1, pinned in `requirements-tools.txt`. Generated font data is checked in so those two packages are not needed to compile firmware. `third_party/` contains the licensed DejaVu Sans Mono Bold input and its notices.
+## 6. Where things are in the code
 
-## 3. Wi-Fi and service isolation
+| File in `firmware/main` | Purpose |
+| --- | --- |
+| `main.c` | Startup, sampling, dashboard |
+| `board.h` | Display pin assignments |
+| `pod_profile.h` | Rev A and Rev B current scaling |
+| `pod_line.c` | AC and DC measurement |
+| `pod_gm.c` | Gm calculation |
+| `pod_test.c`, `pod_switches.c` | Button handling |
+| `pod_range.c` | Rev B range switching |
+| `pod_calibration.c`, `pod_cal_ui.c` | Calibration storage and screens |
+| `pod_message.c` | Text of the screen messages |
+| `pod_net.c` | Wi-Fi logging |
 
-The network code sends read-only logs and timestamped sample windows to one client, using discovery and a TCP stream. It accepts no remote control commands. Discovery and stream ports are 5391/UDP and 5390/TCP. The stream is unauthenticated and unencrypted; use only a trusted local network. Credentials are provisioned locally and stored unencrypted in the device's NVS. No credential, NVS backup, session recording or device address belongs in this repository or an issue report.
-
-Provisioning requires a separately qualified **USB-only** service state: tester, Pod and peripheral harnesses physically disconnected and hazardous sources absent. Then `python tools/cyd_link.py wifi` asks interactively for network name and password without echoing the password. A Wi-Fi-enabled build is required. Do not put credentials into source, command-line arguments, build definitions or logs. After disconnecting PC USB and establishing a qualified tester installation, `python tools/cyd_link.py listen` discovers the display; `--host DEVICE_ADDRESS` is an optional manual address supplied locally. The tool writes private session files; keep them outside this repository.
-
-**Never attach PC USB while the CYD is wired to the tester.** No serial device was opened during publication. Wi-Fi is an observation aid, not an isolation component or a protection mechanism. The prototype's running wireless session is independent of the new source tree.
-
-## 4. Release changes and behavior
-
-The public display says “Line Adj”; `LINE_AUX` channel, calibration and telemetry identifiers remain stable. The original logo screensaver is replaced with an original moving geometric block, and the privately rasterized Consolas font is replaced by licensed DejaVu Sans Mono Bold in the same fixed cell sizes. Those visual changes require a hardware screen check. The earliest application action requests backlight on; ROM/bootloader behavior before the application is outside that claim.
-
-Current and grid windows retain their own timestamps. A valid P4 epoch must remain settled and unchanged during acquisition; stale, overloaded, short, interrupted, uncalibrated or missing data suppress the computed result. HOLD keeps its original capture conditions. Optical failure invalidates capture. P4 locking is observed only; firmware cannot release the mechanism or cut power. The current source includes averaging and capture policy from the working prototype, with the physical limitations in the calibration note.
+The line input is named `LINE_AUX` in the code and logs, and "Line Adj" on the screen.

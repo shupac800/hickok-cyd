@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First power-up</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#checks-to-make-before-connecting-to-the-tester-and-just-after">Checks to make before connecting to the tester, and just after</a></li>
+<li><a href="#1-rules-that-always-apply">1. Rules that always apply</a></li>
+<li><a href="#2-boards-with-no-power">2. Boards with no power</a></li>
+<li><a href="#3-bench-test-away-from-the-tester">3. Bench test, away from the tester</a></li>
+<li><a href="#4-installation-check-tester-unplugged">4. Installation check, tester unplugged</a></li>
+<li><a href="#5-first-power-up-in-the-tester">5. First power-up in the tester</a></li>
+<li><a href="#6-things-nobody-has-checked-yet">6. Things nobody has checked yet</a></li>
+</ul>
+</div>
+</nav><main><h1 id="first-power-up">First power-up</h1>
+<h2 id="checks-to-make-before-connecting-to-the-tester-and-just-after">Checks to make before connecting to the tester, and just after</h2>
+<p>Work through these steps in order. If a step fails, find out why before moving on. Several of the checks look for faults that could put tester voltage on something you touch.</p>
+<h2 id="1-rules-that-always-apply">1. Rules that always apply</h2>
+<ul>
+<li><strong>Never connect a PC's USB port while the display is wired to the tester.</strong> The PC would earth the display side of the Pod. Only the Pod's isolation would then stand between the tester's high voltage and your computer, and the Pod's small DC-DC converter has no rated working voltage. Use Wi-Fi logging instead.</li>
+<li>Never connect or disconnect anything with the tester plugged in.</li>
+<li>Do not clip an ordinary oscilloscope ground to the Pod or the tester. The scope's ground is earthed and will short the circuit. Use a differential probe rated for the voltage.</li>
+<li>Do not remove the tester's safety earth. A Variac does not isolate.</li>
+<li>The display is only a readout. It will not turn anything off in a fault.</li>
+</ul>
+<h2 id="2-boards-with-no-power">2. Boards with no power</h2>
+<ul>
+<li>[ ] Inspect solder joints, IC orientation and connector pin 1 on each board.</li>
+<li>[ ] Check for shorts from each supply rail to its own ground.</li>
+<li>[ ] On the Pod, confirm there is no connection between Pod ground (J9) and display ground (Rev A J10-6).</li>
+<li>[ ] On the plate-current board, confirm there is no connection between any J1 terminal and any J2 terminal.</li>
+<li>[ ] On the line-voltage board, expect about 60 kohm across J1, a low resistance across J2, and no connection between them.</li>
+<li>[ ] Check every wire in the display cables, including the <a href="switchsense.html#4-cable">reversed SwitchSense cable</a>.</li>
+</ul>
+<h2 id="3-bench-test-away-from-the-tester">3. Bench test, away from the tester</h2>
+<p>Leave the tester inputs disconnected. Power the display and Pod from a current-limited 5 V supply, or from USB.</p>
+<ul>
+<li>[ ] Rev A: check for 3.3 V at J10-1 and 5 V at J10-7, both against J10-6.</li>
+<li>[ ] Measure these against Pod ground: isolated 5 V, 3.3 V, and the 3.000 V reference (U9 output).</li>
+<li>[ ] Load the <a href="firmware.html">firmware</a>. The dashboard should appear, and the dashes in the boxes should change to readings or messages once the Pod is connected.</li>
+<li>[ ] Check SwitchSense with a piece of card, as described in the <a href="switchsense.html#5-install-and-test">SwitchSense guide</a>.</li>
+<li>[ ] Feed each input a safe, known voltage from an isolated supply, and check that the right box responds with about the right value.</li>
+<li>[ ] Turn power off and on several times. Check that the Pod always starts.</li>
+<li>[ ] <a href="calibration.html">Calibrate</a> every input that you can at low voltage.</li>
+</ul>
+<p>For Rev B, also check both <a href="hardware.html#6-rev-b">power jumper positions</a> one at a time, with J2 disconnected for <code>CAL</code>. Look for any voltage fed back into the unused source. The first time you apply line power to J2, use a fused, enclosed setup.</p>
+<h2 id="4-installation-check-tester-unplugged">4. Installation check, tester unplugged</h2>
+<ul>
+<li>[ ] Every wire is labeled, continuity checked and fixed in place.</li>
+<li>[ ] Nothing at line or plate voltage can be touched, including the plate-current board, the line-voltage board and the PLATE CURRENT posts.</li>
+<li>[ ] The boards, wires and housing do not touch the chassis, hot parts or moving switch parts.</li>
+<li>[ ] All push buttons travel fully and spring back.</li>
+<li>[ ] The USB socket is empty.</li>
+</ul>
+<h2 id="5-first-power-up-in-the-tester">5. First power-up in the tester</h2>
+<p>Start with no tube in the tester. Use the 539A's own meters as a cross-check.</p>
+<ul>
+<li>[ ] Line Adj follows the LINE ADJUST knob. Pressing P7 does not change what the display is measuring.</li>
+<li>[ ] Filament reads close to the selected voltage. With no tube fitted, the OFF and BLST positions may show a few volts of pickup on the display.</li>
+<li>[ ] Bias follows the BIAS control in both ranges.</li>
+<li>[ ] Fit a known good tube and let it warm up for about 10 minutes. Press P4 and compare Gm with the tester's meter. Expect some difference; the <a href="calibration.html#5-comparing-with-the-testers-meter">calibration guide</a> explains why.</li>
+<li>[ ] Unplug the Pod harness and repeat the reading. The tester's own meter should read the same with and without the Pod connected.</li>
+<li>[ ] After the first session, unplug the tester, let it discharge, and look for heat damage or loose wires.</li>
+</ul>
+<h2 id="6-things-nobody-has-checked-yet">6. Things nobody has checked yet</h2>
+<p>These apply to the published designs in general. Test them yourself if they matter to you.</p>
+<ul>
+<li>The isolation has not been tested at high voltage, and no board has been reviewed against a safety standard.</li>
+<li>The effect of a component failure or a wire coming loose has not been tested.</li>
+<li>Phase shift between the current and grid inputs has not been measured. It would cause an error in Gm.</li>
+<li>Accuracy across many tubes, ranges and temperatures has not been measured.</li>
+<li>Rev B has not been tested in any way beyond KiCad's checks and compiling its firmware.</li>
+</ul></main></div></body></html>

@@ -1,21 +1,22 @@
-name: Engineering report or adaptation
-description: Reproducible, sanitized evidence for this experimental project
+name: Problem or build report
+description: Report a fault, a question about the files, or how your build went
 body:
   - type: textarea
     id: context
     attributes:
-      label: Public commit/tag, tester, hardware profile and fitted sensor/shunt
-      description: Do not include personal identifiers or network details.
+      label: Your setup
+      description: Rev A or Rev B, any parts you changed, firmware version (Settings screen, lower right), and tester model.
     validations:
       required: true
   - type: textarea
     id: observation
     attributes:
-      label: Conditions, calibration state, reproduction and expected/observed result
+      label: What happened
+      description: What you did, what you expected, and what you saw. Include the tube, tester settings and which inputs are calibrated, if relevant.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Sanitized evidence, checks performed and unresolved qualification
-      description: Check attachments and metadata; do not attach credentials, private logs or unlicensed manuals.
+      label: Photos, logs or measurements
+      description: Optional. Remove Wi-Fi names, passwords and network addresses first.

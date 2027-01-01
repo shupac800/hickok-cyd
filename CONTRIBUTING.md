@@ -1,17 +1,37 @@
 # Contributing
 
-## Evidence that helps improve an experimental instrument
+## Reporting problems and proposing changes
 
-## Executive summary
+Build reports are especially useful, whether or not your build worked. Only one unit exists so far.
 
-Reports should identify hardware, firmware profile, test conditions and reproducible behavior. Redact credentials, network addresses, serial-device identifiers, private logs and personal information before sharing.
+## Reporting a problem
 
-## 1. Reports and proposed changes
+Open an issue and include:
 
-Use the issue template for a defect or proposed adaptation. Include the public commit/tag, modified Rev A or Rev B, actual sensor/shunt, calibration state, selected tester function, button context, expected and observed result, and a minimal sanitized reproduction. Attach waveform excerpts only after checking every byte and metadata. Do not upload third-party manuals or images without rights.
+- Which Pod you have (Rev A or Rev B) and any parts you changed
+- The firmware version shown at the lower right of the Settings screen
+- Which inputs are calibrated
+- The tube, tester settings and button pressed
+- What you expected and what happened
+- A photo or log, if you have one
 
-For electrical changes, include the traced connection and voltage/isolation/burden evidence, a readable native schematic, netlist comparison and qualification scope. For firmware changes, run host tests and both supported profiles; explain any stored-data or telemetry change. No issue or merge constitutes approval to energize a new design.
+Before posting, remove Wi-Fi names, passwords and network addresses from logs. Do not upload scans of Hickok manuals.
 
-## 2. Adapting another tester
+## Proposing a change
 
-Trace that instrument's actual circuitry and switching. Establish stimulus frequency/waveform, return topology, current path, full range, common-mode/fault voltages, insulation, sensor burden and a qualified calibration arrangement. A similar model number, socket pinout or front panel does not establish compatibility. Keep factory meters/controls active and record independent reference measurements before proposing a supported profile.
+**Hardware:** include the edited KiCad files and a note on why the change is needed. For anything connected to the tester, state the highest voltage it will see and the ratings of the parts you chose.
+
+**Firmware:** run the [PC tests](docs/firmware.md#5-running-the-tests) and compile both the Rev A and Rev B versions. Mention any change to saved calibration or to the Wi-Fi data format.
+
+**Documentation:** edit the `.md` files only. Then run `python tools/render_docs.py` to update the HTML copies. It needs the `Markdown` package.
+
+## Adapting this to another tester
+
+Other Hickok models may look alike but use different circuits. Before changing the design, work out the following from the schematic and from measurements:
+
+- The highest voltage at each connection point, including peaks
+- The size and frequency of the grid test signal
+- Where plate current can be measured, and whether all tubes use that path
+- Which point can serve as Pod ground
+
+A pull request for another model should include that information.

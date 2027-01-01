@@ -1,55 +1,66 @@
-# Source release validation
+# What has been tested
 
-## Checks performed and limits of the evidence
+## Test results for release v0.1.0, and what they do not cover
 
-**Release:** v0.1.0-experimental · December 31, 2026<br>
-**Hardware access:** None; no serial device opened, no flashing, no live telemetry interrupted.
+**In short:** Rev A works in one tester. Rev B exists only on paper. The published firmware compiles and passes its PC tests, but this exact version has not been run on a display.
 
-## Executive summary
+## 1. On real hardware
 
-Both supported ESP32 profiles compile with ESP-IDF v6.0.2, with Wi-Fi enabled and disabled. Host tests pass. Native circuit connectivity is preserved after revision/Line Adj naming and schematic presentation edits. Rev B remains unbuilt and electrically unqualified. The unresolved through-hole current-board PCB is withheld.
+These results come from a Rev A build running an earlier build of this firmware.
 
-## 1. Firmware checks
+| Item | Result |
+| --- | --- |
+| Dashboard readings in a 539A | Working |
+| Plate current and Gm | Working. Compared with the tester's meter on one 6L6GC and one section of a 12AU7; see the [README](../README.md#results-so-far) |
+| Filament readings on low settings | Working down to the 0.6 V setting. Accuracy there was not measured |
+| SwitchSense | Detects all eight button positions |
+| Wi-Fi logging | Working |
+| Rev B | Never built |
 
-| Build | Result | Application bytes | Hardware tested / distributed |
-| --- | --- | ---: | --- |
-| rev-a | PASS | 296176 | No / no |
-| rev-a-wifi | PASS | 913248 | No / no |
-| rev-b | PASS | 298832 | No / no |
-| rev-b-wifi | PASS | 916064 | No / no |
+## 2. Firmware
 
-Image hashes and sizes are recorded in [the build manifest](validation-builds.json) for local evidence; the binaries themselves are not included. Public revision identifiers, Line Adj UI text, font and saver differ from the running prototype. These exact public images have not been device tested.
+All four builds compile with ESP-IDF 6.0.2: Rev A and Rev B, each with and without Wi-Fi. The PC tests pass. They cover the measurement calculations, Gm, button handling, range switching, calibration and the Wi-Fi link.
 
-The 12 host-suite entry point passed, covering waveform integration, grid/filament processing, range decisions, button epochs/captures, effective Gm and calibration persistence/diagnostics. The integrated Gm suite also passed with explicit `POD_REV_B=1` and `POD_INTEGRATED=1`; the final Line Adj calibration UI/message cases were rerun and passed. The standalone `tests/cyd_link_test.py` parser/protocol fixture passed without opening a network or serial connection. Hardware-profile selection is explicit; no supported voltage-only Rev A or superseded integrated build exists.
+The hardware results above came from an earlier build. The font, screen saver, version label and the "Line Adj" name have changed since then, so check the screens when you first load this version. File sizes and checksums for the test builds are in [`validation-builds.json`](validation-builds.json).
 
-Host compiler: GCC with C11, `-Wall -Wextra -Werror`. Embedded compiler: Xtensa GCC 15.2.0. ESP-IDF: v6.0.2. Python: 3.13. Native tools: KiCad CLI 10.0.8. Windows compiler execution required an unsandboxed process because the sandbox caused a system-DLL relocation error; short temporary build paths avoided a native Windows path-length limit. These were tool-environment issues, not hardware tests.
+## 3. Schematics and board layouts
 
-## 2. Native design checks
+These are results from KiCad 10.0.8's own checks. ERC checks the schematic. DRC checks the layout.
 
-| Design | Final ERC | DRC findings | Unconnected | Schematic/PCB parity |
-| --- | ---: | ---: | ---: | ---: |
-| Original Rev A historical source | 3 | 0 | 0 | 0 |
-| Rev B | 0 | 0 | 0 | 0 |
-| Passive Line Adj fallback | 0 | 0 | 0 | 0 |
-| SwitchSense installed-layout source | 0 | 26 | 0 | 0 |
-| Current-board baseline; PCB WITHHELD | 0 | 23 | 20 | 2 |
+| Design | ERC messages | DRC messages | Unconnected | Notes |
+| --- | ---: | ---: | ---: | --- |
+| Rev A Pod | 3 | 0 | 0 | The three are warnings about how power labels are named |
+| Rev B Pod | 0 | 0 | 0 | |
+| Line-voltage board | 0 | 0 | 0 | |
+| SwitchSense | 0 | 26 | 0 | All 26 are unused copper areas that help toner stick |
+| Plate-current board | 0 | 21 | 0 | 20 say that a part outline differs from KiCad's library copy. One is a harmless stub of trace. KiCad also notes that two unused AMC3301 pins have no net name |
 
-The original Rev A retains three existing local/global power-label warnings. SwitchSense retains 26 isolated-copper notices for the hand-etch adhesion fills; no new connectivity/parity finding was introduced. The through-hole current-board source baseline has 23 DRC findings (hole/edge clearance, a dangling track and footprint-library differences), 20 unconnected items and two net conflicts. Its PCB is withheld; the schematic/BOM do not prove the source layout matches the installed assembly.
+Passing these checks means that the layout matches the schematic and keeps the set clearances. It does not show that the circuit works or is safe.
 
-Exported netlists preserve every pin-net partition, component value and footprint after normalizing the named Line Adj/revision aliases. All four published PCB files preserve the complete parsed nontext structure, including pads/drills, placement, copper, tracks, vias, zones, board outlines and settings, after excluding text/title/model attachments and normalizing aliases. See [hardware results](validation-hardware.json) and [geometry comparison](validation-geometry.json). Native PDF schematics were regenerated from the public files with property popups/metadata omitted.
+The files were edited slightly for publication: names, notes and title blocks changed, and vendor 3D models were removed. A comparison confirmed that the connections, part values, part positions and copper did not change, with two exceptions:
 
-Rev B presentation review moved two notes and separated U15 power-pin names from its input +/- names using an attributed local native symbol variant and two short native wires. This is a schematic drawing change; netlist comparison proves the electrical connections are unchanged. Rev B junction audit passes with 857 native wires and 182 junctions. The idealized CAL/NORM static power-connectivity audit passes, with mixed-shunt states explicitly forbidden. Neither audit predicts leakage, dynamic switching, insulation or USB fault behavior.
+- **Mounting holes.** The Rev A Pod, Rev B Pod and plate-current boards were made taller and their holes moved away from high voltage. Part of one copper area on Rev B was cut back near a hole. All traces, pads and parts stayed where they were.
+- **Plate-current board.** Spare copper was removed from the isolation gap, from around one mounting hole and from the board edge. Every circuit connection is intact, with 7.85 mm between the two sides.
 
-Rev B remains on the source A2 landscape sheet, the smallest standard sheet containing the complete drawing at its present readable scale. Its title-block GPT-6 publication credit and revised notes were inspected in rendered previews. The original Rev A and SwitchSense drawings are historical source references, not newly redrafted drawings; inherited annotation crowding remains in those references. They are not a complete as-built installation recipe.
+| Board | Size before | Size now | Closest tester-side copper to a 7 mm washer, before | Now |
+| --- | --- | --- | ---: | ---: |
+| Rev A Pod | 100 x 100 mm | 100 x 112 mm | 3.0 mm | 8.9 mm |
+| Plate-current board | 80 x 56 mm | 80 x 69 mm | none (washer overlapped copper) | 7.4 mm |
+| Rev B Pod | 109 x 150 mm | 109 x 156 mm | 6.1 mm | 8.2 mm |
+| Line-voltage board | 82 x 40 mm | unchanged | 7.2 mm | 7.2 mm |
 
-## 3. Publication audit
+These distances allow 0.2 mm for screw movement in the hole. Each board's KiCad rules now require at least 6.4 mm, and the earlier Rev A, Rev B and plate-current layouts fail those rules. Spacing was measured in the layout only; no board has been tested at high voltage.
 
-The new release uses a file allowlist and independent initial Git history. Every staged file was scanned before commit, including binary bytes, decompressed PDF streams, PDF metadata and attachment tables. The audit checks known credential formats, private keys, credential literals, personal paths, private network addresses and forbidden caches/manufacturing/firmware artifacts. It prints filenames/categories only, never matching secret text. A file hash/size inventory accompanies the release. Human review also checked dependency/source provenance, board hidden project files and BOM/harness content. Pattern scanning cannot prove the absence of every conceivable confidential or unlicensed string.
+Details are in [`validation-hardware.json`](validation-hardware.json) and [`validation-geometry.json`](validation-geometry.json). The geometry file records the comparison made before the outlines and holes were changed.
 
-The licensed DejaVu font replaces the previous Consolas-derived glyph atlas; original geometric saver code replaces acquired logo art. Font source/notices and fixed-cell renderer are included. Markdown and HTML content/headings are generated together; formal Gm notation uses MathJax 4 with raw TeX available offline. The initial README layout was inspected in Chrome. Strict UTF-8 checks now pass for all paired documents and the renderer rejects common mojibake/control/replacement artifacts. Final on-screen text and MathJax typesetting verification remained incomplete; source/HTML content, balanced math delimiters, native PDF previews and relative links were checked separately.
+## 4. Not tested
 
-No private history, credentials/NVS, session logs, device identities, unchecked photos, third-party manuals/logos, vendor STEP models, Gerbers, fabrication archives, placement/order files or flashable images are included. Private provenance is retained outside the public repository.
+- Isolation at high voltage, and behavior when a part fails
+- Accuracy across a range of tubes, or against a laboratory Gm measurement
+- Accuracy at full plate and screen voltage
+- Phase shift between the grid and plate-current inputs
+- The line-voltage board's accuracy and temperature drift
+- Any tester other than one 539A
+- The fit of the printed housing on another 539A
 
-## 4. What could not be verified
-
-No first article, high-voltage connection, sensor phase/accuracy, creepage/clearance qualification, backfeed/fault test, mechanical fit, real display inspection, current-path coverage or multi-tube validation was performed. Rev A regulator identity/decoupling and final line-sensor wiring require confirmation. A successful build or DRC result does not close the [electrical qualification gates](qualification.md).
+The [first power-up checklist](bring-up.md) covers the checks you should make on your own unit.

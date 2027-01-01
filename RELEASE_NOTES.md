@@ -1,21 +1,26 @@
-# v0.1.0-experimental
+# Release notes
 
-## Initial public source release
+## v0.1.0-experimental, December 31, 2026
 
-## Executive summary
+First public release of a touchscreen readout for the Hickok 539A tube tester.
 
-This source release documents the Hickok 539A CYD companion and an unbuilt Rev B design. It retains the factory meters and controls, with modified Rev A firmware for the 2 ohm AMC3301 current daughterboard and a separate experimental Rev B profile.
+### Included
 
-## 1. Included
+- **Rev A Pod**: the version that has been built and used. Schematic, board layout, and a BOM that includes the later changes.
+- **Rev B Pod**: a single-board redesign that has never been built. Schematic, layout, BOM and wiring table.
+- **Plate-current board**: schematic, single-sided layout and BOM.
+- **Line-voltage board**: schematic and layout.
+- **SwitchSense**: push-button sensor schematic, layout and BOM, with STL and OpenSCAD files for the printed parts.
+- **Firmware source** for Rev A and Rev B, with optional Wi-Fi logging.
+- **Guides** for building, wiring, first power-up and calibration.
 
-- Two explicit firmware profiles, optional read-only Wi-Fi telemetry, host tests and build instructions.
-- Rev A modification record, annotated wiring, as-modified BOM, current-board schematic/BOM and historical original Pod design.
-- Rev B editable native schematic/PCB, schematic PDF, engineering BOM, harness/channel map and first-article qualification checklist.
-- Installed SwitchSense hand-etch design, housing CAD/STLs, per-channel calibration guide and independently computed effective Gm description.
-- Line Adj naming, public Amazon transformer-donor link, scoped licenses, retained third-party notices, synchronized Markdown/HTML and source audit inventory.
+### Known problems
 
-## 2. Experimental limits
+- The Rev A Pod, Rev B Pod and plate-current boards were enlarged to move their mounting holes away from high voltage. Any enclosure or bracket made for the earlier sizes will not fit.
+- The plate-current layout has had spare copper removed from its isolation gap.
+- None of these changed layouts has been made.
+- This exact firmware version compiles but has not been run on a display.
+- The wiring guide has no photos of the connection points inside the tester.
+- Accuracy has been checked against the tester's meter on only two tubes.
 
-Rev B has never been built or physically validated. Exact public firmware images have not been flashed or hardware tested. Rev A host regulator/capacitor details and final line-sensor wiring need confirmation. The through-hole current-board PCB is withheld because the source has unresolved DRC, connectivity and parity findings; its schematic/BOM remain for review. SwitchSense has a reported intermittent connector. No claim of certification, universal Gm accuracy, safe installation or production readiness is made.
-
-No Gerbers, assembly placement/order package, flashable binary, private history, credentials, session logs, unlicensed manuals, acquired logos or vendor 3D models are distributed. The source can generate future fabrication outputs after a qualified first article and electrical review. See the [README](README.md), [validation](docs/validation.md) and [qualification checklist](docs/qualification.md).
+Gerbers and compiled firmware are not included. See [what has been tested](docs/validation.md) for details.

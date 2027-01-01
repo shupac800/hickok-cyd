@@ -1,12 +1,12 @@
-Topic,Current design evidence,Required qualification / release status
-Status,"Rev B integrated Pod, source and engineering BOM only",UNBUILT / UNVALIDATED. No fabrication release
-Pin map,AIN0 Line Adj; AIN1 bias; AIN2 pedestal; AIN3 filament; AIN4 grid; AIN5 plate; AIN6 screen; AIN7 current,"Verify every takeoff, return and connector on the actual tester"
-Current,AMC3301; two parallel 1 ohm shunts form 0.5 ohm; 2.73333 mV/mA at ADC,"Verify Kelvin routing, pulse crest, polarity, fault energy and plate-cap bypass"
-Bias ranges,High input range approximately -1.80 to 61.06 V; low -1.80 to 10.77 V,Calibrate separately; qualify 20 ms range settling and powered/unpowered loading
-Filament ranges,High approximately 141.4 V RMS full scale; low approximately 21.2 V RMS,Calibrate separately; qualify range fallback and hysteresis
-Self-test,74HC595 control byte; U18 switches pedestal; AIN2 monitors actual level,Not a complete analog/isolation test. Quiet bias and rail cases may be inconclusive; stuck filament switch blind spot
-Power source,Matched CAL or NORM shunts; supervised CAL branch,"Qualify startup/shutdown, brownout, mixed shunts, reverse leakage and USB backfeed. No PC USB when tester-connected"
-J1 insulation,"Selective 16-position header; positions 3,4,13,14 without metal; key at 3","Supplier fit, spacing, working/transient voltage, actual cavities, enclosure and creepage require first article review"
-Line Adj,Transformer-primary sensing after line rheostat; passive ZMPT transformer path,"Verify actual transformer, ratio, burden, thermal and insulation conditions"
-Host interface,"Isolated SPI, host-side buffers and 3.3 V regulator","Measure timing, MISO margin, cable swaps, phantom power and isolator supply sequencing"
-Manufacturing,Editable native source can generate outputs,"No Gerbers, placement package or ready-to-order files supplied"
+Topic,How it is designed,What to check on the first board
+Overall status,"Schematic, layout and BOM are complete. Never built",Everything. Expect to find mistakes
+Tester connections,See RevB-harness.csv,Confirm each connection point on your tester with the power off
+Plate current,AMC3301 across two 1 ohm resistors in parallel (0.5 ohm). 2.73333 mV per mA at the ADC,"Polarity, peak current range, and accuracy. Plate-cap tubes may bypass this path"
+Bias ranges,High: about -1.80 to 61.06 V. Low: -1.80 to 10.77 V,Calibrate each range. Check that a reading settles within 20 ms of a range change
+Filament ranges,High: about 141.4 V RMS. Low: about 21.2 V RMS,Calibrate each range. Check that the display switches cleanly between them
+Self-test,The firmware shifts the reference through a 74HC595 and U18 and checks each input,It cannot detect a stuck filament range switch. It is often inconclusive for bias with no bias applied
+Power jumpers J4 and J5,Both at 1-2 (NORM) or both at 2-3 (CAL). Never mixed,"Startup and shutdown in each position, and any voltage fed back into the unused source. No PC USB while connected to the tester"
+Tester connector J1,"16-position header with positions 3, 4, 13 and 14 left out and a key in position 3","That the modified header can be bought or made, fits its housing, and leaves enough spacing for the voltages"
+Line Adj,"ZMPT101K transformer across the primary, after LINE ADJUST","Pin match, ratio, heating and insulation of the transformer you buy"
+Display connection,Isolated SPI with buffers and a separate 3.3 V regulator,"Signal timing, and what happens if the cables are swapped"
+Fabrication files,Not supplied,Make Gerbers from the KiCad files

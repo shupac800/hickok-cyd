@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SwitchSense and printed parts</title><style>
+:root{--ink:#202428;--muted:#5d6872;--line:#d7dde2;--accent:#8c331f;--accent2:#153f58;--paper:#fff;--wash:#f4f6f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9ecef;color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+.page{max-width:1260px;margin:auto;padding:28px;display:grid;grid-template-columns:minmax(220px,280px) minmax(0,900px);gap:28px;align-items:start}
+nav{position:sticky;top:28px;max-height:calc(100vh - 56px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;font:14px/1.4 "Segoe UI",sans-serif}
+nav ul{list-style:none;padding-left:0}nav li{margin:8px 0}nav ul ul{padding-left:14px}nav a{text-decoration:none;color:var(--accent2)}
+main{background:white;border:1px solid var(--line);border-radius:10px;padding:52px 62px 70px;box-shadow:0 8px 30px #16232c17;min-width:0}
+h1,h2,h3{font-family:"Segoe UI",system-ui,sans-serif;color:var(--accent2);line-height:1.2}h1{font-size:2.35rem;border-bottom:4px solid var(--accent);padding-bottom:.4em;letter-spacing:-.02em}
+h2{font-size:1.5rem;border-bottom:1px solid var(--line);margin-top:2em;padding-bottom:.28em}h3{font-size:1.1rem}a{color:#1f5f99;text-underline-offset:2px}a:hover{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 "Segoe UI",sans-serif;margin:1em 0}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}th{background:#e3ebf0}tr:nth-child(even){background:#f8fafb}.table-wrap{overflow:auto}
+code{font: .88em "Cascadia Mono",Consolas,monospace;background:#eceff1;padding:.08em .25em;border-radius:3px}pre{background:#17242c;color:#e6edf1;padding:16px;border-radius:6px;overflow:auto;line-height:1.4}pre code{background:none;color:inherit;padding:0}
+img{display:block;max-width:100%;height:auto}li{margin:.35em 0}.math-display{margin:1.25em 0;overflow:auto;text-align:center;color:#173d53}
+@media(max-width:900px){.page{display:block;padding:0}nav{position:static;max-height:none;border-radius:0}main{border:0;border-radius:0;padding:28px 20px;box-shadow:none}h1{font-size:1.8rem}}
+@media print{body{background:white;font-size:11pt}.page{display:block;padding:0}nav{display:none}main{padding:0;border:0;box-shadow:none}h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}}
+</style></head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong><div class="toc">
+<ul>
+<li><a href="#building-the-push-button-sensor">Building the push-button sensor</a></li>
+<li><a href="#1-files">1. Files</a></li>
+<li><a href="#2-print-the-housing">2. Print the housing</a></li>
+<li><a href="#3-make-the-sensor-board">3. Make the sensor board</a><ul>
+<li><a href="#fitting-the-parts">Fitting the parts</a></li>
+</ul>
+</li>
+<li><a href="#4-cable">4. Cable</a></li>
+<li><a href="#5-install-and-test">5. Install and test</a><ul>
+<li><a href="#which-bit-is-which-button">Which bit is which button</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav><main><h1 id="switchsense-and-printed-parts">SwitchSense and printed parts</h1>
+<h2 id="building-the-push-button-sensor">Building the push-button sensor</h2>
+<p>SwitchSense tells the display which of the tester's push buttons is down. It has no electrical connection to the tester. Each button on the 539A moves a flat metal tab, called a <em>flag</em> here, that rises through a steel bar behind the panel. A printed housing sits on the back of that bar. When you press a button, its flag rises into the housing and blocks an infrared beam.</p>
+<p>The design has been built and tested in a 539A, where it detects all eight button positions. The P4 button has two halves, one momentary and one that locks, and each has its own beam.</p>
+<h2 id="1-files">1. Files</h2>
+<p>All mechanical files are in <a href="../hardware/switch-sense/housing/"><code>hardware/switch-sense/housing/</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>Print it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>housing.stl</code></td>
+<td>Sensor housing, 150 x 10 x 10.6 mm</td>
+<td>Yes, one</td>
+</tr>
+<tr>
+<td><code>screw_spacers_snap4.stl</code></td>
+<td>Four spacers joined by thin tabs, 2 mm tall</td>
+<td>Yes, one set</td>
+</tr>
+<tr>
+<td><code>housing.scad</code>, <code>screw_spacers_snap4.scad</code></td>
+<td>OpenSCAD source for the above</td>
+<td>Only to change them</td>
+</tr>
+<tr>
+<td><code>bar.scad</code></td>
+<td>Model of the tester's own steel bar, for checking the fit</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><code>bar_dims.scad</code></td>
+<td>Shared dimensions used by the other files</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>The dimensions come from one tester. Measure your bar before printing the full housing. The model assumes a bar 166 mm long and 10 mm wide, with buttons 19.05 mm (3/4 inch) apart and flags 1.52 mm thick by 4.1 mm wide. If yours differs, edit <code>bar_dims.scad</code> and export a new STL.</p>
+<p>To print a short test piece covering only the P1 and P2 buttons, run this in the housing folder:</p>
+<pre><code class="language-text">openscad -D coupon_flags=2 -o housing_test.stl housing.scad
+</code></pre>
+<h2 id="2-print-the-housing">2. Print the housing</h2>
+<ul>
+<li><strong>Orientation:</strong> upside down, with the flat face that will hold the circuit board on the print bed. <code>housing.stl</code> loads the other way up, with its locating pegs down, so flip it in your slicer.</li>
+<li><strong>Material:</strong> PETG is a good choice because the inside of the tester gets warm. Use an opaque filament. Light leaking between channels will cause false readings.</li>
+<li><strong>Supports:</strong> none. The three small tunnels through the housing contain thin posts that hold up their roofs. Knock the posts out after printing.</li>
+<li><strong>Nozzle:</strong> use a fine one if you have it. The beam openings are only 2.3 mm across.</li>
+</ul>
+<p>The four screw holes are pilots for #6-19 x 3/8 inch thread-forming screws. The printed spacers go <strong>under the screw heads</strong>, on top of the circuit board. They stop the screws from reaching the steel bar.</p>
+<h2 id="3-make-the-sensor-board">3. Make the sensor board</h2>
+<p>The board has copper on one side only and was designed for home toner transfer. KiCad shows it as <code>F.Cu</code>, seen from the copper side.</p>
+<ul>
+<li><strong>Etching at home:</strong> print the <code>F.Cu</code> layer mirrored, because the toner goes face down. The narrowest trace and gap are both 0.6 mm.</li>
+<li><strong>Drilling:</strong> 0.9 mm for the 32 LED and phototransistor leads, 4.5 mm for the four screw holes.</li>
+<li><strong>Sending it to a board house:</strong> the drill file is wrong for this. The screw holes are drawn as 1 mm drill guides, so change them to 4.5 mm first.</li>
+</ul>
+<p>KiCad's design check reports 26 "isolated copper" notices. These are patches of unused copper that help the toner stick, and they are harmless.</p>
+<h3 id="fitting-the-parts">Fitting the parts</h3>
+<p>The LEDs and phototransistors go in from the bare side. Everything else, including the cable connector, solders to the copper side.</p>
+<p>With the lens facing you and the leads pointing down, <strong>the left lead goes to the square pad</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Left lead (square pad)</th>
+<th>Right lead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LTE-302 infrared LED</td>
+<td>Cathode</td>
+<td>Anode</td>
+</tr>
+<tr>
+<td>LTR-301 phototransistor</td>
+<td>Emitter</td>
+<td>Collector</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two parts look alike, so sort them before you start. R21 to R28 are 0 ohm links that carry traces over one another and must be fitted. Leave R31 and R32 empty, because the display already has pull-up resistors on those lines.</p>
+<h2 id="4-cable">4. Cable</h2>
+<p>The board connects to the display's 4-pin I2C socket (P4) with a Molex 0151340405 cable. <strong>This cable reverses the pin order from one end to the other, and the board is designed for that.</strong> A straight-through cable would put 3.3 V on ground. The board has no protection against this.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Display P4 pin</th>
+<th>Signal</th>
+<th>SwitchSense J1 pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.3 V</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SDA (IO32)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SCL (IO25)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ground</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before powering up, check each of the four connections end to end with a meter. Secure the cable near the board so that it cannot pull on the connector.</p>
+<h2 id="5-install-and-test">5. Install and test</h2>
+<ol>
+<li>Test the board on the bench first. With all beams clear, the top line of the display should read <code>SwitchSense OK 0x00</code>.</li>
+<li>Block each beam in turn with a piece of card. The matching button box at the bottom of the screen should light. Repeat under a bright lamp.</li>
+<li>Unplug the tester and let it discharge. Fit the housing over the flags on the back of the bar. The pegs should drop into the bar's small pockets and the housing should sit flat. The pegs are 2.0 mm tall and the pockets were not measured precisely, so trim the pegs if the housing rocks.</li>
+<li>Fix the housing with glue on its pads, or with 0.1 inch zip ties through the three tunnels and around the bar.</li>
+<li>Press and release every button. Each one must still travel fully and spring back.</li>
+</ol>
+<h3 id="which-bit-is-which-button">Which bit is which button</h3>
+<p>You need this only if you are writing your own software. The board uses a PCF8574 at I2C address 0x20. A clear beam reads 0 and a blocked beam reads 1.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th style="text-align: right;">P1</th>
+<th style="text-align: right;">P2</th>
+<th style="text-align: right;">P3</th>
+<th style="text-align: right;">P4 momentary</th>
+<th style="text-align: right;">P4 locking</th>
+<th style="text-align: right;">P5</th>
+<th style="text-align: right;">P6</th>
+<th style="text-align: right;">P7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>The button names printed on the schematic run in the opposite order to the installed board. Use the table above. In the installed position, P1 is the button nearest the PCF8574.</p>
+<p>SwitchSense shows that a button has <em>moved</em>. It cannot tell whether the switch contacts behind it have closed.</p></main></div></body></html>
