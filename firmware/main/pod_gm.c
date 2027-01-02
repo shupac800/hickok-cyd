@@ -153,5 +153,14 @@ pod_gm_result_t pod_gm_measure(const pod_line_sample_t *g, size_t ng,
     r.samples = (unsigned)ng;
     r.reason = "COMPUTED PROVISIONAL";
     r.valid = isfinite(r.us) && isfinite(r.quadrature_us) && isfinite(r.ip_mean_ma);
+    /* A fitted zero cannot distinguish a nonresponding tube from an open or
+     * unsensed current path. Use a three-sigma regression diagnostic floor,
+     * with at least ideal quantization noise, rather than a tube Gm cutoff.
+     * Even a detected response does not prove the physical path is correct. */
+    r.current_fundamental_ma = hypot(ip[1], ip[2])*s->current_ma_per_code;
+    const double fitted_samples = r.duration_us / ((i[ni-1].at_us-i[0].at_us)/(double)(ni-1));
+    r.response_floor_ma = 3*s->current_ma_per_code*fmax(ir, 1/sqrt(12))*sqrt(2/fitted_samples);
+    r.no_response = r.valid && r.current_fundamental_ma <= r.response_floor_ma;
+    if (r.no_response) r.reason = "NO MEASURABLE RESPONSE";
     return r;
 }

@@ -69,6 +69,11 @@ int main(void)
     poll(true,0,false); assert(s.result_valid && s.hold && s.result.gm.us==1500);
     poll(true,TEST_P4NL,false); assert(!s.result_valid); frame(o); assert(!s.result_valid);
     o=observation(); frame(o); assert(s.result_valid);
+    o=observation(); o.gm.no_response=true; o.gm.us=0; frame(o);
+    assert(!s.result_valid && s.gm_diagnostic && s.ip_live && s.gm_average.n==0);
+    o.fault="GM CAL REQUIRED"; frame(o);
+    assert(!s.gm_diagnostic && !s.result_valid);
+    o=observation(); frame(o); assert(s.result_valid && !s.gm_diagnostic);
     o.gm.valid=false; o.gm.reason="SAMPLES/CLIP"; frame(o); assert(!s.result_valid);
     /* Gm rejection leaves plate current; an invalid or stale one does not. */
     assert(s.ip_live);

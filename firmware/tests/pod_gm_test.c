@@ -33,6 +33,22 @@ static void near(double actual, double expected, double tolerance)
     if (fabs(actual-expected)>tolerance) fprintf(stderr,"actual %.9f expected %.9f tolerance %.9f\n",actual,expected,tolerance);
     assert(fabs(actual-expected)<=tolerance);
 }
+static void capture(pod_gm_result_t r, bool qualified)
+{
+    pod_test_t state={0};
+    for (int64_t t=1000000;t<=1500000;t+=20000)
+        pod_test_poll(&state,true,TEST_P4NL,t,false);
+    pod_test_observation_t o={.press=state.press,.start_us=1200000,.end_us=1500000,
+        .uninterrupted=true,.valid=127,.calibrated=127,.gm=r};
+    pod_test_frame(&state,&o,1500000);
+    assert(state.result_valid==qualified && state.gm_diagnostic==!qualified);
+    if (!qualified) {
+        assert(state.result.gm.valid && state.result.gm.no_response);
+        assert(!strcmp(state.status,"CURRENT PATH UNVERIFIED") && state.gm_average.n==0);
+    }
+    pod_test_poll(&state,true,0,1520000,false);
+    assert(state.hold==qualified && !state.gm_diagnostic);
+}
 int main(void)
 {
     for (unsigned hz=50; hz<=60; hz+=10) for (unsigned p=0;p<4;++p) {
@@ -96,6 +112,24 @@ int main(void)
 #endif
     scale.current_nominal_ma_per_code=scale.current_ma_per_code;
     scale.max_current_peak_ma=POD_CURRENT_MAX_MA;
+    /* Actual estimator -> P4 state -> release. Numeric zero is not a diagnosis. */
+    signal(60,.4,4000,0,.25,0,false);
+    for (unsigned k=0;k<N;++k) i[k].code=2048;
+    pod_gm_result_t zero=measure(60);
+    assert(zero.valid && zero.no_response); near(zero.us,0,1e-6); capture(zero,false);
+    for (unsigned k=0;k<N;++k) i[k].code=2200; /* flat nonzero DC */
+    zero=measure(60); assert(zero.valid && zero.no_response); capture(zero,false);
+    /* A real current waveform with no correlated response remains ambiguous. */
+    signal(60,.4,0,0,.5,1,false);
+    zero=measure(60); assert(zero.valid && zero.no_response); capture(zero,false);
+    /* A small resolvable response is not rejected by a fixed tube-Gm cutoff. */
+    signal(60,.4,400,0,.5,0,false);
+    pod_gm_result_t small=measure(60); assert(small.valid && !small.no_response);
+    near(small.us,400,100); capture(small,true);
+    /* Near-zero in-phase Gm with real quadrature response is not a dead path. */
+    signal(60,.4,4000,TAU/4,.5,0,false);
+    small=measure(60); assert(small.valid && !small.no_response);
+    near(small.us,0,100); near(small.quadrature_us,4000,100); capture(small,true);
     for (unsigned p=0;p<8;++p) {
         signal(60,.4*p,4000,0,.25,1,false);
         pod_gm_result_t r=measure(60); assert(r.valid); near(r.us,4000,100);

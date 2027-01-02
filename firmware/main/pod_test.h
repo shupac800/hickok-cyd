@@ -46,6 +46,7 @@ typedef struct {
     bool lock_cycle;
     int64_t unlock_released_us;
     bool live, hold, result_valid, gas_baseline, gas_complete;
+    bool gm_diagnostic; /* current no-response fit shown live, never held */
     bool ip_live; /* this frame has settled P4 plate current, whether or not Gm is valid */
     pod_test_observation_t result, baseline;
     pod_gm_average_t gm_average; /* result.gm keeps the single raw reading */

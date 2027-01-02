@@ -2,7 +2,15 @@
   "rev-b": {
     "pcb_nontext_structure_equal": true,
     "comparison": "Complete parsed PCB structure excluding model attachments, title block and graphic/footprint text; library and Line Adj aliases normalized. Pad positions, drills, copper, routing, zones, outline and settings included.",
-    "later_change": "Compared before the board was enlarged and its mounting holes moved. See published_layout in validation-hardware.json."
+    "later_change": "Compared before the board was enlarged and its mounting holes moved. See published_layout in validation-hardware.json.",
+    "silkscreen_followup": {
+      "baseline_commit": "70684a75c7097e6ff5bc00bcd85ac643a3f8f17b",
+      "comparison": "Complete PCB file compared after normalizing line endings and replacing only the two revision text strings.",
+      "only_two_revision_strings_changed": true,
+      "copper_geometry_unchanged": true,
+      "schematic_project_and_design_rules_unchanged": true,
+      "diode_D3_review_marking_and_dates_unchanged": true
+    }
   },
   "switch-sense": {
     "pcb_nontext_structure_equal": true,

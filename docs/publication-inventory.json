@@ -66,23 +66,23 @@
   },
   {
     "path": "README.html",
-    "bytes": 15091,
-    "sha256": "df661abcd94bfd263b34b5e4d6c4333d6432d74488e5eef08e3dd076293a7f33"
+    "bytes": 12587,
+    "sha256": "3580a69fa7de287982b1f0adf50c43f2f25fde22f5c154be50aeecce486d177d"
   },
   {
     "path": "README.md",
-    "bytes": 9342,
-    "sha256": "7b45cba5e200d615d789c1e84d29856b5061eca0b2e978ea4477404b78f11288"
+    "bytes": 7314,
+    "sha256": "2a67909fafd54dda550bb94b1f17adc4e56e129d938195820239f8f1674c5d28"
   },
   {
     "path": "RELEASE_NOTES.html",
-    "bytes": 10455,
-    "sha256": "c71153c2dcd84cf3165f32747f8d849efb6e4120013100f67e638f3b37387f03"
+    "bytes": 11276,
+    "sha256": "0d8ed4e10c134c4007b2b060a6ed88817209ac9213c21046024ad2f8951e8945"
   },
   {
     "path": "RELEASE_NOTES.md",
-    "bytes": 5852,
-    "sha256": "1006ac0c7ab9e01ceff0f8cd792a5d0846d86175abfb88d7afe4401114cf5981"
+    "bytes": 6517,
+    "sha256": "e93ea4513814b008cbf849d627cbd78f5d3b71851f2950d22dc72f9ef90a6836"
   },
   {
     "path": "SECURITY.html",
@@ -111,43 +111,43 @@
   },
   {
     "path": "docs/calibration.html",
-    "bytes": 16025,
-    "sha256": "894043b8c75c4903b8a3ae18a49c0feaa587350904373e408870b040e04515f5"
+    "bytes": 16327,
+    "sha256": "015a4de145d89819cafe09d0634dd98c63e07f1b909e212562945001dc9e2b53"
   },
   {
     "path": "docs/calibration.md",
-    "bytes": 9783,
-    "sha256": "77aba82e30ae1a067da9ac5bfe3f6019e2472cec4e6bac5ebeaf1a9eb376b14c"
+    "bytes": 10059,
+    "sha256": "4c2935866a4589ddcb7b97aa9332d59289ab03a844f4130d2dc5f821530f5a45"
   },
   {
     "path": "docs/firmware.html",
-    "bytes": 10969,
-    "sha256": "342eb819c930f76f8f08a2aac792eb00e1aceaa48197bfad5bcb7f952702a375"
+    "bytes": 13068,
+    "sha256": "cea284329f30ba5e41812137749fedfe9d29e75a657536fd628177e86b07f26d"
   },
   {
     "path": "docs/firmware.md",
-    "bytes": 5792,
-    "sha256": "80aeee3d7124779debca538cae1ae77953fff316f9dca1c05610bf7113fabe52"
+    "bytes": 7672,
+    "sha256": "f5f7797371d406c000dfa4ca5e7c05eae2707e06f73e39121bea6b838cf51bac"
   },
   {
     "path": "docs/hardware.html",
-    "bytes": 17955,
-    "sha256": "561e16855ff6366769052e94314f0a25e41a8e0a29c6e2427e30514932a86984"
+    "bytes": 18446,
+    "sha256": "e43fe8d814cd668f6132612b02acc8219348af7596d2f8fa1d047625aa5863bd"
   },
   {
     "path": "docs/hardware.md",
-    "bytes": 11798,
-    "sha256": "bc2d3ba91c9581ffe10d09e559d4f67eb1136385e8606d8185518198adee2c18"
+    "bytes": 12266,
+    "sha256": "061f0cd9dea38ec1d330e5bd5f3739f13efe28d559f55b730cc460017784bccf"
   },
   {
     "path": "docs/hookup.html",
-    "bytes": 12910,
-    "sha256": "2ce17d8dc2432d0412102e61b3beb7bf5e32e74c1729789dd22517075fbf69e0"
+    "bytes": 12833,
+    "sha256": "f803369b351ad8c66f22a44cc76a93cb682a4ca1dfa96af4648c335456c73ae0"
   },
   {
     "path": "docs/hookup.md",
-    "bytes": 7739,
-    "sha256": "abf8f227ce27e94b8ddbc709aa3bd9ee4ae8651809b201f7fc0848324f5709c4"
+    "bytes": 7662,
+    "sha256": "288a0844f2e1c2c6b706160f6d3c0d0c875a5ad834e912e8b5523abe999acba7"
   },
   {
     "path": "docs/hookup_takeoffs.svg",
@@ -181,33 +181,33 @@
   },
   {
     "path": "docs/validation-builds.json",
-    "bytes": 482,
-    "sha256": "608df3c472ed3e3edbfe34a9459733282829e4815878a697cc36b68143d9e91c"
+    "bytes": 670,
+    "sha256": "afacb675aceef4c56cdb20bcce717e43a660819e0a928f1035327aaa31a459cb"
   },
   {
     "path": "docs/validation-geometry.json",
-    "bytes": 899,
-    "sha256": "f2cb6912d0da60f9aba938540b793c9ecc50a790b2e3aa04151165b66a6f3e08"
+    "bytes": 1343,
+    "sha256": "0cdc4e4d96fb36876561625a58db69e75b7e1f1e32fb0e52d1eac6ff120bef14"
   },
   {
     "path": "docs/validation-hardware.json",
-    "bytes": 2542,
-    "sha256": "ae9644ffd71f3c64bae5d53b1997766641e25e6736cc2699744b47e4a4a7ee47"
+    "bytes": 2922,
+    "sha256": "e3c8edcc60a3594869e38c20b531fefeda0b7e13c4a83ae7b5c751fcb3161d72"
   },
   {
     "path": "docs/validation.html",
-    "bytes": 9904,
-    "sha256": "0666a86ac4c238e123e77250342979aaeed1ee9ce3c797ed06b4ed2ae6a11760"
+    "bytes": 11400,
+    "sha256": "6abbe2e748df287e2fbff29edf033995bd4e3e53d9c770f34a9a9108a0891a64"
   },
   {
     "path": "docs/validation.md",
-    "bytes": 5564,
-    "sha256": "2fc36807d9b9d7a1b9d57e84176b764faaab30eaf3c0f8a7e4d6a1ed04934b42"
+    "bytes": 6946,
+    "sha256": "30e9e9f01aa30750f1de2bc920c316cd22a29031b8ce4745c31d87cb534f6d96"
   },
   {
     "path": "firmware/CMakeLists.txt",
     "bytes": 177,
-    "sha256": "6dd701e80fbc86d61b2dc33533bbbc684bfc5b7f9aa965718a7dffae6422567d"
+    "sha256": "57c0edcbffc3525b50916ae676e357d3a71a5d4445537180bef7ba70ca7aec08"
   },
   {
     "path": "firmware/LICENSE",
@@ -251,8 +251,8 @@
   },
   {
     "path": "firmware/main/main.c",
-    "bytes": 69942,
-    "sha256": "f358186c20cddda465f59d062ade8b22795f4d5a452ba69a180cb51ca77e2f60"
+    "bytes": 71007,
+    "sha256": "4d42be3f6084157206241b425d910fc0c4e637cf94b6d3974fa3c6e912667dec"
   },
   {
     "path": "firmware/main/pod_cal_sample.c",
@@ -266,8 +266,8 @@
   },
   {
     "path": "firmware/main/pod_cal_ui.c",
-    "bytes": 29516,
-    "sha256": "68bc936659728cdaf09e3b209f1b1a536fe7b95018532bd71797ad32ee0d3bc9"
+    "bytes": 29753,
+    "sha256": "d2980a169b30298fca59e5a78d44f90241f0d53d1913029a4deedbc9ebe91b96"
   },
   {
     "path": "firmware/main/pod_cal_ui.h",
@@ -286,13 +286,13 @@
   },
   {
     "path": "firmware/main/pod_gm.c",
-    "bytes": 7145,
-    "sha256": "bd2d5101c2e988a61d8f1dbf7a4e33d05b95e67fa3e8b1b83469a17a6185976b"
+    "bytes": 7862,
+    "sha256": "7adfa0a059c1ee7c4d5404a66252245dc00891b6fa6b034fa09d8b67adb1b1a0"
   },
   {
     "path": "firmware/main/pod_gm.h",
-    "bytes": 1098,
-    "sha256": "9441054ddf84ae16de0340edcf16b21d620c447e69324ab0ee31896bb8def57b"
+    "bytes": 1268,
+    "sha256": "ba2e8f8c97ded4c7aaeb4fdc97ec967aac4183cf5c86e323ee1fa8551030989f"
   },
   {
     "path": "firmware/main/pod_line.c",
@@ -306,8 +306,8 @@
   },
   {
     "path": "firmware/main/pod_message.c",
-    "bytes": 2201,
-    "sha256": "566f0de2afa9c75faa6e8960c7a9c329a7a8eee7cc88d888e6525a13a1bfe2c8"
+    "bytes": 2300,
+    "sha256": "44941dd038903d5a43c8b546eabb54a827643e2224ece48f1c0bcab40bb51166"
   },
   {
     "path": "firmware/main/pod_message.h",
@@ -316,18 +316,18 @@
   },
   {
     "path": "firmware/main/pod_net.c",
-    "bytes": 12754,
-    "sha256": "c9e3ff57763f56c19775326359960455c0158f051e211a1e561bfb4983552063"
+    "bytes": 12916,
+    "sha256": "054522dc1aa847aeacc7e7915c853e2e4209259f3b17dc9416e3e7f8abeb0422"
   },
   {
     "path": "firmware/main/pod_net.h",
-    "bytes": 1264,
-    "sha256": "4e81eb6e4899e098df7e8d67f4a126db3b8b896d7f3766fc979404ed3264977b"
+    "bytes": 1339,
+    "sha256": "0dfd2c7117ebe63c3b0056a5fd75c9a3b647b08257ec1252aa0825d9b5ce55a6"
   },
   {
     "path": "firmware/main/pod_profile.h",
-    "bytes": 1282,
-    "sha256": "b8d600d27743893bdaa8654199401e1c1d8855ee474a73abf338c8c8e6e421e8"
+    "bytes": 1351,
+    "sha256": "ab91966de324542e68168a106a645ef646c9c939e13eab0e94cf2e19642e3a3a"
   },
   {
     "path": "firmware/main/pod_range.c",
@@ -351,13 +351,13 @@
   },
   {
     "path": "firmware/main/pod_test.c",
-    "bytes": 9105,
-    "sha256": "e8cebcc8b64d838784de13fa8eaa9fdc98c94633914fc6ee7bb07147c57614f2"
+    "bytes": 9690,
+    "sha256": "7b12828bb9b43f72696c1e77211eb21d32301674dc2390aff1acb053d6f2e10f"
   },
   {
     "path": "firmware/main/pod_test.h",
-    "bytes": 2556,
-    "sha256": "0dcd21f8f993352d716bcf93ac15ca0bc383a65cb43f735d9029a76775c82a92"
+    "bytes": 2633,
+    "sha256": "df01e99eb6c7dffaa58157f425fd28e3f2ddb8b035d142007af85bd5d83a709e"
   },
   {
     "path": "firmware/main/saver.c",
@@ -386,8 +386,8 @@
   },
   {
     "path": "firmware/tests/cyd_link_test.py",
-    "bytes": 2168,
-    "sha256": "a01538a18a4509fffc70b6599a38ebde66f70fd9a2427a3aa050acf1bd7c389c"
+    "bytes": 6115,
+    "sha256": "c9b94ee7d5d63057c59b1cdd9d8f24ab65adc5aa0b01f97a2e513ab3319c7b6d"
   },
   {
     "path": "firmware/tests/pod_cal_sample_test.c",
@@ -396,13 +396,13 @@
   },
   {
     "path": "firmware/tests/pod_cal_ui_test.c",
-    "bytes": 7187,
-    "sha256": "625b846a58a2966ecbbc480f6c4142925f0e809779e7f97ac52bf62da9dea630"
+    "bytes": 7951,
+    "sha256": "7b2a2f9e586834f0ca1f491adf570ea8bfa86355699d2237b8fd9dc24497b86f"
   },
   {
     "path": "firmware/tests/pod_calibration_test.c",
-    "bytes": 6461,
-    "sha256": "b4384d3ee80fa7044eddd8a6540e1e6b8823f9a459aafd72272ae29e8c054b0e"
+    "bytes": 6566,
+    "sha256": "9e959bba8dda6ad7d72ee4ea3d3ee84dfc1cf3901951eb6d591a322fc8fd6915"
   },
   {
     "path": "firmware/tests/pod_filament_test.c",
@@ -411,8 +411,8 @@
   },
   {
     "path": "firmware/tests/pod_gm_test.c",
-    "bytes": 7141,
-    "sha256": "ea5f7df03a85660db57501e8a26e26325812dfc1634a029631e8c9d5a840a64d"
+    "bytes": 9051,
+    "sha256": "e03bd28a9d58a4429e9df603332bcd82e71221c9ad6e1c88a9e4258aca7d0981"
   },
   {
     "path": "firmware/tests/pod_grid_test.c",
@@ -431,8 +431,8 @@
   },
   {
     "path": "firmware/tests/pod_test_test.c",
-    "bytes": 8436,
-    "sha256": "0b844db22b623c62779d177652a420faab2d544afc73b0072c35f46a4e1deab3"
+    "bytes": 8748,
+    "sha256": "7e48f0f5f728381f9136f0d66500ded0af6d00e670ecded5c1670fca0bafec59"
   },
   {
     "path": "firmware/tests/pod_wave_test.c",
@@ -441,8 +441,8 @@
   },
   {
     "path": "firmware/tests/run_tests.py",
-    "bytes": 2617,
-    "sha256": "b69e4a2becf4ad6c9df70da87abdcc0abd4d5cd9c301395669065f0070424b0f"
+    "bytes": 2750,
+    "sha256": "5a3353cdc1516acb7e80af122c995f621131bc87b1d7185e3a22bfc125abca4a"
   },
   {
     "path": "firmware/tests/stubs/esp_app_desc.h",
@@ -476,8 +476,13 @@
   },
   {
     "path": "firmware/tools/cyd_link.py",
-    "bytes": 12071,
-    "sha256": "7ad63470a02e6dfe30ef11ce55ce52e2e833eb52c0315d0d2357797aebce5d25"
+    "bytes": 16033,
+    "sha256": "15d081274574615a9ed383be663f24c461ae7ff62caa84692459591753cd5907"
+  },
+  {
+    "path": "hardware/rev-b/Hickok-Pod-RevB-board.pdf",
+    "bytes": 336092,
+    "sha256": "982af58e9fc3fc3c9a750471165b5980bbb48fd071063ba0db6c27b74c82b4cd"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_dru",
@@ -486,8 +491,8 @@
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_pcb",
-    "bytes": 1807221,
-    "sha256": "1c22729ac9b52ccb630857ac5c636a5444c3e37d82322ef16bd179018f837fe1"
+    "bytes": 1807219,
+    "sha256": "796852d08177b1a3fbc8a4bb30b6fdc8bb3023db9411305eae58bbe85f9c7cdf"
   },
   {
     "path": "hardware/rev-b/Hickok-Pod-RevB.kicad_pro",
@@ -706,8 +711,8 @@
   },
   {
     "path": "tools/audit_publication.py",
-    "bytes": 3025,
-    "sha256": "b7a933a85f75d29d2e4642084addfeaa829e64ac390a6efd17c8f7f693c51475"
+    "bytes": 3650,
+    "sha256": "c2a3e6f055e2187a1da34b884ecb960d48b81cc60a41813951111e12eb1ed58b"
   },
   {
     "path": "tools/make_font.py",
@@ -716,7 +721,7 @@
   },
   {
     "path": "tools/render_docs.py",
-    "bytes": 4544,
-    "sha256": "0cb15b4486d3a42eb03ca30ebf02bfa2ee2a936964249b03c661620dc56b86cf"
+    "bytes": 4557,
+    "sha256": "46629f9b64053a3b1223b36e13514d754047a17f64b36db418b1e8547797b532"
   }
 ]

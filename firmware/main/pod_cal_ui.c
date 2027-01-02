@@ -203,7 +203,9 @@ static void draw_capture_progress(void)
     snprintf(label, sizeof(label), "%2u/%u points", saved_count, POD_CAL_MAX_POINTS);
     lcd_text(FONT_SMALL, 318, 2, label, C_DIM, C_BG);
     if (cal_channel == POD_LINE_CAL_CHANNEL) {
-#if defined(POD_OBSOLETE_INTERNAL) || defined(POD_INTEGRATED)
+#if defined(POD_REV_B)
+        snprintf(label, sizeof(label), "J1 pins 1 and 2");
+#elif defined(POD_OBSOLETE_INTERNAL) || defined(POD_INTEGRATED)
         snprintf(label, sizeof(label), "Guarded J7 / J8-J9");
 #else
         if (saved_count >= 2) snprintf(label, sizeof(label), "Aim for 115-125 VAC");
@@ -285,8 +287,12 @@ static void enter_screen(screen_t next)
     lcd_text(FONT_SMALL, 6, 2, label, C_DIM, C_BG);
     draw_capture_progress();
 
-    lcd_text(FONT_SMALL, 6, 28, line_ac ? "Enter meter primary VAC" : "Enter meter reading", C_TEXT, C_BG);
+    lcd_text(FONT_SMALL, 6, 28, line_ac ? "Enter primary VAC" : "Enter meter reading", C_TEXT, C_BG);
+#ifdef POD_REV_B
+    lcd_text(FONT_SMALL, 6, 52, line_ac ? "Hazardous line voltage" : "then touch SAVE POINT.", line_ac ? C_WARN : C_TEXT, C_BG);
+#else
     lcd_text(FONT_SMALL, 6, 52, "then touch SAVE POINT.", C_TEXT, C_BG);
+#endif
     lcd_fill(6, 106, 264, 56, C_TEXT);
     lcd_fill(8, 108, 260, 52, C_BG);
     lcd_text(FONT_SMALL, 210, 122, unit, C_TEXT, C_BG);

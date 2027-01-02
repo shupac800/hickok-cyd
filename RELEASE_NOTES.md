@@ -1,8 +1,18 @@
 # Release notes
 
+## v0.2.2, January 1, 2027
+
+- Clarified prototype and Rev B status, consolidated safety context and corrected the published spacing claim.
+- Changed both Pod silkscreen revision labels to B; diode D3, REVIEW ONLY, dates and copper are unchanged.
+- Corrected the Rev B Line Adj calibration screen to J1 pins 1 and 2 and documented the actual line-fit requirements.
+- Made Wi-Fi waveform logging profile-aware: Rev B low filament is channel 7 and line secondary is channel 8. Protocol 2 supplies profile and unit metadata; raw samples remain available.
+- Retained no-response Gm fits as diagnostics with an unverified-current-path status, excluded from averaging and held results. Resolved responses retain the normal calculation.
+- Simplified the README and wiring-guide introduction.
+- Firmware version 0.2.2; both Rev B variants compile with ESP-IDF 6.0.2. See [validation](docs/validation.md) for software and board checks.
+
 ## v0.2.1, January 1, 2027
 
-**Experimental. The Rev B Pod is unbuilt.** PS1 still has no specified continuous working voltage. Review [display insulation](docs/hardware.md#insulate-the-display) before ordering. This release does not qualify the board for use on a live tester.
+Experimental release; see [project status and safety](README.md) and the [technical isolation notes](docs/hardware.md#insulate-the-display).
 
 - SwitchSense now exports four 4.5 mm non-plated mounting holes. Its schematic and PDF match the installed button order. The electrical connections are unchanged. The revised artwork has not been fabricated.
 - The SwitchSense BOM and KiCad fields now identify the missing DigiKey parts. The guides cover harness routing, ordering, calibration limits and the checks still needed on hardware.
@@ -37,7 +47,6 @@ A touchscreen readout for the Hickok 539A tube tester. This is an experimental r
 
 - The Rev B Pod has passed KiCad's checks only. Its plate-current resistor, range switching, self-test and power supply differ from the author's working prototype and have not been tried.
 - This exact firmware version compiles but has not been run on a display.
-- The wiring guide has no photos of the connection points inside the tester.
 - Accuracy has been checked against the tester's meter on only two tubes, using the prototype.
 
 Gerbers and compiled firmware are not included. See [what has been tested](docs/validation.md) for details.
@@ -71,7 +80,6 @@ Historical release. This revision increased mounting-hole clearance after v0.1.0
 - The new Rev A Pod, Rev B Pod and plate-current layouts have not been made. The circuit traces on the Rev A Pod and plate-current boards match the boards that were tested.
 - An enclosure or bracket made for the earlier Pod sizes will not fit.
 - This exact firmware version compiles but has not been run on a display.
-- The wiring guide has no photos of the connection points inside the tester.
 - Accuracy has been checked against the tester's meter on only two tubes.
 
 Gerbers and compiled firmware are not included. See [what has been tested](docs/validation.md) for details.

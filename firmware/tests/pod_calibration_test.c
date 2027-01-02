@@ -8,15 +8,20 @@
 
 const pod_channel_t pod_channels[POD_CHANNEL_COUNT] = {
     {"BIAS_HI",false,20,100}, {"BIAS_LO",false,5,400}, {"FIL_HI",true,133.333,2048},
-#ifdef POD_A_CURRENT
+#ifdef POD_CURRENT_CHANNEL
     {"PLATE_MA",false,POD_CURRENT_GAIN,2048},
 #else
     {NULL,false,0,0},
 #endif
     {"GRID_SIG",true,2e6/510e3,2048}, {"PLATE",false,200,2048},
-    {"SCREEN",false,200,2048}, {"LINE_AUX",false,2,2048}
+    {"SCREEN",false,200,2048},
+#ifdef POD_REV_B
+    {"FIL_LO",true,20,2048}, {"LINE_AUX",true,2,2048}
+#else
+    {"LINE_AUX",false,2,2048}
+#endif
 };
-static const char *names[]={"pod_cal","pod_ip_a2ohm"};
+static const char *names[]={"pod_cal",POD_CURRENT_CAL_NAMESPACE};
 static struct { unsigned ns; char key[20]; unsigned char data[1024]; size_t size; } blobs[12];
 static unsigned used;
 static bool nvs_write_fail;

@@ -4,7 +4,7 @@
 
 This guide covers the leads between the 539A and the Pod. The connection points are the ones used in the author's working prototype, but the Rev B Pod and its connector have never been built. Component numbers such as R16 come from Hickok's 539A schematic, drawing 760W. You will need a copy; [this scanned manual](https://www.notice-facile.com/en/manual/2718240/hickok%2B539a) is one source.
 
-The guide tells you which *circuit point* each lead goes to. It does not show solder lugs, because no photos of them have been published. You find each lug by following the wire and confirming with a continuity test. Everything in this guide is done **with the tester unplugged**.
+The guide tells you which *circuit point* each lead goes to. You find each lug by following the wire and confirming with a continuity test. Everything in this guide is done **with the tester unplugged**.
 
 ## 1. Before you start
 

@@ -27,6 +27,7 @@ cases += [
     ("pod_calibration_a", "pod_calibration", ["pod_calibration"], []),
     ("pod_calibration_a2", "pod_calibration", ["pod_calibration"], ["-DPOD_A_CURRENT=1"]),
     ("pod_cal_ui_a2", "pod_cal_ui", ["pod_cal_ui", "pod_cal_sample", "pod_calibration"], ["-DPOD_A_CURRENT=1"]),
+    ("pod_cal_ui_revb", "pod_cal_ui", ["pod_cal_ui", "pod_cal_sample", "pod_calibration"], ["-DPOD_REV_B=1", "-DPOD_INTEGRATED=1"]),
 ]
 # Exercise the integrated estimator explicitly under the public Rev B profile.
 cases = [("pod_gm_revb" if name == "pod_gm" else name, test, sources,

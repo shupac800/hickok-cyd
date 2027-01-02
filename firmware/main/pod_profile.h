@@ -15,6 +15,7 @@
 #define POD_CURRENT_OFFSET_MAX_MA 1.25
 #define POD_CURRENT_CAL_NAMESPACE "pod_ip_a2ohm"
 #define POD_TEST_PROFILE "RevA-2ohm"
+#define POD_NET_PROFILE "rev-a-2ohm"
 #define POD_VOLTAGE_CAL_NAMESPACE "pod_cal"
 #else
 #define POD_CURRENT_GAIN (1000.0 * 180.0 / (120.0 * 8.2 * 0.5))
@@ -24,6 +25,7 @@
 #define POD_CURRENT_OFFSET_MAX_MA 5.0
 #define POD_CURRENT_CAL_NAMESPACE "pod_cal_revb_l0"
 #define POD_TEST_PROFILE "Rev B"
+#define POD_NET_PROFILE "rev-b"
 #define POD_VOLTAGE_CAL_NAMESPACE "pod_cal_revb_l0"
 #endif
 #if defined(POD_REV_B) || defined(POD_A_CURRENT)

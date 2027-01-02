@@ -20,6 +20,7 @@ void pod_test_sensed(pod_test_t *s, pod_test_stamp_t p, int64_t now, bool inhibi
     const bool lost = s->press.epoch && p.epoch != s->press.epoch &&
                       (p.epoch != s->press.epoch+1 || p.mask == s->press.mask);
     if (lost) {
+        s->gm_diagnostic = false;
         s->result_valid = s->live = s->hold = s->gas_baseline = s->gas_complete = false;
         s->delta_valid = 0;
     }
@@ -67,6 +68,7 @@ void pod_test_poll(pod_test_t *s, bool ok, uint8_t mask, int64_t now, bool inhib
     s->inhibited = inhibited;
     s->press.polled_us = now;
     if (changed) {
+        s->gm_diagnostic = false;
         const uint8_t old = s->press.mask;
         const bool release = ok && !mask && p4(old) && s->result_valid &&
                              now-s->result.end_us <= POD_TEST_FRESH_US && !gap && !inhibited;
@@ -91,18 +93,22 @@ void pod_test_poll(pod_test_t *s, bool ok, uint8_t mask, int64_t now, bool inhib
         if (mask == (TEST_P5|TEST_P6) && !gas_second) s->status = "P5 FIRST REQUIRED";
     }
     if (!ok || inhibited || gap) {
+        s->gm_diagnostic = false;
         s->live = s->hold = s->result_valid = s->gas_baseline = s->gas_complete = false;
         s->delta_valid = 0;
         s->status = !ok ? "SWITCH FAULT" : inhibited ? "TEST INHIBITED" : "POLL GAP";
     } else if (!supported(mask)) {
+        s->gm_diagnostic = false;
         s->status = "AMBIGUOUS BUTTONS";
         s->result_valid = s->hold = false;
-    } else if (s->live && now-s->result.end_us > POD_TEST_FRESH_US) {
+    } else if ((s->live || s->gm_diagnostic) && now-s->result.end_us > POD_TEST_FRESH_US) {
+        s->gm_diagnostic = false;
         s->result_valid = s->live = false;
         s->status = "STALE CAPTURE";
         s->gas_baseline = s->gas_complete = false;
     }
     if (s->lock_cycle && (mask == TEST_P4NL || mask == (TEST_P4NL|TEST_P4L))) {
+        s->gm_diagnostic = false;
         s->result_valid = s->live = s->hold = false;
         s->status = "P4 UNLOCK: NO GM";
     }
@@ -137,6 +143,7 @@ void pod_test_frame(pod_test_t *s, const pod_test_observation_t *o, int64_t now)
 {
     const uint8_t m = s->press.mask;
     s->ip_live = false;
+    s->gm_diagnostic = false;
     if (s->lock_cycle && m != TEST_P4L) return;
     if (!s->press.ok || !m || !supported(m)) return;
     const char *fault = o->fault;
@@ -159,6 +166,14 @@ void pod_test_frame(pod_test_t *s, const pod_test_observation_t *o, int64_t now)
     if (p4(m) && !o->gm.valid) {
         s->result_valid = s->live = false;
         s->status = o->gm.reason;
+        return;
+    }
+    if (p4(m) && o->gm.no_response) {
+        s->result = *o; /* preserve numeric fit and conditions as diagnostic evidence */
+        s->result_valid = s->live = s->hold = false;
+        s->gm_diagnostic = true;
+        s->gm_average = (pod_gm_average_t){0};
+        s->status = "CURRENT PATH UNVERIFIED";
         return;
     }
     if (m == (TEST_P5|TEST_P6) && !s->gas_baseline) {

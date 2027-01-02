@@ -38,7 +38,7 @@ def render(p):
  body=body.replace('<table>','<div class="table-wrap"><table>').replace('</table>','</table></div>')
  body=re.sub(r'href="([^"#]+)\.md(#[^"]*)?"',lambda m:'href="'+m[1]+'.html'+(m[2] or '')+'"',body)
  output='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+'</title><style>'+CSS+'</style>'+(MATH if math else '')+'</head><body><div class="page"><nav aria-label="Contents"><strong>Contents</strong>'+md.toc+'</nav><main>'+body+'</main></div></body></html>\n'
- p.with_suffix('.html').write_text(output,encoding='utf-8')
+ p.with_suffix('.html').write_text(output,encoding='utf-8',newline='\n')
  assert output.count('<h2')==len(re.findall(r'^## ',p.read_text(encoding='utf-8'),re.M))
  return p.with_suffix('.html').relative_to(ROOT).as_posix()
 if __name__=='__main__':

@@ -120,13 +120,13 @@ Leave the display's microSD slot empty. It shares the same SPI pins.
 
 **Mount the display so that nobody can touch its back, its sockets or the metal of its USB and microSD connectors while the tester is on.** Only the glass should be exposed.
 
-The display side of the Pod is separated from the tester's high voltage by the isolator U6 and the small converter PS1. U6 is rated for this job. PS1 is not: its maker tests it at 3000 V DC for one minute but states no rated working voltage, and its pins leave about 6 mm between the two sides. If PS1 failed, the display's ground and every metal part connected to it could rise to tester voltage.
+The display-side barrier includes both the SPI isolator U6 and the converter PS1. PS1's specified 3000 V DC, one-minute withstand test is not a continuous working isolation rating; no such working rating is specified. U6's device rating does not qualify the parallel power path or the complete assembly. If PS1 failed, the display's ground and connected metal could rise to tester voltage.
 
 - Use an insulating bezel and back cover. Do not use a metal case connected to the display's ground.
 - Cover the USB socket once the display is installed. Never connect a PC to it while the Pod is wired to the tester.
 - Treat a metal screw in H2 as connected to display ground, and keep it out of reach.
 
-**PS1 remains an open design issue.** The enclosure is a precaution. The display glass and the complete assembly have no verified protective insulation rating. Keep the system off the tester until a qualified person has assessed the barrier and all accessible surfaces.
+**System isolation and touch safety are not established.** An enclosure is a precaution, and the display glass has no verified protective insulation rating. Live hookup requires competent electrical safety assessment of the barrier, enclosure, wiring, SwitchSense cable and accessible surfaces.
 
 For the next board revision, specify reinforced isolation at the actual worst-case working voltage. Start with a design target of at least 300 V RMS continuous and 8 mm creepage. Check fault and surge voltages, clearance, operating environment and applicable equipment requirements separately. Verify the 5 V supply under load, startup, temperature rise and pinout. Redraw the footprint and adjust the board rules to match the qualified part. No drop-in substitute has been verified. See [TI's guide to isolation ratings and spacing](https://www.ti.com/lit/an/sdaa268/sdaa268.pdf).
 
@@ -140,6 +140,10 @@ For the next board revision, specify reinforced isolation at the actual worst-ca
 Fit the surface-mount parts first, starting with the ICs. The 0.1% resistors carry no value marking, so keep them in their labeled strips until each is placed. Fit the connectors, transformer, fuse clips and power modules last. Then go to the [first power-up checklist](bring-up.md).
 
 ## 6. Ordering boards and parts
+
+The provisional allowance is USD 150–300 and 30–60 hours for one hand-assembled system: USD 20–40 for the display, 30–60 for boards and printing, and 100–200 for parts, wiring and covers. No complete Rev B build has been priced or timed. Shipping, tools, calibration equipment and debugging are additional.
+
+The [front and back board review PDF](../hardware/rev-b/Hickok-Pod-RevB-board.pdf) is a visual reference, not a fabrication output.
 
 No Gerbers are included. To make them:
 

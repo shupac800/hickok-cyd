@@ -12,6 +12,7 @@
 typedef struct {
     int channel;                 /* -1: slot not used */
     double zero_code, per_code, offset; /* value = (code - zero) * per_code + offset */
+    const char *unit;            /* explicit source units in protocol 2 */
 } pod_net_slot_t;
 
 #ifdef POD_WIFI

@@ -43,6 +43,8 @@ The dashboard has eight boxes: bias, filament, grid signal, plate voltage, scree
 
 The Gm figure is the average of up to five readings, covering about three seconds. It starts over with each press of P4. The touchscreen shows Gm in microsiemens, which are the same as Hickok's micromhos.
 
+When current has no measurable grid-frequency response, the numeric fit remains visible in amber with `?` and `Path unverified`. The log says `no measurable response / current path unverified`. This can reflect a nonresponding tube, a disconnected or bypassed path, or response below the diagnostic floor; it is not a bad-tube verdict. The reading is excluded from the average and is not held after P4 release. A small resolved response, including a near-zero in-phase result with measurable quadrature response, retains the normal calculation.
+
 The gas test also works. Press P5, wait for `Now add P6`, then add P6 while still holding P5. The touchscreen shows the change in bias and plate current. It needs the bias inputs calibrated. For P1, P2, P3 and P7, use the 539A's own analog meter.
 
 ### Messages
@@ -57,6 +59,7 @@ The gas test also works. Press P5, wait for `Now add P6`, then add P6 while stil
 | `See other boxes` | One of the other inputs is missing or bad. Gm needs all of them, including Line Adj |
 | `Grid distortion` | Usually appears while you are adjusting line or bias. Wait for it to settle |
 | `No signal` | No plate-current waveform. Check J1 pins 15 and 16, and see the plate-cap note in the [wiring guide](hookup.md#3-plate-current-connection) |
+| `Path unverified` | No measurable current response; numeric fit is diagnostic and cannot be held |
 | `No grid signal` | The selected Gm range is not supplying a grid signal |
 | `OVERLOAD` | The input is outside its range |
 | `---` in every box | No data from the Pod. Check its power and SPI wiring |
@@ -79,10 +82,14 @@ python -m pip install pyserial==3.5 numpy
 Then, from the `firmware` folder:
 
 1. Disconnect the display from the Pod and tester, and connect USB. Run `python tools/cyd_link.py wifi` and type your network name and password. The network must be 2.4 GHz.
-2. Unplug USB and reconnect the display to the tester.
+2. Unplug USB. Installation is subject to the [hardware safety notes](hardware.md#insulate-the-display).
 3. Run `python tools/cyd_link.py listen`. If it cannot find the display, add `--host` and the display's IP address.
 
 Recordings go in `firmware/build/sessions`. Each has a text log, a CSV of readings and the raw waveforms.
+
+Protocol 2 identifies the hardware profile, firmware version and each waveform's units. Rev B channel 2 is high filament, 7 is low filament, and 8 is Line Adj's transformer secondary. The CSV keeps separate `filament_hi` and `filament_lo` columns, plus the selected `filament` value and `filament_range`. `line_secondary_ac_rms` is in nominal secondary volts (`V_secondary_nominal`), about 0.397 V at a nominal 120 V primary. It is not a calibrated primary reading; the dashboard applies a separate conversion and calibration that these waveform fields do not carry. Raw ADC codes and timestamps remain in `waves.jsonl.gz`.
+
+Old protocol-1 streams lack hardware identity. Specify `listen --profile rev-b` or `--profile rev-a-2ohm` only for the known source board. Legacy profile channel 7 remains line input; the receiver labels its supplied scale `legacy_scaled`. With no known profile, it retains raw data and reports unavailable channel mapping instead of assigning physical names. Use a new session folder for the revised CSV schema. `gm_uncensored_us` is PC waveform regression without the display's button, calibration and quality gates; it is not an accepted display result.
 
 Anyone on the same network can read this data, and the Wi-Fi password is stored unencrypted in the display. Use a network you trust. The link uses UDP port 5391 and TCP port 5390.
 

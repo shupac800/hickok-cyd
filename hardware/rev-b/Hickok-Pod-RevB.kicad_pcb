@@ -46371,7 +46371,7 @@
 			)
 		)
 	)
-	(gr_text "POD   /   D3"
+	(gr_text "POD   /   B"
 		(at 133.7 65 0)
 		(layer "F.SilkS")
 		(uuid "c691f22d-970a-4a90-a4f0-ba52fc9b5f9c")
@@ -47075,7 +47075,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "HICKOK 539A    /    POD D3"
+	(gr_text "HICKOK 539A    /    POD B"
 		(at 133.7 60.8 0)
 		(layer "B.SilkS")
 		(uuid "5c888f34-26c6-4d8b-8358-3fbe798cc686")

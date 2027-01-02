@@ -668,7 +668,15 @@ static void send_window(char kind, const unsigned group[GROUP_SLOTS], unsigned c
         if (!pod_channel_enabled(ch) || frame->readings[ch].moments.n != count) continue;
         const double offset = pod_cal_apply(ch, 0);
         slots[s] = (pod_net_slot_t){.channel = (int)ch, .zero_code = pod_channels[ch].zero_code,
-            .per_code = pod_cal_apply(ch, POD_VOLTS_PER_CODE * pod_channels[ch].gain) - offset, .offset = offset};
+            .per_code = pod_cal_apply(ch, POD_VOLTS_PER_CODE * pod_channels[ch].gain) - offset, .offset = offset,
+            .unit = ch == POD_CURRENT_CHANNEL ? "mA" : "V"};
+        if (ch == POD_LINE_CHANNEL && frame->line_ac) {
+            /* Nominal T1 secondary volts; primary conversion and its separate
+             * calibration index belong to evaluate_channel. */
+            slots[s].per_code = POD_VOLTS_PER_CODE * pod_channels[ch].gain;
+            slots[s].offset = 0;
+            slots[s].unit = "V_secondary_nominal";
+        }
     }
 #ifdef POD_COMPUTED_GM
     const uint8_t buttons = frame->test.press.mask;
@@ -1208,9 +1216,10 @@ static void draw_test(void)
 {
     static char last[160];
     char key[160];
-    snprintf(key, sizeof(key), "%s %d %d %d %.6f %.6f %.6f %lu", test_state.status ? test_state.status : "",
+    snprintf(key, sizeof(key), "%s %d %d %d %.6f %.6f %.6f %lu %d %.6f", test_state.status ? test_state.status : "",
              test_state.result_valid, test_state.hold, test_state.gas_complete, test_state.gm_average.shown,
-             test_state.delta_bias_v, test_state.delta_ip_ma, (unsigned long)test_state.delta_valid);
+             test_state.delta_bias_v, test_state.delta_ip_ma, (unsigned long)test_state.delta_valid,
+             test_state.gm_diagnostic, test_state.result.gm.us);
     if (!test_redraw && !strcmp(key, last)) return;
     snprintf(last, sizeof(last), "%s", key);
     test_redraw = false;
@@ -1232,6 +1241,10 @@ static void draw_test(void)
             channel_eval_t held = {.sample.valid = true, .volts = test_state.result.gm.ip_mean_ma, .calibrated = true};
             draw_tile(TILE_CURRENT, POD_CURRENT_CHANNEL, &held);
         }
+    } else if (test_state.gm_diagnostic) {
+        char value[19];
+        snprintf(value, sizeof(value), "%+.0f uS ?", round(test_state.result.gm.us) + 0.0);
+        lcd_text(FONT_SMALL, x, y+27, value, theme->warn, theme->bg);
     } else if (test_state.gas_complete && test_state.result_valid) {
         /* Bias change, then plate current change, in the 18 characters available. */
         char delta[32];
@@ -1283,6 +1296,9 @@ static void report_test(const reading_frame_t *frame, const channel_eval_t eval[
         if (o.press.mask == TEST_P4NL || o.press.mask == TEST_P4L)
             printf(POD_TEST_PROFILE " GRID WAVE %s | fundamental_Vrms=%.6f ripple_Vrms=%.6f other_Vrms=%.6f\n",
                    o.gm.reason ? o.gm.reason : "NONE", o.gm.grid_rms_v, o.gm.grid_ripple_rms_v, o.gm.grid_other_rms_v);
+        if (test_state.gm_diagnostic)
+            printf(POD_TEST_PROFILE " GM DIAGNOSTIC us=%+.6f quadrature_us=%+.6f | no measurable response / current path unverified | fundamental_peak_mA=%.6f diagnostic_floor_mA=%.6f held=0\n",
+                   o.gm.us, o.gm.quadrature_us, o.gm.current_fundamental_ma, o.gm.response_floor_ma);
         if (o.gm.valid && test_state.result_valid &&
             (o.press.mask == TEST_P4NL || o.press.mask == TEST_P4L))
             printf(POD_TEST_PROFILE " GM COMPUTED PROVISIONAL us=%+.6f quadrature_us=%+.6f Ip_mean_mA=%+.6f grid_Vrms=%.7f hz=%.6f cycles=%u n=%u window_us=%.1f residual_mA=%.6f grid_V_per_code=%.9g current_mA_per_code=%.9g current_zero=%.5f current_offset_mA=%+.6f current_cal=" POD_CURRENT_CAL_NAMESPACE " grid_cal=" POD_VOLTAGE_CAL_NAMESPACE " shown_us=%+.1f averaged=%u\n",

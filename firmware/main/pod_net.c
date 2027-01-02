@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include "esp_event.h"
+#include "esp_app_desc.h"
+#include "pod_profile.h"
 #include "esp_netif.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -100,7 +102,7 @@ static bool send_all(int fd, const char *data, size_t length)
 }
 
 /* W kind sequence start_us hz buttons count
- * S channel zero per_code offset first_us then 7 hex digits a sample: step_us, code */
+ * S channel zero per_code offset first_us unit then 7 hex digits per sample. */
 static bool send_wave(int fd, const wave_t *w)
 {
     static char out[7 * POD_NET_SAMPLES + 160];
@@ -110,8 +112,8 @@ static bool send_wave(int fd, const wave_t *w)
     if (!send_all(fd, out, n)) return false;
     for (unsigned s = 0; s < POD_NET_SLOTS; ++s) {
         if (w->slots[s].channel < 0) continue;
-        n = snprintf(out, 150, "S %d %.6g %.9g %.9g %lu ", w->slots[s].channel, w->slots[s].zero_code,
-                     w->slots[s].per_code, w->slots[s].offset, (unsigned long)w->first_us[s]);
+        n = snprintf(out, 150, "S %d %.6g %.9g %.9g %lu %s ", w->slots[s].channel, w->slots[s].zero_code,
+                     w->slots[s].per_code, w->slots[s].offset, (unsigned long)w->first_us[s], w->slots[s].unit);
         for (unsigned k = 0; k < w->count; ++k) {
             const unsigned t = w->step_us[s][k], c = w->code[s][k];
             for (int shift = 12; shift >= 0; shift -= 4) out[n++] = hex[(t >> shift) & 15];
@@ -133,7 +135,8 @@ static void serve(int fd)
     xMessageBufferReset(lines);
     atomic_store(&wave_full[0], false);
     atomic_store(&wave_full[1], false);
-    int n = snprintf(line, sizeof(line), "H hickok-cyd 1 heap=%lu\n", (unsigned long)esp_get_free_heap_size());
+    int n = snprintf(line, sizeof(line), "H hickok-cyd 2 profile=%s firmware=%s heap=%lu\n",
+                     POD_NET_PROFILE, esp_app_get_description()->version, (unsigned long)esp_get_free_heap_size());
     if (!send_all(fd, line, n)) return;
     atomic_store(&client_up, true);
     int64_t status_at = 0;

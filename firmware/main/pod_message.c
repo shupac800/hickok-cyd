@@ -29,6 +29,8 @@ static const struct { const char *code, *text; } messages[] = {
     {"P7 PRIMARY ONLY", "Use Hickok meter"},
     /* measurement faults */
     {"NO IP WAVEFORM", "No signal"},
+    {"NO MEASURABLE RESPONSE", "No response"},
+    {"CURRENT PATH UNVERIFIED", "Path unverified"},
     {"IP CAL REQUIRED", "Not calibrated"},
     {"CAL REQD", "Not calibrated"},
     {"GM CAL REQUIRED", "Not calibrated"},

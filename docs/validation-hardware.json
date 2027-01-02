@@ -1,5 +1,18 @@
 {
   "rev-b": {
+    "audit_followup": {
+      "erc_messages": 0,
+      "drc_violations": 0,
+      "unconnected_items": 0,
+      "schematic_parity_issues": 0,
+      "fresh_xml_matches_pcb": true,
+      "references": 185,
+      "netted_pins": 507,
+      "nets": 115,
+      "junction_check": "857 wires, 182 dots, zero flagged junctions",
+      "power_connectivity_check": "PASS; static graph only",
+      "silkscreen_revision": "B on both faces"
+    },
     "component_values_and_footprints_equal": true,
     "net_pin_partitions_equal": true,
     "normalized_net_names_equal": true,
@@ -48,8 +61,7 @@
         109,
         156
       ],
-      "minimum_hole_center_to_tester_copper_mm": 11.9,
-      "minimum_display_to_tester_copper_gap_mm": 6.12
+      "minimum_hole_center_to_tester_copper_mm": 11.9
     }
   },
   "switch-sense": {

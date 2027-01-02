@@ -85,7 +85,13 @@ int main(void)
     bool updated;
     assert(pod_cal_add_point(4,(pod_cal_point_t){.25,.25},&updated)==ESP_OK && updated);
     pod_cal_ui_init(); pod_cal_ui_draw_home_controls();
-    tap(75,20); tap(100,155); feed(good); reference(".254");
+    tap(75,20);
+#ifdef POD_REV_B
+    tap(100,145);
+#else
+    tap(100,155);
+#endif
+    feed(good); reference(".254");
     const char *reasons[]={"GRID LOCK UNSTABLE","MISSING SAMPLES","ADC HIGH RAIL",
                            "GRID CAL RMS LIMIT","NO ADC REPLY"};
     for (unsigned k=0;k<5;++k) {
@@ -129,10 +135,34 @@ int main(void)
     assert(strstr(row[240],"ESP_ERR_NVS_NOT_ENOUGH_SPACE"));
     save(); tick+=6600; pod_cal_ui_poll();
     assert(!strcmp(row[164],"NO FRESH FRAME") && !strcmp(row[212],"CAPTURE TIMEOUT"));
-    tap(50,292); tap(355,106); reference("111"); save();
+    tap(50,292); tap(355,106);
+#ifdef POD_REV_B
+    reference("411");
+#else
+    reference("111");
+#endif
+    save();
     assert(!strcmp(row[164],"INPUT ERROR") && !strcmp(row[212],"IP REFERENCE LIMIT"));
     screenshot("build/host-tests/cal-ui-current-input.ppm");
-    tap(50,292); tap(355,207); reference(".254"); save();
+    tap(50,292);
+#ifdef POD_REV_B
+    tap(100,236); /* Actual Rev B ninth-channel button, through touch polling. */
+    assert(!strcmp(row[2],"CALIBRATE Line Adj"));
+    assert(!strcmp(row[28],"Enter primary VAC"));
+    assert(!strcmp(row[76],"J1 pins 1 and 2"));
+    assert(!strcmp(row[52],"Hazardous line voltage"));
+    screenshot("build/host-tests/cal-ui-revb-line.ppm");
+#else
+    tap(355,207);
+    assert(!strcmp(row[76],"Aim for 115 VAC"));
+    assert(!strcmp(row[52],"then touch SAVE POINT."));
+#endif
+    reference(".254"); save();
+#ifdef POD_REV_B
+    assert(!strcmp(row[164],"INPUT ERROR") && !strcmp(row[212],"LINE REF 80..130 V"));
+    assert(!strcmp(row[76],"J1 pins 1 and 2"));
+#else
     assert(!strcmp(row[164],"INPUT ERROR") && !strcmp(row[212],"LINE REFERENCE LIMIT"));
+#endif
     puts("pod_cal_ui: real touch/SAVE/frame path, exact raw evidence, fit/input/storage/stale/current/line guards and LCD bounds PASS");
 }

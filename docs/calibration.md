@@ -2,11 +2,11 @@
 
 ## Calibrating the inputs, and how Gm is calculated
 
-Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. **Line Adj and Gm show `Not calibrated` until you calibrate them.** Gm needs both the grid signal and plate current calibrated.
+Calibration corrects each input against your own multimeter. You type in what the meter reads, and the display stores the correction. Without calibration, the voltage inputs show an estimate based on the resistor values. **Line Adj shows `Not calibrated` until its fit is saved.** Gm requires calibrated grid signal and plate current, plus a valid line waveform; it does not require a saved Line Adj fit.
 
 Use a true-RMS meter that you trust. Do not calibrate against the tester's own meters.
 
-The 539A assumes a nominal 115–120 V supply. In a 220–240 V region the tester needs a suitable step-down supply. Rev B's 80–130 V calibration limits apply to the adjusted primary voltage. A step-down transformer alone does not guarantee isolation. Without a suitable enclosed, fused and isolated setup, skip Line Adj calibration and leave Gm unavailable.
+The 539A assumes a nominal 115–120 V supply. In a 220–240 V region the tester needs a suitable step-down supply. Rev B's 80–130 V calibration limits apply to the adjusted primary voltage. A step-down transformer alone does not guarantee isolation. Line calibration involves hazardous voltage and requires an assessed fixture; it is not a step needed to unlock Gm.
 
 ## 1. Before you start
 
@@ -47,7 +47,7 @@ Enter bias as a positive number, even though the dashboard shows it as negative.
 
 **Plate current.** Pass the current through J1-15 and J1-16 with your meter in series. At zero, leave the supply connected. Then reverse the current and check that the `Nominal` value on the calibration screen goes negative by about the same amount. Corrections of more than 5% are refused, because they point to a wrong part or a wiring mistake.
 
-**Line Adj.** This step uses line voltage. Use an isolation transformer with a Variac and a fuse, with everything enclosed. Measure at J1 pins 1 and 2. Save the 115 V point first. The firmware accepts 80 to 130 V, but will not accept a calibration until it has points on both sides of 120 V, at least 5 V apart. Then check it at 120 V.
+**Line Adj.** Rev B senses the adjusted transformer primary through **J1 pins 1 and 2**; J2 is the separate power input. Both involve hazardous line voltage. The suggested 115 V and 125 V reference points bracket 120 V, but the Rev B firmware does not enforce bracketing. It accepts references from 80 to 130 V and requires a nominal span of at least 4 V, a reference span of at least 5 V, fitted gain from 0.8 to 1.2 and offset within ±25 V. Fixture and installation safety are covered in the [hardware notes](hardware.md#insulate-the-display).
 
 ## 4. How Gm is calculated
 
